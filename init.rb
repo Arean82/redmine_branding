@@ -33,9 +33,19 @@ Redmine::Plugin.register :redmine_branding do
     'custom_login_title' => '',
     'custom_css' => '',
     'rebrand_help_menu' => '0',
+    'hide_help_menu' => '0',
+    'help_guide_enabled' => '0',
+    'help_custom_guide_label' => 'User Guide',
+    'help_custom_guide_url' => '',
+    'help_macros_enabled' => '1',
     'help_macros_label' => 'Wiki Macros',
-    'help_custom_guide_label' => '',
-    'help_custom_guide_url' => ''
+    'help_macros_url' => '',
+    'help_changelog_enabled' => '0',
+    'help_changelog_label' => 'Changelog',
+    'help_changelog_url' => '',
+    'help_security_enabled' => '0',
+    'help_security_label' => 'Security Advisories',
+    'help_security_url' => ''
   }
 
   menu :admin_menu, :redmine_branding,

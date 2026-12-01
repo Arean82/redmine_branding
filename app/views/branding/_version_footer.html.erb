@@ -69,33 +69,65 @@
 
 <% if Setting.plugin_redmine_branding['rebrand_help_menu'] == '1' %>
   <%
-    macros_label = Setting.plugin_redmine_branding['help_macros_label'].presence || 'Wiki Macros'
-    guide_label  = Setting.plugin_redmine_branding['help_custom_guide_label'].to_s.strip
-    guide_url    = Setting.plugin_redmine_branding['help_custom_guide_url'].to_s.strip
+    bs = Setting.plugin_redmine_branding || {}
+    hide_all = bs['hide_help_menu'] == '1'
+    cfg = {
+      guide:     { show: bs['help_guide_enabled'] == '1',     label: bs['help_custom_guide_label'].presence || 'User Guide',          url: bs['help_custom_guide_url'].to_s.strip },
+      macros:    { show: bs['help_macros_enabled'] == '1',    label: bs['help_macros_label'].presence || 'Wiki Macros',               url: bs['help_macros_url'].to_s.strip },
+      changelog: { show: bs['help_changelog_enabled'] == '1', label: bs['help_changelog_label'].presence || 'Changelog',              url: bs['help_changelog_url'].to_s.strip },
+      security:  { show: bs['help_security_enabled'] == '1',  label: bs['help_security_label'].presence || 'Security Advisories',     url: bs['help_security_url'].to_s.strip }
+    }
   %>
   <script>
     (function() {
-      var helpLinks = document.querySelectorAll('#top-menu li li a');
-      for (var i = 0; i < helpLinks.length; i++) {
-        var a = helpLinks[i];
-        var href = a.getAttribute('href') || '';
-        var text = (a.textContent || '').trim();
-        if (href.indexOf('redmine.org/guide') !== -1 || text === 'Redmine Guide') {
-          if (<%= guide_url.present? ? 'true' : 'false' %>) {
-            a.setAttribute('href', <%= guide_url.to_json.html_safe %>);
-            a.textContent = <%= (guide_label.presence || 'Guide').to_json.html_safe %>;
-          } else if (a.parentElement) {
-            a.parentElement.remove();
+      var hideAll = <%= hide_all ? 'true' : 'false' %>;
+      var cfg = <%= cfg.to_json.html_safe %>;
+
+      function applyHelpMenu() {
+        if (hideAll) {
+          var topHelp = document.querySelector('#top-menu a.help');
+          if (topHelp && topHelp.parentElement) topHelp.parentElement.remove();
+          return;
+        }
+        var helpLinks = document.querySelectorAll('a');
+        for (var i = 0; i < helpLinks.length; i++) {
+          var a = helpLinks[i];
+          if (a.dataset && a.dataset.brandingApplied) continue;
+          if (a.classList && a.classList.contains('help')) continue;
+          var href = a.getAttribute('href') || '';
+          var text = (a.textContent || '').trim();
+          var item = null;
+
+          if (text === 'Redmine Guide' || href.indexOf('redmine.org/guide') !== -1) {
+            item = cfg.guide;
+          } else if (text === 'Redmine Macros' || href.indexOf('wiki_syntax') !== -1) {
+            item = cfg.macros;
+          } else if (text === 'Redmine Changelog' || href.indexOf('redmine.org/projects/redmine/wiki/Changelog') !== -1) {
+            item = cfg.changelog;
+          } else if (text === 'Redmine Security Advisories' || href.indexOf('redmine.org/projects/redmine/wiki/Security_Advisories') !== -1) {
+            item = cfg.security;
           }
-        } else if (href.indexOf('redmine.org') !== -1 || text === 'Redmine Changelog' || text === 'Redmine Security Advisories') {
-          if (a.parentElement) a.parentElement.remove();
-        } else if (text.indexOf('Macros') !== -1 || href.indexOf('wiki_syntax') !== -1 || href.indexOf('macros') !== -1) {
-          a.textContent = <%= macros_label.to_json.html_safe %>;
+
+          if (item) {
+            if (a.dataset) a.dataset.brandingApplied = '1';
+            if (!item.show) {
+              if (a.parentElement) a.parentElement.remove();
+            } else {
+              a.textContent = item.label;
+              if (item.url) a.setAttribute('href', item.url);
+            }
+          }
+        }
+        var dividers = document.querySelectorAll('#top-menu li.divider');
+        for (var d = 0; d < dividers.length; d++) {
+          dividers[d].style.display = 'none';
         }
       }
-      var dividers = document.querySelectorAll('#top-menu .help-menu .divider, #top-menu li.divider');
-      for (var d = 0; d < dividers.length; d++) {
-        dividers[d].style.display = 'none';
+
+      applyHelpMenu();
+      document.addEventListener('DOMContentLoaded', applyHelpMenu);
+      if (window.MutationObserver && document.body) {
+        new MutationObserver(applyHelpMenu).observe(document.body, { childList: true, subtree: true });
       }
     })();
   </script>

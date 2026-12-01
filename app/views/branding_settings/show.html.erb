@@ -102,22 +102,50 @@
   <fieldset class="box tabular">
     <legend>Help (?) Menu</legend>
     <p>
-      <label for="branding_rebrand_help_menu">Rebrand Help (?) Menu</label>
+      <label for="branding_rebrand_help_menu">Enable Help Menu Customization</label>
       <%= check_box_tag 'rebrand_help_menu', '1', Setting.plugin_redmine_branding['rebrand_help_menu'] == '1', id: 'branding_rebrand_help_menu' %>
-      <em class="info">Removes Redmine Guide, Changelog &amp; Security Advisories links and renames Redmine Macros.</em>
     </p>
     <p>
-      <label for="branding_help_macros_label">Macros Menu Label</label>
-      <%= text_field_tag 'help_macros_label', Setting.plugin_redmine_branding['help_macros_label'].presence || 'Wiki Macros', id: 'branding_help_macros_label', size: 30, placeholder: 'Wiki Macros' %>
+      <label for="branding_hide_help_menu">Hide Entire Help (?) Menu</label>
+      <%= check_box_tag 'hide_help_menu', '1', Setting.plugin_redmine_branding['hide_help_menu'] == '1', id: 'branding_hide_help_menu' %>
     </p>
-    <p>
-      <label for="branding_help_custom_guide_label">Custom Guide Label (optional)</label>
-      <%= text_field_tag 'help_custom_guide_label', Setting.plugin_redmine_branding['help_custom_guide_label'], id: 'branding_help_custom_guide_label', size: 30, placeholder: 'e.g. User Guide' %>
-    </p>
-    <p>
-      <label for="branding_help_custom_guide_url">Custom Guide URL (optional)</label>
-      <%= text_field_tag 'help_custom_guide_url', Setting.plugin_redmine_branding['help_custom_guide_url'], id: 'branding_help_custom_guide_url', size: 45, placeholder: 'https://docs.example.com' %>
-    </p>
+    <%
+      s = Setting.plugin_redmine_branding || {}
+      help_rows = [
+        ['Guide',               'help_guide_enabled',     'help_custom_guide_label', 'help_custom_guide_url', 'User Guide',          'https://docs.example.com'],
+        ['Macros',              'help_macros_enabled',    'help_macros_label',       'help_macros_url',       'Wiki Macros',         'Leave blank for local /help/wiki_syntax'],
+        ['Changelog',           'help_changelog_enabled', 'help_changelog_label',    'help_changelog_url',    'Changelog',           'https://docs.example.com/changelog'],
+        ['Security Advisories', 'help_security_enabled',  'help_security_label',     'help_security_url',     'Security Advisories', 'https://docs.example.com/security']
+      ]
+    %>
+    <% help_rows.each do |title, en_key, lbl_key, url_key, lbl_ph, url_ph| %>
+      <p class="branding-help-item-row">
+        <label><%= title %></label>
+        <span style="display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <%= check_box_tag en_key, '1', s[en_key] == '1' %>
+          <span>Show</span>
+          <%= text_field_tag lbl_key, s[lbl_key], size: 20, placeholder: lbl_ph %>
+          <%= text_field_tag url_key, s[url_key], size: 34, placeholder: url_ph %>
+        </span>
+      </p>
+    <% end %>
+    <script>
+      (function() {
+        var hideChk = document.getElementById('branding_hide_help_menu');
+        if (!hideChk) return;
+        function syncHelpRows() {
+          var disabled = hideChk.checked;
+          var rows = document.querySelectorAll('.branding-help-item-row');
+          for (var i = 0; i < rows.length; i++) {
+            rows[i].style.opacity = disabled ? '0.45' : '1';
+            var inputs = rows[i].querySelectorAll('input');
+            for (var j = 0; j < inputs.length; j++) inputs[j].disabled = disabled;
+          }
+        }
+        hideChk.addEventListener('change', syncHelpRows);
+        syncHelpRows();
+      })();
+    </script>
   </fieldset>
 
   <fieldset class="box tabular">

@@ -7,8 +7,10 @@ independent of the selected theme:
 - **Logo in the header** before the page title; on mobile before the project selector.
 - **Logo link** – where the logo points to (home, my page, projects or a custom
   address), as a default for everyone and, if they like, per user under *My account*.
-- **Logo on the login page** above the form (can be switched off).
+- **Logo on the login page** above the form (can be switched off), plus **Custom Login Welcome Title**.
 - **Favicon** – replaces the theme's favicon.
+- **White-Labeling** – custom app name in page titles/meta, footer override, hide *Administration → Information*, and **Custom CSS** override.
+- **Help (?) Menu Rebranding** – removes external `redmine.org` links (*Redmine Guide*, *Changelog*, *Security Advisories*), renames *Redmine Macros*, and optionally adds a custom Guide label & URL.
 
 Tested with Redmine's themes Default, Alternate and Classic, and with
 [Klar](https://github.com/stbt-de/redmine-klar-theme), which styles the logo itself.
