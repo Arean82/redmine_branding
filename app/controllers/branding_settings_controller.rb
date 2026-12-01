@@ -48,6 +48,10 @@ class BrandingSettingsController < ApplicationController
         'custom_footer' => params[:custom_footer].to_s,
         'hide_admin_info' => params[:hide_admin_info] == '1' ? '1' : '0',
         'whitelabel_app_name' => params[:whitelabel_app_name].to_s.strip,
+        'rebrand_help_menu' => params[:rebrand_help_menu] == '1' ? '1' : '0',
+        'help_macros_label' => params[:help_macros_label].to_s.strip,
+        'help_custom_guide_label' => params[:help_custom_guide_label].to_s.strip,
+        'help_custom_guide_url' => params[:help_custom_guide_url].to_s.strip,
         'custom_login_title' => params[:custom_login_title].to_s.strip,
         'custom_css' => params[:custom_css].to_s
       )

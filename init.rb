@@ -31,7 +31,11 @@ Redmine::Plugin.register :redmine_branding do
     'hide_admin_info' => '0',
     'whitelabel_app_name' => '',
     'custom_login_title' => '',
-    'custom_css' => ''
+    'custom_css' => '',
+    'rebrand_help_menu' => '0',
+    'help_macros_label' => 'Wiki Macros',
+    'help_custom_guide_label' => '',
+    'help_custom_guide_url' => ''
   }
 
   menu :admin_menu, :redmine_branding,

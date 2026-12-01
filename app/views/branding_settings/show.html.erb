@@ -45,6 +45,17 @@
 <% end %>
 </div>
 
+<style>
+  #branding-options-form p {
+    padding-left: 240px !important;
+  }
+  #branding-options-form p label {
+    width: 230px !important;
+    margin-left: -240px !important;
+    text-align: right;
+    white-space: nowrap;
+  }
+</style>
 <fieldset class="box tabular settings" id="branding-options">
   <legend><%= l(:label_branding_options) %></legend>
 
@@ -86,23 +97,53 @@
       <%= text_field_tag 'whitelabel_app_name', Setting.plugin_redmine_branding['whitelabel_app_name'], id: 'branding_whitelabel_app_name', size: 40, placeholder: 'e.g. Synora Workspace' %>
       <em class="info">Replaces "Redmine" in page titles and meta descriptions.</em>
     </p>
+  </fieldset>
+
+  <fieldset class="box tabular">
+    <legend>Help (?) Menu</legend>
     <p>
-      <label for="branding_custom_login_title">Custom Login Welcome Title</label>
-      <%= text_field_tag 'custom_login_title', Setting.plugin_redmine_branding['custom_login_title'], id: 'branding_custom_login_title', size: 40, placeholder: 'Sign in to Synora Workspace' %>
+      <label for="branding_rebrand_help_menu">Rebrand Help (?) Menu</label>
+      <%= check_box_tag 'rebrand_help_menu', '1', Setting.plugin_redmine_branding['rebrand_help_menu'] == '1', id: 'branding_rebrand_help_menu' %>
+      <em class="info">Removes Redmine Guide, Changelog &amp; Security Advisories links and renames Redmine Macros.</em>
     </p>
     <p>
-      <label for="branding_custom_css">Custom CSS Override</label>
-      <%= text_area_tag 'custom_css', Setting.plugin_redmine_branding['custom_css'], id: 'branding_custom_css', rows: 4, cols: 60, placeholder: '#top-menu { background: #1e293b; }' %>
-      <em class="info">Optional custom CSS injected across all pages for full theme white-labeling.</em>
+      <label for="branding_help_macros_label">Macros Menu Label</label>
+      <%= text_field_tag 'help_macros_label', Setting.plugin_redmine_branding['help_macros_label'].presence || 'Wiki Macros', id: 'branding_help_macros_label', size: 30, placeholder: 'Wiki Macros' %>
     </p>
+    <p>
+      <label for="branding_help_custom_guide_label">Custom Guide Label (optional)</label>
+      <%= text_field_tag 'help_custom_guide_label', Setting.plugin_redmine_branding['help_custom_guide_label'], id: 'branding_help_custom_guide_label', size: 30, placeholder: 'e.g. User Guide' %>
+    </p>
+    <p>
+      <label for="branding_help_custom_guide_url">Custom Guide URL (optional)</label>
+      <%= text_field_tag 'help_custom_guide_url', Setting.plugin_redmine_branding['help_custom_guide_url'], id: 'branding_help_custom_guide_url', size: 45, placeholder: 'https://docs.example.com' %>
+    </p>
+  </fieldset>
+
+  <fieldset class="box tabular">
+    <legend>Login Page</legend>
     <p>
       <label for="branding_login_logo"><%= l(:field_branding_login_logo) %></label>
       <%= hidden_field_tag 'login_logo', '0', id: nil %>
       <%= check_box_tag 'login_logo', '1', RedmineBranding::Settings.login_logo?, id: 'branding_login_logo' %>
     </p>
     <p>
-      <%= submit_tag l(:button_save) %>
+      <label for="branding_custom_login_title">Custom Login Welcome Title</label>
+      <%= text_field_tag 'custom_login_title', Setting.plugin_redmine_branding['custom_login_title'], id: 'branding_custom_login_title', size: 40, placeholder: 'Sign in to Synora Workspace' %>
     </p>
+  </fieldset>
+
+  <fieldset class="box tabular">
+    <legend>Custom CSS</legend>
+    <p>
+      <label for="branding_custom_css">Custom CSS Override</label>
+      <%= text_area_tag 'custom_css', Setting.plugin_redmine_branding['custom_css'], id: 'branding_custom_css', rows: 4, cols: 60, placeholder: '#top-menu { background: #1e293b; }' %>
+      <em class="info">Optional custom CSS injected across all pages for full theme white-labeling.</em>
+    </p>
+  </fieldset>
+
+  <p>
+    <%= submit_tag l(:button_save) %>
+  </p>
   <% end %>
 </div>
-</fieldset>

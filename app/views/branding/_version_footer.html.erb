@@ -66,3 +66,37 @@
   });
 </script>
 <%- end -%>
+
+<% if Setting.plugin_redmine_branding['rebrand_help_menu'] == '1' %>
+  <%
+    macros_label = Setting.plugin_redmine_branding['help_macros_label'].presence || 'Wiki Macros'
+    guide_label  = Setting.plugin_redmine_branding['help_custom_guide_label'].to_s.strip
+    guide_url    = Setting.plugin_redmine_branding['help_custom_guide_url'].to_s.strip
+  %>
+  <script>
+    (function() {
+      var helpLinks = document.querySelectorAll('#top-menu li li a');
+      for (var i = 0; i < helpLinks.length; i++) {
+        var a = helpLinks[i];
+        var href = a.getAttribute('href') || '';
+        var text = (a.textContent || '').trim();
+        if (href.indexOf('redmine.org/guide') !== -1 || text === 'Redmine Guide') {
+          if (<%= guide_url.present? ? 'true' : 'false' %>) {
+            a.setAttribute('href', <%= guide_url.to_json.html_safe %>);
+            a.textContent = <%= (guide_label.presence || 'Guide').to_json.html_safe %>;
+          } else if (a.parentElement) {
+            a.parentElement.remove();
+          }
+        } else if (href.indexOf('redmine.org') !== -1 || text === 'Redmine Changelog' || text === 'Redmine Security Advisories') {
+          if (a.parentElement) a.parentElement.remove();
+        } else if (text.indexOf('Macros') !== -1 || href.indexOf('wiki_syntax') !== -1 || href.indexOf('macros') !== -1) {
+          a.textContent = <%= macros_label.to_json.html_safe %>;
+        }
+      }
+      var dividers = document.querySelectorAll('#top-menu .help-menu .divider, #top-menu li.divider');
+      for (var d = 0; d < dividers.length; d++) {
+        dividers[d].style.display = 'none';
+      }
+    })();
+  </script>
+<% end %>
