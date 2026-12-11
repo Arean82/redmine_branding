@@ -158,7 +158,9 @@ ERB templates and verifies that `en.yml` and `de.yml` carry the same keys. Pushi
 
 Code comments are written in German.
 
-## Version 1.2.1
+## Version history
+
+### 1.2.1
 
 Fixes and hardening for the white-label suite:
 
@@ -172,6 +174,29 @@ Fixes and hardening for the white-label suite:
   the login form by JavaScript.
 - All texts are translated (English, German); the settings page is one valid form
   again.
+
+### 1.2.0
+
+White-label suite:
+
+- White-label app name in page titles, header, feeds and mail subjects.
+- Custom footer, optionally replacing Redmine's footer, with the Redmine version.
+- Hide *Administration → Information*.
+- Help (?) menu: rename, re-point or hide its entries; custom CSS.
+- Custom welcome title on the login page.
+
+### 1.1.0
+
+- Users can point the logo at a custom address of their own in *My account*, not only
+  at home, my page or projects.
+
+### 1.0.1
+
+- Screenshots in the README, small documentation fixes.
+
+### 1.0.0
+
+- First release: logo in the header, logo on the login page, favicon, logo link.
 
 ## License
 
