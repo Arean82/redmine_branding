@@ -35,3 +35,46 @@ en:
   error_branding_blank: Please choose a file.
   error_branding_too_large: The file is larger than %{size}.
   error_branding_type: This file format is not supported here.
+
+  label_branding_badge: "v%{version} · White-Label Suite"
+  label_branding_help_menu: Help (?) menu
+  label_branding_login_page: Login page
+  label_branding_custom_css: Custom CSS
+
+  field_branding_whitelabel_app_name: White-label app name
+  text_branding_whitelabel_app_name_placeholder: e.g. Synora Workspace
+  text_branding_whitelabel_app_name_hint: Replaces the application name in page titles, the header, feeds and mail subjects. Leave blank to keep Redmine's app title.
+
+  field_branding_show_version_footer: Show the Redmine version in the footer
+  field_branding_override_footer: Override the footer
+  text_branding_override_footer_hint: Replaces Redmine's footer with the custom footer below.
+  field_branding_custom_footer: Custom footer HTML / text
+  text_branding_custom_footer_placeholder: Powered by Example Ltd &copy; 2026
+  text_branding_custom_footer_hint: "Basic HTML is kept; scripts, event handlers and javascript: addresses are removed."
+
+  field_branding_hide_admin_info: Hide Administration &rarr; Information
+  text_branding_hide_admin_info_hint: Removes the menu item for everyone; the page stays reachable by its address.
+
+  field_branding_rebrand_help_menu: Customize the help (?) menu
+  field_branding_hide_help_menu: Hide the whole help (?) menu
+  button_branding_show: Show
+
+  help_branding_guide: Guide
+  help_branding_macros: Macros
+  help_branding_changelog: Changelog
+  help_branding_security: Security advisories
+
+  text_branding_help_guide_url_placeholder: https://docs.example.com/guide
+  text_branding_help_macros_url_placeholder: Blank for the local /help/wiki_syntax
+  text_branding_help_changelog_url_placeholder: https://docs.example.com/changelog
+  text_branding_help_security_url_placeholder: https://docs.example.com/security
+
+  field_branding_custom_login_title: Custom login welcome title
+  text_branding_custom_login_title_placeholder: Sign in to Example Workspace
+  text_branding_custom_login_title_hint: Shown above the login form.
+
+  field_branding_custom_css: Custom CSS
+  text_branding_custom_css_placeholder: "#top-menu { background: #1e293b; }"
+  text_branding_custom_css_hint: Added to every page after the theme's stylesheets.
+
+  error_branding_help_url: Please enter a valid address for %{field} (starting with / or https://).

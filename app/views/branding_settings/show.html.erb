@@ -1,11 +1,15 @@
 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
   <h2 style="margin: 0;"><%= l(:label_branding) %></h2>
-  <span style="background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600;">v1.2.0 &bull; White-Label Suite</span>
+  <span class="branding-badge"><%= l(:label_branding_badge, version: Redmine::Plugin.find(:redmine_branding).version) %></span>
 </div>
 
 <p style="color: #475569; margin-bottom: 16px;"><%= l(:text_branding_intro) %></p>
 
 <style>
+  .branding-badge {
+    background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
+    border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600;
+  }
   .branding-card p { padding-left: 0 !important; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .branding-card p label { float: none !important; margin-left: 0 !important; width: 90px !important; text-align: left !important; font-weight: 600; }
   .branding-card p em.info { margin-left: 98px !important; width: 100%; }
@@ -55,11 +59,17 @@
     text-align: right;
     white-space: nowrap;
   }
+  #branding-options-form fieldset + fieldset {
+    margin-top: 16px;
+  }
 </style>
-<fieldset class="box tabular settings" id="branding-options">
-  <legend><%= l(:label_branding_options) %></legend>
 
-  <%= form_tag(branding_settings_options_path, id: 'branding-options-form') do %>
+<% settings = RedmineBranding::Settings.read %>
+
+<%= form_tag(branding_settings_options_path, id: 'branding-options-form') do %>
+  <fieldset class="box tabular settings" id="branding-options">
+    <legend><%= l(:label_branding_options) %></legend>
+
     <p>
       <label for="branding_logo_link"><%= l(:field_branding_logo_link) %></label>
       <%= select_tag 'logo_link',
@@ -75,103 +85,110 @@
       <em class="info"><%= l(:text_branding_logo_link_url_hint) %></em>
     </p>
     <p>
-      <label for="branding_show_version_footer">Show Redmine Version in Footer</label>
-      <%= check_box_tag 'show_version_footer', '1', Setting.plugin_redmine_branding['show_version_footer'] != '0', id: 'branding_show_version_footer' %>
+      <label for="branding_whitelabel_app_name"><%= l(:field_branding_whitelabel_app_name) %></label>
+      <%= text_field_tag 'whitelabel_app_name', settings['whitelabel_app_name'], id: 'branding_whitelabel_app_name', size: 40,
+                         placeholder: l(:text_branding_whitelabel_app_name_placeholder) %>
+      <em class="info"><%= l(:text_branding_whitelabel_app_name_hint) %></em>
     </p>
     <p>
-      <label for="branding_override_footer">Override All Footers</label>
-      <%= check_box_tag 'override_footer', '1', Setting.plugin_redmine_branding['override_footer'] == '1', id: 'branding_override_footer' %>
-      <em class="info">When enabled, replaces Redmine and all plugin footers with your custom footer below.</em>
+      <label for="branding_show_version_footer"><%= l(:field_branding_show_version_footer) %></label>
+      <%= check_box_tag 'show_version_footer', '1', RedmineBranding::Settings.show_version_footer?, id: 'branding_show_version_footer' %>
     </p>
     <p>
-      <label for="branding_custom_footer">Custom Footer HTML / Text</label>
-      <%= text_area_tag 'custom_footer', Setting.plugin_redmine_branding['custom_footer'], id: 'branding_custom_footer', rows: 3, cols: 60, placeholder: 'Powered by Synora Studio &copy; 2026' %>
+      <label for="branding_override_footer"><%= l(:field_branding_override_footer) %></label>
+      <%= check_box_tag 'override_footer', '1', RedmineBranding::Settings.override_footer?, id: 'branding_override_footer' %>
+      <em class="info"><%= l(:text_branding_override_footer_hint) %></em>
     </p>
     <p>
-      <label for="branding_hide_admin_info">Hide Administration &rarr; Information</label>
-      <%= check_box_tag 'hide_admin_info', '1', Setting.plugin_redmine_branding['hide_admin_info'] == '1', id: 'branding_hide_admin_info' %>
-      <em class="info">Hides the Redmine Information link from the Administration menu.</em>
+      <label for="branding_custom_footer"><%= l(:field_branding_custom_footer) %></label>
+      <%= text_area_tag 'custom_footer', settings['custom_footer'], id: 'branding_custom_footer', rows: 3, cols: 60,
+                        placeholder: l(:text_branding_custom_footer_placeholder) %>
+      <em class="info"><%= l(:text_branding_custom_footer_hint) %></em>
     </p>
     <p>
-      <label for="branding_whitelabel_app_name">White-Label App Name</label>
-      <%= text_field_tag 'whitelabel_app_name', Setting.plugin_redmine_branding['whitelabel_app_name'], id: 'branding_whitelabel_app_name', size: 40, placeholder: 'e.g. Synora Workspace' %>
-      <em class="info">Replaces "Redmine" in page titles and meta descriptions.</em>
+      <label for="branding_hide_admin_info"><%= l(:field_branding_hide_admin_info) %></label>
+      <%= check_box_tag 'hide_admin_info', '1', RedmineBranding::Settings.hide_admin_info?, id: 'branding_hide_admin_info' %>
+      <em class="info"><%= l(:text_branding_hide_admin_info_hint) %></em>
     </p>
   </fieldset>
 
-  <fieldset class="box tabular">
-    <legend>Help (?) Menu</legend>
+  <fieldset class="box tabular settings">
+    <legend><%= l(:label_branding_help_menu) %></legend>
+
     <p>
-      <label for="branding_rebrand_help_menu">Enable Help Menu Customization</label>
-      <%= check_box_tag 'rebrand_help_menu', '1', Setting.plugin_redmine_branding['rebrand_help_menu'] == '1', id: 'branding_rebrand_help_menu' %>
+      <label for="branding_rebrand_help_menu"><%= l(:field_branding_rebrand_help_menu) %></label>
+      <%= check_box_tag 'rebrand_help_menu', '1', RedmineBranding::Settings.rebrand_help_menu?, id: 'branding_rebrand_help_menu' %>
     </p>
     <p>
-      <label for="branding_hide_help_menu">Hide Entire Help (?) Menu</label>
-      <%= check_box_tag 'hide_help_menu', '1', Setting.plugin_redmine_branding['hide_help_menu'] == '1', id: 'branding_hide_help_menu' %>
+      <label for="branding_hide_help_menu"><%= l(:field_branding_hide_help_menu) %></label>
+      <%= check_box_tag 'hide_help_menu', '1', RedmineBranding::Settings.hide_help_menu?, id: 'branding_hide_help_menu' %>
     </p>
-    <%
-      s = Setting.plugin_redmine_branding || {}
-      help_rows = [
-        ['Guide',               'help_guide_enabled',     'help_custom_guide_label', 'help_custom_guide_url', 'User Guide',          'https://docs.example.com'],
-        ['Macros',              'help_macros_enabled',    'help_macros_label',       'help_macros_url',       'Wiki Macros',         'Leave blank for local /help/wiki_syntax'],
-        ['Changelog',           'help_changelog_enabled', 'help_changelog_label',    'help_changelog_url',    'Changelog',           'https://docs.example.com/changelog'],
-        ['Security Advisories', 'help_security_enabled',  'help_security_label',     'help_security_url',     'Security Advisories', 'https://docs.example.com/security']
-      ]
-    %>
-    <% help_rows.each do |title, en_key, lbl_key, url_key, lbl_ph, url_ph| %>
+
+    <% RedmineBranding::HelpMenu::ENTRIES.each do |entry| %>
       <p class="branding-help-item-row">
-        <label><%= title %></label>
+        <label for="branding_<%= entry[:enabled_key] %>"><%= l(entry[:title]) %></label>
         <span style="display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <%= check_box_tag en_key, '1', s[en_key] == '1' %>
-          <span>Show</span>
-          <%= text_field_tag lbl_key, s[lbl_key], size: 20, placeholder: lbl_ph %>
-          <%= text_field_tag url_key, s[url_key], size: 34, placeholder: url_ph %>
+          <%= check_box_tag entry[:enabled_key], '1', RedmineBranding::Settings.enabled?(entry[:enabled_key]),
+                            id: "branding_#{entry[:enabled_key]}" %>
+          <span><%= l(:button_branding_show) %></span>
+          <%= text_field_tag entry[:label_key], settings[entry[:label_key]], size: 20, placeholder: l(entry[:title]) %>
+          <%= text_field_tag entry[:url_key], settings[entry[:url_key]], size: 34,
+                             placeholder: l(entry[:url_placeholder]) %>
         </span>
       </p>
     <% end %>
+
     <script>
-      (function() {
-        var hideChk = document.getElementById('branding_hide_help_menu');
-        if (!hideChk) return;
+      (function () {
+        var hideCheckbox = document.getElementById('branding_hide_help_menu');
+        if (!hideCheckbox) {
+          return;
+        }
+
         function syncHelpRows() {
-          var disabled = hideChk.checked;
+          // Nur abdunkeln, nicht abschalten: abgeschaltete Felder werden nicht
+          // mitgeschickt, und ihr gespeicherter Wert ginge beim Speichern verloren.
+          var dimmed = hideCheckbox.checked;
           var rows = document.querySelectorAll('.branding-help-item-row');
           for (var i = 0; i < rows.length; i++) {
-            rows[i].style.opacity = disabled ? '0.45' : '1';
-            var inputs = rows[i].querySelectorAll('input');
-            for (var j = 0; j < inputs.length; j++) inputs[j].disabled = disabled;
+            rows[i].style.opacity = dimmed ? '0.45' : '1';
           }
         }
-        hideChk.addEventListener('change', syncHelpRows);
+
+        hideCheckbox.addEventListener('change', syncHelpRows);
         syncHelpRows();
       })();
     </script>
   </fieldset>
 
-  <fieldset class="box tabular">
-    <legend>Login Page</legend>
+  <fieldset class="box tabular settings">
+    <legend><%= l(:label_branding_login_page) %></legend>
+
     <p>
       <label for="branding_login_logo"><%= l(:field_branding_login_logo) %></label>
       <%= hidden_field_tag 'login_logo', '0', id: nil %>
       <%= check_box_tag 'login_logo', '1', RedmineBranding::Settings.login_logo?, id: 'branding_login_logo' %>
     </p>
     <p>
-      <label for="branding_custom_login_title">Custom Login Welcome Title</label>
-      <%= text_field_tag 'custom_login_title', Setting.plugin_redmine_branding['custom_login_title'], id: 'branding_custom_login_title', size: 40, placeholder: 'Sign in to Synora Workspace' %>
+      <label for="branding_custom_login_title"><%= l(:field_branding_custom_login_title) %></label>
+      <%= text_field_tag 'custom_login_title', settings['custom_login_title'], id: 'branding_custom_login_title', size: 40,
+                         placeholder: l(:text_branding_custom_login_title_placeholder) %>
+      <em class="info"><%= l(:text_branding_custom_login_title_hint) %></em>
     </p>
   </fieldset>
 
-  <fieldset class="box tabular">
-    <legend>Custom CSS</legend>
+  <fieldset class="box tabular settings">
+    <legend><%= l(:label_branding_custom_css) %></legend>
+
     <p>
-      <label for="branding_custom_css">Custom CSS Override</label>
-      <%= text_area_tag 'custom_css', Setting.plugin_redmine_branding['custom_css'], id: 'branding_custom_css', rows: 4, cols: 60, placeholder: '#top-menu { background: #1e293b; }' %>
-      <em class="info">Optional custom CSS injected across all pages for full theme white-labeling.</em>
+      <label for="branding_custom_css"><%= l(:field_branding_custom_css) %></label>
+      <%= text_area_tag 'custom_css', settings['custom_css'], id: 'branding_custom_css', rows: 4, cols: 60,
+                        placeholder: l(:text_branding_custom_css_placeholder) %>
+      <em class="info"><%= l(:text_branding_custom_css_hint) %></em>
     </p>
   </fieldset>
 
   <p>
     <%= submit_tag l(:button_save) %>
   </p>
-  <% end %>
-</div>
+<% end %>

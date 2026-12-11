@@ -78,7 +78,7 @@
   }
 }
 
-/* --- Anmeldeseite: Logo über dem Formular ----------------------------------- */
+/* --- Anmeldeseite: Logo und eigener Titel über dem Formular ------------------ */
 
 :where(.branding-login-logo) {
   margin: 3em auto 1.5em;
@@ -93,7 +93,13 @@
   max-height: 80px;
 }
 
-/* Formular rückt an das Logo heran */
-.branding-login-logo + #login-form {
+:where(.branding-login-title) {
+  margin: 0 auto 1.5em;
+  text-align: center;
+}
+
+/* Formular rückt an Logo bzw. Titel heran */
+.branding-login-logo + #login-form,
+.branding-login-title + #login-form {
   margin-top: 0;
 }

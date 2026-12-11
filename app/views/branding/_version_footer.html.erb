@@ -1,134 +1,124 @@
 <%-
-  override_footer = Setting.plugin_redmine_branding['override_footer'] == '1'
-  custom_footer = Setting.plugin_redmine_branding['custom_footer'].to_s.strip
-  show_version = Setting.plugin_redmine_branding['show_version_footer'] != '0'
-  hide_admin_info = Setting.plugin_redmine_branding['hide_admin_info'] == '1'
-  whitelabel_name = Setting.plugin_redmine_branding['whitelabel_app_name'].to_s.strip
-  custom_login_title = Setting.plugin_redmine_branding['custom_login_title'].to_s.strip
-  custom_css = Setting.plugin_redmine_branding['custom_css'].to_s.strip
+  # Eigenes CSS, eigener Footer, Version im Footer und der eigene App-Name in
+  # der Meta-Beschreibung.
+  #
+  # Alles Übrige läuft serverseitig: der App-Name ersetzt Setting.app_title
+  # (Whitelabel::SettingPatch), der Begrüßungstitel steht über
+  # view_account_login_top. Hier bleiben nur die Stellen, die Redmine in
+  # layouts/base.html.erb fest verdrahtet hat (Footer, Meta-Beschreibung).
+
+  show_version = RedmineBranding::Settings.show_version_footer?
+  custom_footer = RedmineBranding::Settings.custom_footer
+  override_footer = RedmineBranding::Settings.override_footer? && custom_footer.present?
+  custom_css = RedmineBranding::Settings.custom_css
+  whitelabel_name = RedmineBranding::Settings.whitelabel_app_name
+
+  version_badge = content_tag(:span, Redmine::VERSION.to_s, class: 'branding-version')
+
+  # Eigener Footer: verwaltetes HTML (Skript-Blöcke werden samt Inhalt
+  # entfernt, Rails' sanitize filtert die Attribute), einmal gesetzt – ein
+  # zweites innerHTML += würde den Footer neu parsen und Listener verlieren.
+  # Ohne Override wird die Version nur angehängt, egal ob der Footer einen
+  # Link hat oder nicht.
+  footer_html = nil
+  if override_footer
+    footer_html = sanitize(RedmineBranding::Sanitizer.html(custom_footer))
+    footer_html = safe_join([footer_html, version_badge], ' ') if show_version
+  elsif show_version
+    footer_html = safe_join([' ', version_badge])
+  end
 -%>
 <%- if custom_css.present? -%>
 <style>
-<%= raw(custom_css) %>
+<%= raw RedmineBranding::Sanitizer.css(custom_css) %>
 </style>
 <%- end -%>
-<%- if custom_login_title.present? -%>
+<%- if footer_html || whitelabel_name.present? -%>
 <script>
-  document.addEventListener("DOMContentLoaded", function() {
-    var loginForm = document.querySelector("#login-form");
-    if (loginForm) {
-      var h = document.createElement("h2");
-      h.style.textAlign = "center";
-      h.style.marginBottom = "12px";
-      h.textContent = <%= custom_login_title.to_json.html_safe %>;
-      loginForm.insertBefore(h, loginForm.firstChild);
+  (function () {
+    <%- if whitelabel_name.present? -%>
+    var metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) {
+      metaDescription.setAttribute('content', <%= whitelabel_name.to_json.html_safe %>);
     }
-  });
-</script>
-<%- end -%>
-<%- if hide_admin_info -%>
-<style>
-  #admin-menu a.info, a[href$="/admin/info"] { display: none !important; }
-</style>
-<%- end -%>
-<%- if whitelabel_name.present? -%>
-<script>
-  document.addEventListener("DOMContentLoaded", function() {
-    if (document.title.indexOf("Redmine") !== -1) {
-      document.title = document.title.split("Redmine").join(<%= whitelabel_name.to_json.html_safe %>);
-    }
-    var metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc && metaDesc.content.indexOf("Redmine") !== -1) {
-      metaDesc.content = metaDesc.content.split("Redmine").join(<%= whitelabel_name.to_json.html_safe %>);
-    }
-  });
-</script>
-<%- end -%>
-<%- if override_footer && custom_footer.present? -%>
-<script>
-  document.addEventListener("DOMContentLoaded", function() {
-    var footer = document.querySelector("div#footer");
+    <%- end -%>
+    <%- if footer_html -%>
+    <%- if override_footer -%>
+    var footer = document.querySelector('div#footer');
     if (footer) {
-      footer.innerHTML = <%= custom_footer.to_json.html_safe %>;
-      <%- if show_version -%>
-      footer.innerHTML += " <span class='redmine-version'>(<%= Redmine::VERSION %>)</span>";
-      <%- end -%>
+      footer.innerHTML = <%= footer_html.to_json.html_safe %>;
     }
-  });
-</script>
-<%- elsif show_version -%>
-<script>
-  document.addEventListener("DOMContentLoaded", function() {
-    var footerLink = document.querySelector("div#footer a:last-child");
-    if (footerLink) {
-      footerLink.textContent += " <%= Redmine::VERSION %>";
+    <%- else -%>
+    var footer = document.querySelector('div#footer');
+    if (footer) {
+      footer.insertAdjacentHTML('beforeend', <%= footer_html.to_json.html_safe %>);
     }
-  });
+    <%- end -%>
+    <%- end -%>
+  })();
 </script>
 <%- end -%>
 
-<% if Setting.plugin_redmine_branding['rebrand_help_menu'] == '1' %>
-  <%
-    bs = Setting.plugin_redmine_branding || {}
-    hide_all = bs['hide_help_menu'] == '1'
-    cfg = {
-      guide:     { show: bs['help_guide_enabled'] == '1',     label: bs['help_custom_guide_label'].presence || 'User Guide',          url: bs['help_custom_guide_url'].to_s.strip },
-      macros:    { show: bs['help_macros_enabled'] == '1',    label: bs['help_macros_label'].presence || 'Wiki Macros',               url: bs['help_macros_url'].to_s.strip },
-      changelog: { show: bs['help_changelog_enabled'] == '1', label: bs['help_changelog_label'].presence || 'Changelog',              url: bs['help_changelog_url'].to_s.strip },
-      security:  { show: bs['help_security_enabled'] == '1',  label: bs['help_security_label'].presence || 'Security Advisories',     url: bs['help_security_url'].to_s.strip }
-    }
-  %>
-  <script>
-    (function() {
-      var hideAll = <%= hide_all ? 'true' : 'false' %>;
-      var cfg = <%= cfg.to_json.html_safe %>;
+<%- if RedmineBranding::Settings.rebrand_help_menu? || RedmineBranding::Settings.hide_help_menu? -%>
+<script>
+  (function () {
+    var hideHelpMenu = <%= RedmineBranding::Settings.hide_help_menu? ? 'true' : 'false' %>;
+    var helpItems = <%= RedmineBranding::HelpMenu.config.to_json.html_safe %>;
 
-      function applyHelpMenu() {
-        if (hideAll) {
-          var topHelp = document.querySelector('#top-menu a.help');
-          if (topHelp && topHelp.parentElement) topHelp.parentElement.remove();
-          return;
+    // Zuordnung über die Adresse (sprachunabhängig) statt über die
+    // Beschriftung. Jeder Eintrag wird einmal behandelt
+    // (data-branding-help), damit ein erneuter Aufruf nichts doppelt ändert.
+    function applyHelpMenu() {
+      var menu = document.getElementById('top-menu');
+      if (!menu) {
+        return;
+      }
+
+      if (hideHelpMenu) {
+        var helpLink = menu.querySelector('a.help');
+        if (helpLink && helpLink.parentElement) {
+          helpLink.parentElement.remove();
         }
-        var helpLinks = document.querySelectorAll('a');
-        for (var i = 0; i < helpLinks.length; i++) {
-          var a = helpLinks[i];
-          if (a.dataset && a.dataset.brandingApplied) continue;
-          if (a.classList && a.classList.contains('help')) continue;
-          var href = a.getAttribute('href') || '';
-          var text = (a.textContent || '').trim();
-          var item = null;
+        return;
+      }
 
-          if (text === 'Redmine Guide' || href.indexOf('redmine.org/guide') !== -1) {
-            item = cfg.guide;
-          } else if (text === 'Redmine Macros' || href.indexOf('wiki_syntax') !== -1) {
-            item = cfg.macros;
-          } else if (text === 'Redmine Changelog' || href.indexOf('redmine.org/projects/redmine/wiki/Changelog') !== -1) {
-            item = cfg.changelog;
-          } else if (text === 'Redmine Security Advisories' || href.indexOf('redmine.org/projects/redmine/wiki/Security_Advisories') !== -1) {
-            item = cfg.security;
+      var links = menu.querySelectorAll('a[href]');
+      for (var i = 0; i < links.length; i++) {
+        var link = links[i];
+        if (link.getAttribute('data-branding-help')) {
+          continue;
+        }
+        var href = link.getAttribute('href') || '';
+        for (var j = 0; j < helpItems.length; j++) {
+          var item = helpItems[j];
+          if (href.indexOf(item.match) === -1) {
+            continue;
           }
-
-          if (item) {
-            if (a.dataset) a.dataset.brandingApplied = '1';
-            if (!item.show) {
-              if (a.parentElement) a.parentElement.remove();
-            } else {
-              a.textContent = item.label;
-              if (item.url) a.setAttribute('href', item.url);
+          if (!item.show) {
+            if (link.parentElement) {
+              link.parentElement.remove();
             }
+          } else {
+            if (item.label) {
+              link.textContent = item.label;
+            }
+            if (item.url) {
+              link.setAttribute('href', item.url);
+              link.setAttribute('target', '_blank');
+              link.setAttribute('rel', 'noopener');
+            }
+            link.setAttribute('data-branding-help', '1');
           }
-        }
-        var dividers = document.querySelectorAll('#top-menu li.divider');
-        for (var d = 0; d < dividers.length; d++) {
-          dividers[d].style.display = 'none';
+          break;
         }
       }
+    }
 
-      applyHelpMenu();
+    if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', applyHelpMenu);
-      if (window.MutationObserver && document.body) {
-        new MutationObserver(applyHelpMenu).observe(document.body, { childList: true, subtree: true });
-      }
-    })();
-  </script>
-<% end %>
+    } else {
+      applyHelpMenu();
+    }
+  })();
+</script>
+<%- end -%>

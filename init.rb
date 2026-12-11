@@ -14,7 +14,7 @@ Redmine::Plugin.register :redmine_branding do
   author 'stbt.de'
   author_url 'https://stbt.de/'
   description 'Logo im Kopf, Logo auf der Anmeldeseite und Favicon – für jedes Theme.'
-  version '1.2.0'
+  version '1.2.1'
   url 'https://github.com/stbt-de/redmine-branding'
   requires_redmine version_or_higher: '6.0.0'
 
@@ -56,8 +56,14 @@ Redmine::Plugin.register :redmine_branding do
 end
 
 # Hook-Klasse laden, damit sie sich bei Redmine registriert (Zeitwerk lädt
-# lib/ nur bei Bedarf), das Favicon für alle Seiten umstellen und die
-# Benutzereinstellung "Logo verlinkt auf" ergänzen
+# lib/ nur bei Bedarf), das Favicon für alle Seiten umstellen, die
+# Benutzereinstellung "Logo verlinkt auf" ergänzen und die beiden
+# serverseitigen Korrekturen anbringen: eigener App-Name und ausgeblendeter
+# Menüpunkt "Information".
 RedmineBranding::Hooks
 ApplicationHelper.prepend(RedmineBranding::FaviconHelper) unless ApplicationHelper < RedmineBranding::FaviconHelper
 UserPreference.include(RedmineBranding::UserPreferencePatch) unless UserPreference < RedmineBranding::UserPreferencePatch
+Setting.singleton_class.prepend(RedmineBranding::Whitelabel::SettingPatch) unless
+  Setting.singleton_class.ancestors.include?(RedmineBranding::Whitelabel::SettingPatch)
+Redmine::MenuManager::MenuHelper.prepend(RedmineBranding::AdminMenuPatch) unless
+  Redmine::MenuManager::MenuHelper.ancestors.include?(RedmineBranding::AdminMenuPatch)

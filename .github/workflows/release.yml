@@ -1,0 +1,73 @@
+name: Release
+
+# Baut bei einem Tag v* das Release-Zip (redmine-branding-v*.zip mit dem
+# Ordner redmine_branding/) und hängt es an das GitHub-Release.
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version ohne führendes v, z. B. 1.2.1'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    name: Build and publish the release zip
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Determine the version
+        id: version
+        run: |
+          if [ -n "${{ github.event.inputs.version }}" ]; then
+            version="${{ github.event.inputs.version }}"
+          else
+            version="${GITHUB_REF_NAME#v}"
+          fi
+
+          declared="$(sed -n "s/^ *version '\(.*\)'/\1/p" init.rb)"
+          if [ "$declared" != "$version" ]; then
+            echo "::error::init.rb declares version '$declared' but the release is '$version'"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Check that the localisation is complete
+        run: |
+          ruby -ryaml -e '
+            en = YAML.safe_load(File.read("config/locales/en.yml")).fetch("en").keys.sort
+            de = YAML.safe_load(File.read("config/locales/de.yml")).fetch("de").keys.sort
+            abort "en.yml and de.yml do not have the same keys" unless en == de
+          '
+
+      - name: Build the zip
+        run: |
+          mkdir -p build/redmine_branding
+          rsync -a \
+            --exclude '.git' \
+            --exclude '.github' \
+            --exclude 'dev' \
+            --exclude 'test' \
+            --exclude 'build' \
+            ./ build/redmine_branding/
+          cd build
+          zip --quiet --recurse-paths "../redmine-branding-v${{ steps.version.outputs.version }}.zip" redmine_branding
+
+      - name: Upload the workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: redmine-branding-v${{ steps.version.outputs.version }}
+          path: redmine-branding-v${{ steps.version.outputs.version }}.zip
+
+      - name: Publish the GitHub release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: redmine-branding-v${{ steps.version.outputs.version }}.zip
+          generate_release_notes: true

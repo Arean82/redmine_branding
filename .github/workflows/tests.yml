@@ -1,0 +1,137 @@
+name: Tests
+
+# Plugin-Tests gegen alle unterstützten Redmine-Versionen. Läuft wie
+# dev/run-tests.sh, nur ohne Docker: Redmine wird ausgecheckt, das Plugin
+# landet unter plugins/redmine_branding, die Datenbank ist SQLite.
+
+on:
+  push:
+    branches: ['**']
+    tags-ignore: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    name: Syntax, templates, locales
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+
+      - name: Ruby syntax
+        run: |
+          status=0
+          while IFS= read -r file; do
+            if ! ruby -c "$file" > /dev/null; then
+              echo "::error file=$file::Ruby syntax error"
+              status=1
+            fi
+          done < <(find . -name '*.rb' -not -path './.git/*' | sort)
+          exit $status
+
+      - name: ERB templates
+        run: |
+          ruby -rerb -e '
+            failures = []
+            Dir.glob("app/views/**/*.erb").sort.each do |file|
+              begin
+                ERB.new(File.read(file), trim_mode: "-").src
+              rescue SyntaxError => e
+                failures << "#{file}: #{e.message}"
+              end
+            end
+            unless failures.empty?
+              failures.each { |f| warn "::error::#{f}" }
+              exit 1
+            end
+          '
+
+      - name: Locale files are valid YAML
+        run: |
+          ruby -ryaml -e '
+            ARGV.each do |file|
+              begin
+                YAML.safe_load(File.read(file))
+              rescue Psych::SyntaxError => e
+                warn "::error file=#{file}::#{e.message}"
+                exit 1
+              end
+            end
+          ' config/locales/*.yml
+
+      - name: English and German use the same keys
+        run: |
+          ruby -ryaml -e '
+            en = YAML.safe_load(File.read("config/locales/en.yml")).fetch("en").keys.sort
+            de = YAML.safe_load(File.read("config/locales/de.yml")).fetch("de").keys.sort
+            missing_de = en - de
+            missing_en = de - en
+            unless missing_de.empty? && missing_en.empty?
+              warn "::error::missing in de.yml: #{missing_de.join(", ")}" unless missing_de.empty?
+              warn "::error::missing in en.yml: #{missing_en.join(", ")}" unless missing_en.empty?
+              exit 1
+            end
+          '
+
+  plugin-tests:
+    name: Redmine ${{ matrix.redmine }} / Ruby ${{ matrix.ruby }}
+    runs-on: ubuntu-latest
+    env:
+      RAILS_ENV: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - redmine: '7.0-stable'
+            ruby: '4.0'
+          - redmine: '6.1-stable'
+            ruby: '3.4'
+          - redmine: '6.0-stable'
+            ruby: '3.3'
+    steps:
+      - name: Checkout Redmine
+        uses: actions/checkout@v4
+        with:
+          repository: redmine/redmine
+          ref: ${{ matrix.redmine }}
+          path: redmine
+
+      - name: Checkout plugin
+        uses: actions/checkout@v4
+        with:
+          path: redmine/plugins/redmine_branding
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+
+      - name: Configure the database
+        working-directory: redmine
+        run: |
+          printf 'test:\n  adapter: sqlite3\n  database: db/test.sqlite3\n' > config/database.yml
+
+      - name: Install gems
+        working-directory: redmine
+        run: |
+          bundle config set --local without development
+          bundle install --jobs 4 --retry 3
+
+      - name: Prepare the test database
+        working-directory: redmine
+        run: bundle exec rails db:prepare
+
+      - name: Run the plugin tests
+        working-directory: redmine
+        run: bundle exec rails redmine:plugins:test NAME=redmine_branding

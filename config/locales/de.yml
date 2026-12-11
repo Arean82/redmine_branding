@@ -35,3 +35,46 @@ de:
   error_branding_blank: Bitte eine Datei auswählen.
   error_branding_too_large: Die Datei ist größer als %{size}.
   error_branding_type: Dieses Dateiformat wird hier nicht unterstützt.
+
+  label_branding_badge: "v%{version} · White-Label-Paket"
+  label_branding_help_menu: Hilfe-Menü (?)
+  label_branding_login_page: Anmeldeseite
+  label_branding_custom_css: Eigenes CSS
+
+  field_branding_whitelabel_app_name: Eigener App-Name
+  text_branding_whitelabel_app_name_placeholder: z. B. Synora Workspace
+  text_branding_whitelabel_app_name_hint: Ersetzt den Namen der Anwendung in Seitentiteln, Kopfzeile, Feeds und Mail-Betreffs. Leer lassen, um Redmines App-Titel zu behalten.
+
+  field_branding_show_version_footer: Redmine-Version im Fuß anzeigen
+  field_branding_override_footer: Fuß ersetzen
+  text_branding_override_footer_hint: Ersetzt Redmines Fuß durch den eigenen Fuß unten.
+  field_branding_custom_footer: Eigener Fuß (HTML/Text)
+  text_branding_custom_footer_placeholder: Powered by Beispiel GmbH &copy; 2026
+  text_branding_custom_footer_hint: Einfaches HTML bleibt erhalten; Skripte, Ereignis-Attribute und javascript:-Adressen werden entfernt.
+
+  field_branding_hide_admin_info: Administration &rarr; Informationen ausblenden
+  text_branding_hide_admin_info_hint: Entfernt den Menüpunkt für alle; die Seite bleibt über ihre Adresse erreichbar.
+
+  field_branding_rebrand_help_menu: Hilfe-Menü (?) anpassen
+  field_branding_hide_help_menu: Ganzes Hilfe-Menü (?) ausblenden
+  button_branding_show: Anzeigen
+
+  help_branding_guide: Anleitung
+  help_branding_macros: Makros
+  help_branding_changelog: Änderungen
+  help_branding_security: Sicherheitshinweise
+
+  text_branding_help_guide_url_placeholder: https://docs.example.com/guide
+  text_branding_help_macros_url_placeholder: Leer für das lokale /help/wiki_syntax
+  text_branding_help_changelog_url_placeholder: https://docs.example.com/changelog
+  text_branding_help_security_url_placeholder: https://docs.example.com/security
+
+  field_branding_custom_login_title: Eigener Begrüßungstitel auf der Anmeldeseite
+  text_branding_custom_login_title_placeholder: Anmeldung bei Beispiel Workspace
+  text_branding_custom_login_title_hint: Steht über dem Anmeldeformular.
+
+  field_branding_custom_css: Eigenes CSS
+  text_branding_custom_css_placeholder: "#top-menu { background: #1e293b; }"
+  text_branding_custom_css_hint: Wird auf jeder Seite nach den Stylesheets des Themes eingebunden.
+
+  error_branding_help_url: Bitte eine gültige Adresse für %{field} angeben (beginnend mit / oder https://).

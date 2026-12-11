@@ -7,10 +7,24 @@ independent of the selected theme:
 - **Logo in the header** before the page title; on mobile before the project selector.
 - **Logo link** – where the logo points to (home, my page, projects or a custom
   address), as a default for everyone and, if they like, per user under *My account*.
-- **Logo on the login page** above the form (can be switched off), plus **Custom Login Welcome Title**.
+- **Logo on the login page** above the form (can be switched off), plus a **custom
+  welcome title** above the form.
 - **Favicon** – replaces the theme's favicon.
-- **White-Labeling** – custom app name in page titles/meta, footer override, hide *Administration → Information*, and **Custom CSS** override.
-- **Help (?) Menu Rebranding** – removes external `redmine.org` links (*Redmine Guide*, *Changelog*, *Security Advisories*), renames *Redmine Macros*, and optionally adds a custom Guide label & URL.
+- **White-label app name** – the application name in page titles, the header, feeds
+  and mail subjects. It is applied on the server, so it holds for every page and for
+  every request, not only for the first one. The `<meta name="description">` tag,
+  which Redmine hard-codes in its layout, is corrected by a small script.
+- **Custom footer** – replaces Redmine's footer. Basic HTML is kept; scripts, event
+  handlers and `javascript:` addresses are removed. The Redmine version can be
+  appended (on by default).
+- **Hide *Administration → Information*** – the menu item is skipped while the menu
+  is rendered, so it is not part of the HTML; the page stays reachable by its address.
+- **Help (?) menu** – customize or hide the help entries. Entries are matched by
+  their address (`redmine.org/guide`, `/help/wiki_syntax`, …), not by their English
+  label, so it also works in a German or otherwise translated interface. Addresses
+  are validated like the logo link.
+- **Custom CSS** – added to every page after the theme's stylesheets. A `</`
+  sequence is removed so the style block cannot be closed.
 
 Tested with Redmine's themes Default, Alternate and Classic, and with
 [Klar](https://github.com/stbt-de/redmine-klar-theme), which styles the logo itself.
@@ -57,8 +71,8 @@ Then, under *Administration → Branding*:
 
 Logo link: default "My page" (anonymous visitors go to the home page). A custom
 address may be relative to the installation (`/projects/internal`) or start with
-`https://`. Users can pick home, my page or projects in their preferences; only
-administrators can set a custom address.
+`https://`. Users can pick home, my page, projects or a custom address of their own
+in their preferences (*My account*); without a valid address the default applies.
 
 The interface is available in English and German.
 
@@ -84,6 +98,19 @@ The plugin requires Redmine 6.0 or later.
   `Content-Security-Policy: sandbox`, so embedded scripts do not run.
 - The favicon replaces Redmine's own favicon tag (no second tag next to it).
 - The user preference is stored like Redmine's own preferences.
+- The white-label name is a prepended module on `Setting.app_title`, so page titles,
+  the header, feeds and mail subjects all use it. Consequence: the *App title* field
+  under *Administration → Settings → General* shows the active name, and saving that
+  page unchanged writes it into Redmine's own setting. Without a white-label name
+  `app_title` is left untouched.
+- The custom CSS goes into a `<style>` block with every `</` removed; the custom
+  footer has unsafe elements such as `<script>` removed together with their content
+  and then runs through Rails' `sanitize` for the attributes. The footer is written
+  once (not appended to twice). The help addresses are validated like the logo link,
+  and a field that the form does not submit keeps its stored value.
+- The help menu is rewritten by a small script at the end of the page. It matches
+  entries by address and marks what it has touched, so a repeated run cannot change
+  an entry twice. It runs once per page, not on every DOM change.
 
 ### For theme authors
 
@@ -103,32 +130,50 @@ document.documentElement.setAttribute('data-branding-logo', 'theme');
 ```
 
 – the plugin then inserts nothing and the theme reads the meta tags. The login page
-logo (`.branding-login-logo`) is always rendered by the plugin; its base styles are
-wrapped in `:where()` so themes can override them without a specificity fight.
+logo (`.branding-login-logo`) and the custom welcome title
+(`.branding-login-title`, an `h2`) are always rendered by the plugin; their base
+styles are wrapped in `:where()` so themes can override them without a specificity
+fight.
 
 ## Development
 
-Tests run against a fresh Redmine in a container (Docker required):
+Tests run against Redmine's own test suite. In a container (Docker required):
 
 ```bash
 dev/run-tests.sh                        # Redmine 7.0
 REDMINE_VERSION=6.1 dev/run-tests.sh    # another version
 ```
 
+Or directly against a Redmine checkout with the plugin in `plugins/`:
+
+```bash
+RAILS_ENV=test bundle exec rails redmine:plugins:test NAME=redmine_branding
+```
+
+The same tests run in GitHub Actions (`.github/workflows/tests.yml`) for Redmine
+7.0, 6.1 and 6.0 on SQLite, next to a job that checks the Ruby syntax, compiles the
+ERB templates and verifies that `en.yml` and `de.yml` carry the same keys. Pushing a
+`v*` tag builds the release zip and attaches it to the GitHub release
+(`.github/workflows/release.yml`); the version in `init.rb` must match the tag.
+
 Code comments are written in German.
 
-## Built with AI assistance
+## Version 1.2.1
 
-This plugin was developed together with an AI coding assistant (Claude Code by
-Anthropic). Most of the code was written by the assistant; the direction, design
-decisions and review came from [stbt.de](https://stbt.de/). Every feature is covered by
-integration tests and was checked in a running Redmine with the themes listed above.
+Fixes and hardening for the white-label suite:
+
+- Custom footer: `<script>` blocks are removed together with their content (Rails'
+  `sanitize` alone kept the text), and the footer is still sanitised for attributes.
+- Help menu: hiding the menu no longer wipes the stored help labels and addresses.
+- Custom CSS: `</` can no longer close the style block.
+- Administration → Information: the menu item is skipped while the menu is rendered
+  instead of being hidden with CSS.
+- The custom welcome title is rendered by the server instead of being injected into
+  the login form by JavaScript.
+- All texts are translated (English, German); the settings page is one valid form
+  again.
 
 ## License
 
 MIT, see [`LICENSE`](LICENSE).
 
-
-## Version 1.2.0 Enhancements
-- **White-Labeling & Footer Control:** Custom Footer HTML/Text with **Override All Footers** toggle, **Show Redmine Version in Footer** toggle, **Hide Administration → Information** toggle, **White-Label App Name**, **Custom Login Welcome Title**, and **Custom CSS Override**.
-- **Feature Enhancements:** Added by **Arean Narrayan**.

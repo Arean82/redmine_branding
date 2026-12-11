@@ -17,8 +17,11 @@ Logo and favicon for Redmine – managed under *Administration → Branding*, wi
 
 * Logo in the header before the page title (on mobile before the project selector).
 * Logo link: home, my page, projects or a custom address – as a default and, if users like, per user.
-* Logo on the login page (can be switched off).
+* Logo on the login page (can be switched off) and a custom welcome title.
 * Favicon that replaces the theme's.
+* White-label app name in page titles, header, feeds and mail subjects, applied on the server.
+* Custom footer (filtered HTML), optional Redmine version, hiding *Administration → Information*.
+* Help (?) menu: entries matched by address, renameable, hideable; custom CSS.
 
 Tested with Redmine's themes Default, Alternate and Classic, and with the "Klar theme":https://github.com/stbt-de/redmine-klar-theme. English and German.
 
@@ -49,7 +52,7 @@ Restart Redmine. No database migration is needed. Then upload logo and favicon u
 
 ## Plugin version
 
-1.1.0
+1.2.1
 
 ## Redmine compatibility
 
