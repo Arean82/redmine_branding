@@ -1,0 +1,11 @@
+{
+  "name": "redmine-branding-dev",
+  "private": true,
+  "description": "Tests for the plugin's JavaScript (not shipped with the plugin).",
+  "scripts": {
+    "test": "node --test \"test/javascript/*.test.mjs\""
+  },
+  "devDependencies": {
+    "jsdom": "^31.2.0"
+  }
+}

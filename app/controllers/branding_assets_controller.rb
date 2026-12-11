@@ -1,8 +1,9 @@
 # frozen_string_literal: true
 
-# Liefert Logo und Favicon aus – öffentlich, denn beide stehen auch auf der
-# Anmeldeseite. Mit passender Prüfsumme (?v=…) darf der Browser die Datei
-# lange zwischenspeichern; eine neue Datei bekommt eine neue Adresse.
+# Liefert Logo, Favicon, dunkles Logo und Anmeldehintergrund aus – öffentlich,
+# denn sie stehen auch auf der Anmeldeseite. Mit passender Prüfsumme (?v=…)
+# darf der Browser die Datei lange zwischenspeichern; eine neue Datei bekommt
+# eine neue Adresse.
 class BrandingAssetsController < ApplicationController
   skip_before_action :check_if_login_required, :check_password_change, :check_twofa_activation
 
@@ -22,5 +23,10 @@ class BrandingAssetsController < ApplicationController
     response.headers['X-Content-Type-Options'] = 'nosniff'
 
     send_file asset.path(meta), type: meta['content_type'], disposition: 'inline'
+  end
+
+  # Web-App-Manifest (Startbildschirm): Name und Symbole aus dem Branding
+  def manifest
+    render json: RedmineBranding::Manifest.payload
   end
 end

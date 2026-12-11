@@ -42,4 +42,24 @@ class AssetTest < ActiveSupport::TestCase
       assert_equal :blank, error.reason
     end
   end
+
+  def test_svg_wird_beim_hochladen_bereinigt
+    store_branding('logo', 'logo-with-script.svg', 'image/svg+xml')
+
+    meta = RedmineBranding::Asset.new('logo').current
+    content = File.read(RedmineBranding::Asset.new('logo').path(meta))
+    assert_not_includes content, '<script'
+    assert_not_includes content, 'alert'
+    assert_not_includes content, 'onload'
+    assert_includes content, '<rect'
+  end
+
+  def test_restore_prueft_typ_und_groesse
+    assert_raises(RedmineBranding::Asset::InvalidUpload) do
+      RedmineBranding::Asset.new('favicon').restore!('image/jpeg', File.binread(File.join(RedmineBranding::TestHelper::FILES, 'logo.jpg')))
+    end
+    assert_raises(RedmineBranding::Asset::InvalidUpload) do
+      RedmineBranding::Asset.new('logo').restore!('image/png', '')
+    end
+  end
 end

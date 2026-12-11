@@ -4,8 +4,9 @@
   #
   # Alles Übrige läuft serverseitig: der App-Name ersetzt Setting.app_title
   # (Whitelabel::SettingPatch), der Begrüßungstitel steht über
-  # view_account_login_top. Hier bleiben nur die Stellen, die Redmine in
-  # layouts/base.html.erb fest verdrahtet hat (Footer, Meta-Beschreibung).
+  # view_account_login_top, der Hilfe-Eintrag kommt aus dem Menü. Hier bleiben
+  # nur die Stellen, die Redmine in layouts/base.html.erb fest verdrahtet hat
+  # (Footer, Meta-Beschreibung) und die alten Zusatz-Hilfeeinträge von Themes.
 
   show_version = RedmineBranding::Settings.show_version_footer?
   custom_footer = RedmineBranding::Settings.custom_footer
@@ -30,7 +31,7 @@
 -%>
 <%- if custom_css.present? -%>
 <style>
-<%= raw RedmineBranding::Sanitizer.css(custom_css) %>
+<%= raw RedmineBranding::Sanitizer.css(custom_css, allow_external: RedmineBranding::Settings.allow_external_css?) %>
 </style>
 <%- end -%>
 <%- if footer_html || whitelabel_name.present? -%>
@@ -59,33 +60,24 @@
 </script>
 <%- end -%>
 
-<%- if RedmineBranding::Settings.rebrand_help_menu? || RedmineBranding::Settings.hide_help_menu? -%>
+<%- if RedmineBranding::Settings.rebrand_help_menu? -%>
 <script>
   (function () {
-    var hideHelpMenu = <%= RedmineBranding::Settings.hide_help_menu? ? 'true' : 'false' %>;
+    // Nur die alten Zusatz-Einträge (Macros, Changelog, Sicherheit), die es
+    // in Themes und früheren Redmine-Fassungen gibt. Der Kern-Eintrag "Hilfe"
+    // wird serverseitig gesetzt (HelpMenu + Menü).
     var helpItems = <%= RedmineBranding::HelpMenu.config.to_json.html_safe %>;
 
-    // Zuordnung über die Adresse (sprachunabhängig) statt über die
-    // Beschriftung. Jeder Eintrag wird einmal behandelt
-    // (data-branding-help), damit ein erneuter Aufruf nichts doppelt ändert.
     function applyHelpMenu() {
       var menu = document.getElementById('top-menu');
       if (!menu) {
         return;
       }
 
-      if (hideHelpMenu) {
-        var helpLink = menu.querySelector('a.help');
-        if (helpLink && helpLink.parentElement) {
-          helpLink.parentElement.remove();
-        }
-        return;
-      }
-
       var links = menu.querySelectorAll('a[href]');
       for (var i = 0; i < links.length; i++) {
         var link = links[i];
-        if (link.getAttribute('data-branding-help')) {
+        if (link.getAttribute('data-branding-help') || link.classList.contains('help')) {
           continue;
         }
         var href = link.getAttribute('href') || '';

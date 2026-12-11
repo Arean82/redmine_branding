@@ -1,12 +1,13 @@
 # frozen_string_literal: true
 
 module RedmineBranding
-  # Aufbau des Hilfe-Menüs im Fuß jeder Seite.
+  # Hilfe-Menü (?) in der Kopfzeile.
   #
-  # Die Zuordnung erfolgt über die Adresse, nicht über die Beschriftung:
-  # Redmine 7 hat nur einen Help-Link (redmine.org/guide), Themes und ältere
-  # Fassungen haben weitere Einträge. Eine Suche nach englischem Text traf in
-  # einer deutschen Oberfläche keinen einzigen Eintrag.
+  # Redmine 6 und 7 haben dort genau einen Eintrag (:help) mit dem Ziel
+  # Redmine::Info.help_url. Er wird beim Plugin-Start neu gesetzt: Adresse und
+  # Beschriftung kommen dann aus den Einstellungen, das Ausblenden geschieht
+  # serverseitig. Die alten Zusatzeinträge (Macros, Changelog, Sicherheit)
+  # gibt es nur noch in Themes; für sie bleibt der kleine Skriptblock.
   module HelpMenu
     # Ein Eintrag: Adressbestandteil, Übersetzung der Bezeichnung, Schlüssel
     # für Schalter, Beschriftung und Adresse
@@ -47,10 +48,11 @@ module RedmineBranding
 
     module_function
 
-    # [{ 'match' => …, 'show' => true/false, 'label' => …, 'url' => … }, …]
+    # Zusatzeinträge, die nur per Skript erreichbar sind (Themes, ältere
+    # Fassungen) – ohne den Kern-Eintrag, den die Menü-Klasse übernimmt.
     def config
       state = Settings.read
-      ENTRIES.map do |entry|
+      ENTRIES.drop(1).map do |entry|
         {
           'match' => entry[:match],
           'show' => state[entry[:enabled_key]].to_s == '1',
@@ -58,6 +60,18 @@ module RedmineBranding
           'url' => state[entry[:url_key]].to_s.strip
         }
       end
+    end
+
+    # Eigene Beschriftung des Kern-Eintrags oder nil (dann gilt Redmines Text)
+    def label
+      custom = Settings.text('help_custom_guide_label')
+      Settings.rebrand_help_menu? && custom.present? ? custom : nil
+    end
+
+    # Eigene Adresse des Kern-Eintrags oder nil (dann gilt Redmines Adresse)
+    def custom_url
+      custom = Settings.text('help_custom_guide_url')
+      Settings.rebrand_help_menu? && LogoLink.valid_url?(custom) ? custom : nil
     end
 
     # Bezeichnung des Eintrags, dessen Adresse gespeichert werden soll

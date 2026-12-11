@@ -4,7 +4,12 @@ de:
   label_branding_current: Aktuell
   label_branding_new: Neue Datei
   label_branding_options: Optionen
+  label_branding_preview: Vorschau
+  label_branding_preview_header: Im Kopf
+  label_branding_preview_login: Auf der Anmeldeseite
+  label_branding_preview_favicon: Favicon
   button_branding_upload: Hochladen
+  button_branding_show: Anzeigen
 
   field_branding_logo: Logo
   button_branding_logo_remove: Logo entfernen
@@ -13,17 +18,34 @@ de:
   notice_branding_logo_saved: Logo gespeichert.
   notice_branding_logo_removed: Logo entfernt.
 
+  field_branding_logo_dark: Logo für den Dunkelmodus
+  button_branding_logo_dark_remove: Dunkles Logo entfernen
+  text_branding_logo_dark_none: Keine dunkle Variante – es gilt das normale Logo.
+  text_branding_logo_dark_hint: Erscheint, wenn das Betriebssystem eine dunkle Darstellung verlangt. Gleiche Formate und Größe wie das Logo.
+  notice_branding_logo_dark_saved: Dunkles Logo gespeichert.
+  notice_branding_logo_dark_removed: Dunkles Logo entfernt.
+
   field_branding_favicon: Favicon
   button_branding_favicon_remove: Favicon entfernen
   text_branding_favicon_none: Kein Favicon hinterlegt – es gilt das Favicon des Themes.
-  text_branding_favicon_hint: ICO, PNG oder SVG, höchstens 512 KB, quadratisch (z. B. 48 × 48 px oder SVG).
+  text_branding_favicon_hint: ICO, PNG, SVG, WebP oder AVIF, höchstens 512 KB, quadratisch (z. B. 48 × 48 px oder SVG).
   notice_branding_favicon_saved: Favicon gespeichert.
   notice_branding_favicon_removed: Favicon entfernt.
+
+  field_branding_login_background: Hintergrund der Anmeldeseite
+  button_branding_login_background_remove: Hintergrund entfernen
+  text_branding_login_background_none: Kein Hintergrundbild – es gilt der Hintergrund des Themes.
+  text_branding_login_background_hint: PNG, JPG, WebP, GIF oder SVG, höchstens 4 MB. Füllt das Fenster hinter dem Anmeldeformular.
+  notice_branding_login_background_saved: Hintergrund gespeichert.
+  notice_branding_login_background_removed: Hintergrund entfernt.
 
   field_branding_login_logo: Logo auf der Anmeldeseite
 
   field_branding_logo_link: Logo verlinkt auf
   field_branding_logo_link_url: Eigene Adresse
+  field_branding_logo_link_target: Logo öffnen
+  label_branding_target_self: Im selben Tab
+  label_branding_target_blank: In einem neuen Tab
   label_branding_logo_link_custom: Eigene Adresse
   label_branding_logo_link_default: "Standard (%{target})"
   text_branding_logo_link_hint: Vorgabe für alle; Benutzer können unter Mein Konto ein eigenes Ziel wählen, auch eine eigene Adresse. „Meine Seite“ führt nicht angemeldete Besucher zur Hauptseite.
@@ -32,49 +54,95 @@ de:
   text_branding_logo_link_url_placeholder: https://… oder /projects/…
   error_branding_logo_link_url: Bitte eine gültige eigene Adresse angeben (beginnend mit / oder https://).
 
-  error_branding_blank: Bitte eine Datei auswählen.
-  error_branding_too_large: Die Datei ist größer als %{size}.
-  error_branding_type: Dieses Dateiformat wird hier nicht unterstützt.
-
-  label_branding_badge: "v%{version} · White-Label-Paket"
-  label_branding_help_menu: Hilfe-Menü (?)
-  label_branding_login_page: Anmeldeseite
-  label_branding_custom_css: Eigenes CSS
+  label_branding_sizes: Logogrößen
+  field_branding_logo_max_height: Im Kopf
+  field_branding_login_logo_max_height: Auf der Anmeldeseite
+  text_branding_logo_size_hint: Höhe und Breite in Pixeln. Größere Bilder werden verkleinert, kleinere behalten ihre Größe; das Seitenverhältnis bleibt erhalten.
+  text_branding_login_logo_size_hint: Höhe und Breite in Pixeln für die Anmeldeseite.
 
   field_branding_whitelabel_app_name: Eigener App-Name
   text_branding_whitelabel_app_name_placeholder: z. B. Synora Workspace
   text_branding_whitelabel_app_name_hint: Ersetzt den Namen der Anwendung in Seitentiteln, Kopfzeile, Feeds und Mail-Betreffs. Leer lassen, um Redmines App-Titel zu behalten.
 
+  field_branding_theme_color: Farbe der Browserleiste
+  text_branding_theme_color_hint: Farbe der Browserleiste auf Mobilgeräten, als #rrggbb. Leer lassen für die Vorgabe des Browsers.
+
+  label_branding_footer: Fuß
   field_branding_show_version_footer: Redmine-Version im Fuß anzeigen
   field_branding_override_footer: Fuß ersetzen
   text_branding_override_footer_hint: Ersetzt Redmines Fuß durch den eigenen Fuß unten.
   field_branding_custom_footer: Eigener Fuß (HTML/Text)
   text_branding_custom_footer_placeholder: Powered by Beispiel GmbH &copy; 2026
   text_branding_custom_footer_hint: Einfaches HTML bleibt erhalten; Skripte, Ereignis-Attribute und javascript:-Adressen werden entfernt.
-
   field_branding_hide_admin_info: Administration &rarr; Informationen ausblenden
   text_branding_hide_admin_info_hint: Entfernt den Menüpunkt für alle; die Seite bleibt über ihre Adresse erreichbar.
 
+  label_branding_banner: Hinweisbalken
+  field_branding_banner_enabled: Hinweisbalken anzeigen
+  field_branding_banner_text: Text
+  text_branding_banner_placeholder: Wartung am Samstag ab 20 Uhr.
+  text_branding_banner_hint: Einfaches HTML ist erlaubt. Erscheint auf jeder Seite über dem Kopf.
+  field_branding_banner_level: Darstellung
+  label_branding_banner_info: Hinweis
+  label_branding_banner_warning: Warnung
+  label_branding_banner_danger: Wichtig
+
+  label_branding_help_menu: Hilfe-Menü (?)
   field_branding_rebrand_help_menu: Hilfe-Menü (?) anpassen
   field_branding_hide_help_menu: Ganzes Hilfe-Menü (?) ausblenden
-  button_branding_show: Anzeigen
-
   help_branding_guide: Anleitung
   help_branding_macros: Makros
   help_branding_changelog: Änderungen
   help_branding_security: Sicherheitshinweise
-
   text_branding_help_guide_url_placeholder: https://docs.example.com/guide
   text_branding_help_macros_url_placeholder: Leer für das lokale /help/wiki_syntax
   text_branding_help_changelog_url_placeholder: https://docs.example.com/changelog
   text_branding_help_security_url_placeholder: https://docs.example.com/security
 
+  label_branding_login_page: Anmeldeseite
+  field_branding_login_background_enabled: Hintergrundbild verwenden
+  text_branding_login_background_hint: Benötigt ein hochgeladenes Hintergrundbild.
   field_branding_custom_login_title: Eigener Begrüßungstitel auf der Anmeldeseite
   text_branding_custom_login_title_placeholder: Anmeldung bei Beispiel Workspace
   text_branding_custom_login_title_hint: Steht über dem Anmeldeformular.
 
+  label_branding_misc: Mail und App
+  field_branding_pwa_enabled: App-Manifest anbieten
+  text_branding_pwa_hint: Ermöglicht das Ablegen auf dem Startbildschirm mit Name, Farbe und Logo.
+  field_branding_mail_branding: Logo in Benachrichtigungsmails
+  text_branding_mail_branding_hint: Ergänzt das Logo im Kopf jeder Benachrichtigungsmail; der eigene Mail-Kopf des Admins bleibt unverändert.
+
+  label_branding_custom_css: Eigenes CSS
   field_branding_custom_css: Eigenes CSS
   text_branding_custom_css_placeholder: "#top-menu { background: #1e293b; }"
   text_branding_custom_css_hint: Wird auf jeder Seite nach den Stylesheets des Themes eingebunden.
+  field_branding_custom_css_allow_external: Externe Verweise erlauben
+  text_branding_custom_css_allow_external_hint: "Standardmäßig aus: url(http…) und @import werden entfernt, damit kein Stylesheet Inhalte von fremden Servern lädt."
 
+  label_branding_portable: Export und Import
+  label_branding_export: Export
+  button_branding_export: Einstellungen als JSON laden
+  text_branding_export_hint: Einstellungen und Bilder in einer Datei, z. B. für eine weitere Installation.
+  label_branding_import: Import
+  button_branding_import: Importieren
+  text_branding_import_hint: Liest eine Datei aus dem Export oben. Vorhandene Werte werden überschrieben.
+  notice_branding_imported: "%{settings} Einstellungen und %{assets} Bilder importiert."
+  warning_branding_import_assets: "Diese Bilder konnten nicht importiert werden: %{errors}"
+  error_branding_import_blank: Bitte eine Datei auswählen.
+  error_branding_import_format: Diese Datei ist kein Branding-Export.
+
+  label_branding_audit: Letzte Änderungen
+  text_branding_audit_none: Noch nichts protokolliert.
+  field_branding_audit_at: Zeitpunkt
+  field_branding_audit_user: Benutzer
+  field_branding_audit_action: Aktion
+  field_branding_audit_subject: Objekt
+  field_branding_audit_details: Details
+
+  error_branding_theme_color: Bitte die Farbe als #rrggbb angeben (z. B. #1e293b).
+  error_branding_blank: Bitte eine Datei auswählen.
+  error_branding_too_large: Die Datei ist größer als %{size}.
+  error_branding_type: Dieses Dateiformat wird hier nicht unterstützt.
   error_branding_help_url: Bitte eine gültige Adresse für %{field} angeben (beginnend mit / oder https://).
+
+  label_branding_badge: "v%{version} · White-Label-Paket"

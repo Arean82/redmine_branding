@@ -5,26 +5,35 @@ plugin adds both – managed under *Administration → Branding*, without server
 independent of the selected theme:
 
 - **Logo in the header** before the page title; on mobile before the project selector.
+- **Logo sizes** – a pixel box for the header and for the login page. Larger images are
+  scaled down inside it, smaller ones keep their size, the aspect ratio is preserved.
+- **Dark-mode logo** – an optional second file shown when the operating system asks for
+  a dark colour scheme (no JavaScript needed).
 - **Logo link** – where the logo points to (home, my page, projects or a custom
-  address), as a default for everyone and, if they like, per user under *My account*.
-- **Logo on the login page** above the form (can be switched off), plus a **custom
-  welcome title** above the form.
+  address), as a default for everyone and, if they like, per user under *My account*;
+  optionally opening in a new tab.
+- **Login page** – logo, custom welcome title and an optional background image.
 - **Favicon** – replaces the theme's favicon.
 - **White-label app name** – the application name in page titles, the header, feeds
-  and mail subjects. It is applied on the server, so it holds for every page and for
-  every request, not only for the first one. The `<meta name="description">` tag,
-  which Redmine hard-codes in its layout, is corrected by a small script.
-- **Custom footer** – replaces Redmine's footer. Basic HTML is kept; scripts, event
-  handlers and `javascript:` addresses are removed. The Redmine version can be
-  appended (on by default).
+  and mail subjects, applied on the server.
+- **Notice bar** – a text above the header on every page (information, warning or
+  important), basic HTML allowed.
+- **Custom footer** – replaces Redmine's footer, with the Redmine version if wanted.
 - **Hide *Administration → Information*** – the menu item is skipped while the menu
-  is rendered, so it is not part of the HTML; the page stays reachable by its address.
-- **Help (?) menu** – customize or hide the help entries. Entries are matched by
-  their address (`redmine.org/guide`, `/help/wiki_syntax`, …), not by their English
-  label, so it also works in a German or otherwise translated interface. Addresses
-  are validated like the logo link.
-- **Custom CSS** – added to every page after the theme's stylesheets. A `</`
-  sequence is removed so the style block cannot be closed.
+  is rendered.
+- **Help (?) menu** – rename, re-point or hide the entry, server-side; the old extra
+  entries of themes are still handled.
+- **Custom CSS** – added after the theme's stylesheets; external `url()` references
+  are removed unless explicitly allowed.
+- **Web-app manifest** – name, colour and icons for "add to home screen", plus
+  `theme-color` and `apple-touch-icon`.
+- **Mail branding** – the logo in the header of notification mails, without touching
+  the administrator's own mail header.
+- **Export and import** – settings and images as one JSON file, e.g. for a second
+  instance.
+- **Change log** – who changed what and when, visible on the settings page.
+- **Permission** – `manage_branding`; administrators have it, it can also be given to
+  a role that should manage branding without full admin rights.
 
 Tested with Redmine's themes Default, Alternate and Classic, and with
 [Klar](https://github.com/stbt-de/redmine-klar-theme), which styles the logo itself.
@@ -67,7 +76,13 @@ Then, under *Administration → Branding*:
 | | Formats | Size |
 | --- | --- | --- |
 | Logo | PNG, JPG, WebP, GIF, SVG | up to 2 MB, square or wide |
-| Favicon | ICO, PNG, SVG | up to 512 KB, square |
+| Logo for dark mode | PNG, JPG, WebP, GIF, SVG | up to 2 MB, square or wide |
+| Favicon | ICO, PNG, SVG, WebP, AVIF | up to 512 KB, square |
+| Login background | PNG, JPG, WebP, GIF, SVG | up to 4 MB |
+
+The settings need the permission `manage_branding`. Administrators always have it; it
+can be granted to a role under *Administration → Roles and permissions* so that
+branding can be managed without full admin rights.
 
 Logo link: default "My page" (anonymous visitors go to the home page). A custom
 address may be relative to the installation (`/projects/internal`) or start with
@@ -91,9 +106,10 @@ The plugin requires Redmine 6.0 or later.
 - Files are stored in Redmine's files directory (`files/redmine_branding/`) and are
   therefore backed up together with attachments. Their description (file name, type,
   checksum) is kept in the plugin settings.
-- They are served at `/branding/logo` and `/branding/favicon` – publicly, because both
-  are needed on the login page. With the checksum in the URL, browsers may cache them
-  for a long time; a new file gets a new URL.
+- They are served at `/branding/logo`, `/branding/logo_dark`, `/branding/favicon` and
+  `/branding/login_background` – publicly, because they are needed on the login page.
+  With the checksum in the URL, browsers may cache them for a long time; a new file
+  gets a new URL. The web-app manifest is at `/branding/manifest`.
 - The file type is detected from the content, not the name. SVG files are served with
   `Content-Security-Policy: sandbox`, so embedded scripts do not run.
 - The favicon replaces Redmine's own favicon tag (no second tag next to it).
@@ -108,9 +124,17 @@ The plugin requires Redmine 6.0 or later.
   and then runs through Rails' `sanitize` for the attributes. The footer is written
   once (not appended to twice). The help addresses are validated like the logo link,
   and a field that the form does not submit keeps its stored value.
-- The help menu is rewritten by a small script at the end of the page. It matches
-  entries by address and marks what it has touched, so a repeated run cannot change
-  an entry twice. It runs once per page, not on every DOM change.
+- The help entry is patched where Redmine creates it (`MenuItem` for label and target,
+  the menu renderer for visibility), so it never reaches the HTML when hidden. Only the
+  additional entries that themes add are handled by a small script.
+- The logo box is passed to the page as CSS variables; the image uses `max-height`/
+  `max-width` with `width:auto;height:auto`, so a large file is scaled down and a small
+  one is left alone. The dark variant is a `<picture>` with `prefers-color-scheme`.
+- Changes to files and options are appended to `files/redmine_branding/audit.log`
+  (one JSON line each, last 500 kept) – no database migration, backed up with the
+  attachments.
+- The export is a JSON file with the settings and the images as Base64; the import
+  accepts only known keys and validates every value like the form does.
 
 ### For theme authors
 
@@ -118,11 +142,15 @@ Every page names the logo and its link target in meta tags:
 
 ```html
 <meta name="branding-logo-link" content="/my/page" data-label="My page">
+<meta name="branding-logo-link-target" content="_self">
 <meta name="branding-logo" content="/branding/logo?v=…">
+<meta name="branding-logo-dark" content="/branding/logo_dark?v=…">
 ```
 
-`branding-logo-link` is always present, `branding-logo` only when a logo has been
-uploaded. `branding.js` inserts the logo as `a.branding-logo` into the header. A theme
+`branding-logo-link` and `branding-logo-link-target` are always present,
+`branding-logo` only when a logo has been uploaded, `branding-logo-dark` only when a
+dark variant exists. The logo is inserted as a `<picture>` when both variants exist,
+so the theme does not have to switch them itself. `branding.js` inserts the logo as `a.branding-logo` into the header. A theme
 that wants to render the logo itself sets, when its script loads,
 
 ```js
@@ -130,10 +158,10 @@ document.documentElement.setAttribute('data-branding-logo', 'theme');
 ```
 
 – the plugin then inserts nothing and the theme reads the meta tags. The login page
-logo (`.branding-login-logo`) and the custom welcome title
-(`.branding-login-title`, an `h2`) are always rendered by the plugin; their base
-styles are wrapped in `:where()` so themes can override them without a specificity
-fight.
+logo (`.branding-login-logo`), the custom welcome title (`.branding-login-title`, an
+`h2`) and the login background (`.branding-login-background`) are always rendered by
+the plugin; their base styles are wrapped in `:where()` so themes can override them
+without a specificity fight.
 
 ## Development
 
@@ -150,30 +178,52 @@ Or directly against a Redmine checkout with the plugin in `plugins/`:
 RAILS_ENV=test bundle exec rails redmine:plugins:test NAME=redmine_branding
 ```
 
+The JavaScript is tested against a DOM in Node:
+
+```bash
+npm ci
+npm test
+```
+
 The same tests run in GitHub Actions (`.github/workflows/tests.yml`) for Redmine
-7.0, 6.1 and 6.0 on SQLite, next to a job that checks the Ruby syntax, compiles the
-ERB templates and verifies that `en.yml` and `de.yml` carry the same keys. Pushing a
-`v*` tag builds the release zip and attaches it to the GitHub release
-(`.github/workflows/release.yml`); the version in `init.rb` must match the tag.
+7.0, 6.1 and 6.0 on SQLite, next to jobs that check the Ruby syntax, compile the
+ERB templates, verify that `en.yml` and `de.yml` carry the same keys and run the
+JavaScript tests. Pushing a `v*` tag builds the release zip and attaches it to the
+GitHub release (`.github/workflows/release.yml`); the version in `init.rb` must
+match the tag.
 
 Code comments are written in German.
 
 ## Version history
 
+The full list, including every fix, is in [`CHANGELOG.md`](CHANGELOG.md).
+
+### 1.3.0
+
+New features:
+
+- **Logo sizes** – configurable pixel box for the header and the login page; larger
+  images are scaled down, smaller ones keep their size, the aspect ratio is preserved.
+- **Dark-mode logo** – a second file shown when the system asks for a dark scheme.
+- **Login background image**, **notice bar** (information, warning, important).
+- **Web-app manifest** with `theme-color` and `apple-touch-icon`.
+- **Mail branding** – the logo in the header of notification mails.
+- **Export and import** of all settings and images as one JSON file.
+- **Change log** on the settings page: who changed what and when.
+- **Permission** `manage_branding` instead of admin-only access.
+- **Logo link target** – same tab or new tab.
+- **Custom CSS** – `url(http…)` and `@import` are removed unless explicitly allowed.
+- **SVG uploads** are sanitised (scripts, event handlers and `javascript:` links are
+  removed) before they are stored.
+- **Help (?) menu** – label, target and visibility are set on the server.
+
 ### 1.2.1
 
-Fixes and hardening for the white-label suite:
-
-- Custom footer: `<script>` blocks are removed together with their content (Rails'
-  `sanitize` alone kept the text), and the footer is still sanitised for attributes.
-- Help menu: hiding the menu no longer wipes the stored help labels and addresses.
-- Custom CSS: `</` can no longer close the style block.
-- Administration → Information: the menu item is skipped while the menu is rendered
-  instead of being hidden with CSS.
-- The custom welcome title is rendered by the server instead of being injected into
-  the login form by JavaScript.
-- All texts are translated (English, German); the settings page is one valid form
-  again.
+- Custom footer: `<script>` blocks are removed together with their content.
+- Hiding the help menu no longer wipes stored labels and addresses.
+- `</` can no longer close the custom CSS style block.
+- The login welcome title is rendered by the server, not injected by JavaScript.
+- All texts translated (English, German); the settings page is one valid form again.
 
 ### 1.2.0
 

@@ -20,6 +20,33 @@ class SanitizerTest < ActiveSupport::TestCase
     assert_equal css, RedmineBranding::Sanitizer.css(css)
   end
 
+  def test_externe_adressen_werden_entfernt
+    css = '.a { background: url(https://cdn.example.com/x.png); } .b { background: url(/local.png); }'
+
+    result = RedmineBranding::Sanitizer.css(css)
+    assert_not_includes result, 'cdn.example.com'
+    assert_includes result, 'url(/local.png)'
+  end
+
+  def test_protokoll_relative_adresse_gilt_als_extern
+    assert_not_includes RedmineBranding::Sanitizer.css('.a { background: url("//cdn.example.com/x.png"); }'),
+                        'cdn.example.com'
+  end
+
+  def test_import_wird_entfernt
+    css = "@import url(https://fonts.example.com/x.css);\nbody { color: red; }"
+
+    result = RedmineBranding::Sanitizer.css(css)
+    assert_not_includes result, '@import'
+    assert_includes result, 'color: red'
+  end
+
+  def test_externe_adressen_bleiben_auf_wunsch
+    css = '.a { background: url(https://cdn.example.com/x.png); }'
+
+    assert_includes RedmineBranding::Sanitizer.css(css, allow_external: true), 'cdn.example.com'
+  end
+
   def test_nil_wird_zu_leerem_text
     assert_equal '', RedmineBranding::Sanitizer.css(nil)
   end

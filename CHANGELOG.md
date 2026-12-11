@@ -1,0 +1,87 @@
+# Changelog
+
+All notable changes to this plugin. The format follows
+[Keep a Changelog](https://keepachangelog.com/); versions follow
+[Semantic Versioning](https://semver.org/).
+
+## [1.3.0]
+
+### Added
+
+- Logo sizes: a configurable pixel box for the header and the login page. Larger
+  images are scaled down inside it, smaller ones keep their size, the aspect ratio
+  is preserved.
+- Optional dark-mode logo, shown via `prefers-color-scheme` (no JavaScript needed).
+- Login background image, reusing the existing upload pipeline.
+- Notice bar above the header in three styles (information, warning, important).
+- Web-app manifest at `/branding/manifest` with `theme-color` and `apple-touch-icon`.
+- Mail branding: the logo in the header of notification mails; the administrator's own
+  mail header stays unchanged.
+- Export and import of all settings and images as one JSON file.
+- Change log on the settings page (who changed what, when), kept in
+  `files/redmine_branding/audit.log`.
+- Permission `manage_branding`, so branding can be delegated without full admin rights.
+- Logo link target: same tab or a new tab.
+- Custom CSS: `url(http…)`, `url(//…)` and `@import` are removed unless the
+  administrator explicitly allows external references.
+- SVG uploads are sanitised (scripts, event handlers and `javascript:` links are
+  removed) before they are stored.
+- WebP and AVIF accepted for the favicon.
+- JavaScript tests (jsdom) and a GitHub Actions job for them.
+
+### Changed
+
+- The help (?) entry is handled on the server: label and target come from the
+  settings, hiding it removes it from the HTML instead of hiding it with CSS.
+  The extra entries that themes add are still handled by a small script.
+- The settings page is grouped into sections (options, sizes, footer, notice bar,
+  help menu, login page, mail and app, custom CSS, export/import, change log).
+- The exported settings and images are validated on import like the form does.
+
+### Fixed
+
+- The custom CSS can no longer close its `<style>` block with `</`.
+- `<script>` blocks in the custom footer are removed together with their content.
+
+## [1.2.1]
+
+### Fixed
+
+- Custom footer: `<script>` blocks are removed together with their content (Rails'
+  `sanitize` alone kept the text as visible content).
+- Hiding the help menu no longer wipes the stored help labels and addresses.
+- `</` can no longer close the custom CSS style block.
+- The login welcome title is rendered by the server instead of being injected into the
+  form by JavaScript.
+- All texts are translated (English and German); the settings page is one valid form
+  again.
+
+## [1.2.0]
+
+### Added
+
+- White-label app name in page titles, header, feeds and mail subjects.
+- Custom footer, optionally replacing Redmine's footer, with the Redmine version.
+- Hide *Administration → Information*.
+- Help (?) menu: rename, re-point or hide its entries.
+- Custom welcome title on the login page.
+- Custom CSS.
+
+## [1.1.0]
+
+### Added
+
+- Users can point the logo at a custom address of their own in *My account*, not only
+  at home, my page or projects.
+
+## [1.0.1]
+
+### Changed
+
+- Screenshots in the README, small documentation fixes.
+
+## [1.0.0]
+
+### Added
+
+- Logo in the header, logo on the login page, favicon, logo link.

@@ -13,11 +13,18 @@ class HelpMenuTest < ActiveSupport::TestCase
     reset_branding
   end
 
-  def test_config_liefert_alle_eintraege_mit_adresse
+  def test_config_liefert_die_zusatzeintraege
     config = RedmineBranding::HelpMenu.config
-    assert_equal 4, config.size
-    assert_equal %w[redmine.org/guide /help/wiki_syntax /wiki/Changelog /wiki/Security_Advisories],
+
+    assert_equal %w[/help/wiki_syntax /wiki/Changelog /wiki/Security_Advisories],
                  config.map { |item| item['match'] }
+  end
+
+  def test_config_liest_standardwerte
+    macros = RedmineBranding::HelpMenu.config.find { |item| item['match'] == '/help/wiki_syntax' }
+
+    assert_equal true, macros['show']
+    assert_equal 'Wiki Macros', macros['label']
   end
 
   def test_config_liest_einstellungen
@@ -33,16 +40,34 @@ class HelpMenuTest < ActiveSupport::TestCase
     assert_equal '/help/wiki_syntax_detailed', entry['url']
   end
 
-  def test_config_liest_standardwerte
-    config = RedmineBranding::HelpMenu.config
+  def test_ohne_anpassung_gelten_redmines_werte
+    assert_nil RedmineBranding::HelpMenu.label
+    assert_nil RedmineBranding::HelpMenu.custom_url
+  end
 
-    guide = config.find { |item| item['match'] == 'redmine.org/guide' }
-    assert_equal false, guide['show']
-    assert_equal '', guide['url']
+  def test_angepasste_beschriftung_und_adresse
+    RedmineBranding::Settings.write('rebrand_help_menu' => '1',
+                                    'help_custom_guide_label' => 'Handbuch',
+                                    'help_custom_guide_url' => 'https://docs.example.com')
 
-    macros = config.find { |item| item['match'] == '/help/wiki_syntax' }
-    assert_equal true, macros['show']
-    assert_equal 'Wiki Macros', macros['label']
+    assert_equal 'Handbuch', RedmineBranding::HelpMenu.label
+    assert_equal 'https://docs.example.com', RedmineBranding::HelpMenu.custom_url
+  end
+
+  def test_ungueltige_adresse_gilt_nicht
+    RedmineBranding::Settings.write('rebrand_help_menu' => '1',
+                                    'help_custom_guide_url' => 'javascript:alert(1)')
+
+    assert_nil RedmineBranding::HelpMenu.custom_url
+  end
+
+  def test_anpassung_braucht_den_schalter
+    RedmineBranding::Settings.write('rebrand_help_menu' => '0',
+                                    'help_custom_guide_label' => 'Handbuch',
+                                    'help_custom_guide_url' => 'https://docs.example.com')
+
+    assert_nil RedmineBranding::HelpMenu.label
+    assert_nil RedmineBranding::HelpMenu.custom_url
   end
 
   def test_title_for_url_key

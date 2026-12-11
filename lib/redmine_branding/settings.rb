@@ -2,8 +2,34 @@
 
 module RedmineBranding
   # Zugriff auf Setting.plugin_redmine_branding: Beschreibungen der Dateien
-  # ('logo', 'favicon') und alle Optionen der Einstellungsseite.
+  # und alle Optionen der Einstellungsseite.
   module Settings
+    # Schalter, die nur '1' oder '0' kennen
+    BOOLEAN_KEYS = %w[
+      login_logo login_background_enabled show_version_footer override_footer
+      hide_admin_info rebrand_help_menu hide_help_menu
+      help_guide_enabled help_macros_enabled help_changelog_enabled help_security_enabled
+      pwa_enabled mail_branding_enabled banner_enabled custom_css_allow_external
+    ].freeze
+
+    # Freitext
+    TEXT_KEYS = %w[
+      whitelabel_app_name custom_login_title custom_footer custom_css
+      logo_link_url theme_color banner_text
+      help_custom_guide_label help_custom_guide_url
+      help_macros_label help_macros_url
+      help_changelog_label help_changelog_url
+      help_security_label help_security_url
+    ].freeze
+
+    # Ganze Zahl: Grenzen und Standardwert
+    INTEGER_KEYS = {
+      'logo_max_height' => [[8, 200], 32],
+      'logo_max_width' => [[8, 600], 160],
+      'login_logo_max_height' => [[8, 400], 80],
+      'login_logo_max_width' => [[8, 800], 240]
+    }.freeze
+
     module_function
 
     def read
@@ -23,6 +49,15 @@ module RedmineBranding
 
     def text(key)
       read[key].to_s.strip
+    end
+
+    # Ganze Zahl innerhalb der Grenzen, sonst der Standardwert
+    def integer(key)
+      bounds, fallback = INTEGER_KEYS.fetch(key)
+      value = read[key].to_s
+      return fallback unless value.match?(%r{\A\d{1,4}\z})
+
+      value.to_i.clamp(bounds[0], bounds[1])
     end
 
     def login_logo?
@@ -50,6 +85,22 @@ module RedmineBranding
       enabled?('hide_help_menu')
     end
 
+    def pwa_enabled?
+      enabled?('pwa_enabled')
+    end
+
+    def mail_branding?
+      enabled?('mail_branding_enabled')
+    end
+
+    def banner?
+      enabled?('banner_enabled') && text('banner_text').present?
+    end
+
+    def allow_external_css?
+      enabled?('custom_css_allow_external')
+    end
+
     def whitelabel_app_name
       text('whitelabel_app_name')
     end
@@ -64,6 +115,24 @@ module RedmineBranding
 
     def custom_login_title
       text('custom_login_title')
+    end
+
+    def theme_color
+      text('theme_color')
+    end
+
+    # Öffnet das Logo in einem neuen Tab?
+    def logo_link_new_tab?
+      read['logo_link_target'].to_s == 'blank'
+    end
+
+    # Größe des Logos im Kopf und auf der Anmeldeseite (CSS-Variablen)
+    def logo_box
+      { height: integer('logo_max_height'), width: integer('logo_max_width') }
+    end
+
+    def login_logo_box
+      { height: integer('login_logo_max_height'), width: integer('login_logo_max_width') }
     end
   end
 end

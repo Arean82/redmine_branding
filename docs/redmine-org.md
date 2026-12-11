@@ -15,13 +15,19 @@ redmine_branding
 
 Logo and favicon for Redmine – managed under *Administration → Branding*, without server access and independent of the selected theme.
 
-* Logo in the header before the page title (on mobile before the project selector).
-* Logo link: home, my page, projects or a custom address – as a default and, if users like, per user.
-* Logo on the login page (can be switched off) and a custom welcome title.
-* Favicon that replaces the theme's.
+* Logo in the header before the page title (on mobile before the project selector), with a configurable pixel box that scales large images down.
+* Optional dark-mode logo (shown with a dark colour scheme).
+* Logo link: home, my page, projects or a custom address – as a default and, if users like, per user; optionally in a new tab.
+* Login page: logo (can be switched off), custom welcome title and background image.
+* Favicon that replaces the theme's; sanitised SVG uploads.
 * White-label app name in page titles, header, feeds and mail subjects, applied on the server.
+* Logo in the header of notification mails.
+* Notice bar above the header, in three styles.
 * Custom footer (filtered HTML), optional Redmine version, hiding *Administration → Information*.
-* Help (?) menu: entries matched by address, renameable, hideable; custom CSS.
+* Help (?) menu: label, target and visibility set on the server.
+* Custom CSS with external references blocked by default; web-app manifest with theme colour.
+* Export and import of all settings and images as JSON; change log on the settings page.
+* Permission `manage_branding`, so branding can be delegated without full admin rights.
 
 Tested with Redmine's themes Default, Alternate and Classic, and with the "Klar theme":https://github.com/stbt-de/redmine-klar-theme. English and German.
 
@@ -48,11 +54,11 @@ git clone https://github.com/stbt-de/redmine-branding.git redmine_branding
 
 Or unpack the release zip from "GitHub releases":https://github.com/stbt-de/redmine-branding/releases into @plugins/@.
 
-Restart Redmine. No database migration is needed. Then upload logo and favicon under *Administration → Branding*.
+Restart Redmine. No database migration is needed. Then upload logo and favicon under *Administration → Branding*. The settings need the permission `manage_branding` (administrators always have it).
 
 ## Plugin version
 
-1.2.1
+1.3.0
 
 ## Redmine compatibility
 

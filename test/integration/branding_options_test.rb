@@ -101,11 +101,40 @@ class BrandingOptionsTest < Redmine::IntegrationTest
     assert_equal '', RedmineBranding::Settings.read['help_macros_url'].to_s
   end
 
-  def test_hilfe_menue_script_nur_bei_bedarf
+  def test_hilfe_eintrag_wird_serverseitig_ausgeblendet
+    get '/projects'
+    assert_select 'a.help', 1
+
+    RedmineBranding::Settings.write('hide_help_menu' => '1')
+    get '/projects'
+    assert_select 'a.help', 0
+    assert_not_includes response.body, 'redmine.org/guide'
+  end
+
+  def test_hilfe_eintrag_bekommt_eigene_adresse_und_beschriftung
+    RedmineBranding::Settings.write('rebrand_help_menu' => '1',
+                                    'help_guide_enabled' => '1',
+                                    'help_custom_guide_label' => 'Handbuch',
+                                    'help_custom_guide_url' => 'https://docs.example.com/guide')
+
+    get '/projects'
+    assert_select 'a.help', text: 'Handbuch', count: 1
+    assert_select 'a.help[href="https://docs.example.com/guide"]', 1
+    assert_not_includes response.body, 'redmine.org/guide'
+  end
+
+  def test_abgewaehlte_anleitung_blendet_den_eintrag_aus
+    RedmineBranding::Settings.write('rebrand_help_menu' => '1', 'help_guide_enabled' => '0')
+
+    get '/projects'
+    assert_select 'a.help', 0
+  end
+
+  def test_altes_hilfe_skript_nur_bei_angepasstem_menue
     get '/projects'
     assert_not_includes response.body, 'helpItems'
 
-    RedmineBranding::Settings.write('hide_help_menu' => '1')
+    RedmineBranding::Settings.write('rebrand_help_menu' => '1')
     get '/projects'
     assert_includes response.body, 'helpItems'
   end
@@ -158,12 +187,16 @@ class BrandingOptionsTest < Redmine::IntegrationTest
     get '/admin/branding'
     assert_response :success
 
-    assert_select 'form#branding-options-form fieldset', 4
+    assert_select 'form#branding-options-form fieldset', 8
     assert_select 'form#branding-options-form input[name=whitelabel_app_name]'
     assert_select 'form#branding-options-form input[type=checkbox][name=rebrand_help_menu]'
     assert_select 'form#branding-options-form input[type=checkbox][name=hide_help_menu]'
     assert_select 'form#branding-options-form input[name=custom_login_title]'
     assert_select 'form#branding-options-form textarea[name=custom_css]'
+    assert_select 'form#branding-options-form input[type=number][name=logo_max_height]'
+    assert_select 'form#branding-options-form input[name=theme_color]'
+    assert_select 'form#branding-options-form textarea[name=banner_text]'
+    assert_select 'form#branding-options-form input[type=checkbox][name=mail_branding_enabled]'
   end
 
   def test_ausgeblendetes_hilfe_menue_loescht_die_eintraege_nicht

@@ -8,6 +8,10 @@
  *     .branding-logo in den Kopf.
  *   - Aussehen des Logos auf der Anmeldeseite in :where() (keine
  *     Spezifität), damit Themes es mit eigenen Regeln gestalten können.
+ *
+ * Die Größe kommt aus den Einstellungen (CSS-Variablen im Seitenkopf). Das
+ * Bild passt sich innerhalb des Rahmens an: nie verzerrt, nie größer als der
+ * Rahmen, kleinere Bilder bleiben in ihrer natürlichen Größe.
  */
 
 /* --- Logo im Kopf (von branding.js eingesetzt) ---------------------------- */
@@ -25,11 +29,18 @@
   text-decoration: none;
 }
 
+.branding-logo picture {
+  display: block;
+  line-height: 0;
+}
+
 .branding-logo img {
   display: block;
   width: auto;
-  height: 1.5em;
-  max-width: 8em;
+  height: auto;
+  max-height: var(--branding-logo-max-height, 32px);
+  max-width: var(--branding-logo-max-width, 160px);
+  object-fit: contain;
 }
 
 /* Redmine setzt den Seitentitel als Spalte (Brotkrumen über dem Projekt):
@@ -63,12 +74,12 @@
   }
 
   #quick-search > .branding-logo-mobile img {
-    height: 32px;
-    max-width: 96px;
+    max-height: var(--branding-logo-max-height, 32px);
+    max-width: var(--branding-logo-max-width, 160px);
   }
 
   #header:has(.branding-logo-mobile) #project-jump.drdn {
-    padding-inline-start: 60px;
+    padding-inline-start: calc(var(--branding-logo-max-width, 160px) * 0.2 + 48px);
   }
 
   /* Pfeil der Projektauswahl sitzt am linken Rand der Auswahl (sonst unter
@@ -78,19 +89,35 @@
   }
 }
 
-/* --- Anmeldeseite: Logo und eigener Titel über dem Formular ------------------ */
+/* --- Anmeldeseite: Hintergrund, Logo und eigener Titel -------------------- */
+
+.branding-login-background {
+  position: fixed;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: -1;
+}
 
 :where(.branding-login-logo) {
   margin: 3em auto 1.5em;
   text-align: center;
+  line-height: 0;
+}
+
+:where(.branding-login-logo) picture {
+  display: inline-block;
+  line-height: 0;
 }
 
 :where(.branding-login-logo) img {
   display: inline-block;
   width: auto;
   height: auto;
-  max-width: 240px;
-  max-height: 80px;
+  max-width: var(--branding-login-logo-max-width, 240px);
+  max-height: var(--branding-login-logo-max-height, 80px);
+  object-fit: contain;
 }
 
 :where(.branding-login-title) {
@@ -102,4 +129,32 @@
 .branding-login-logo + #login-form,
 .branding-login-title + #login-form {
   margin-top: 0;
+}
+
+/* --- Hinweisbalken vor dem Kopf ------------------------------------------- */
+
+.branding-banner {
+  padding: 0.6em 1em;
+  text-align: center;
+  font-size: 0.9em;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.branding-banner a {
+  text-decoration: underline;
+}
+
+.branding-banner-info {
+  background: #e0f2fe;
+  color: #075985;
+}
+
+.branding-banner-warning {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.branding-banner-danger {
+  background: #fee2e2;
+  color: #991b1b;
 }
