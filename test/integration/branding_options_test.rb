@@ -187,7 +187,7 @@ class BrandingOptionsTest < Redmine::IntegrationTest
     get '/admin/branding'
     assert_response :success
 
-    assert_select 'form#branding-options-form fieldset', 8
+    assert_select 'form#branding-options-form fieldset', 9
     assert_select 'form#branding-options-form input[name=whitelabel_app_name]'
     assert_select 'form#branding-options-form input[type=checkbox][name=rebrand_help_menu]'
     assert_select 'form#branding-options-form input[type=checkbox][name=hide_help_menu]'
@@ -197,6 +197,11 @@ class BrandingOptionsTest < Redmine::IntegrationTest
     assert_select 'form#branding-options-form input[name=theme_color]'
     assert_select 'form#branding-options-form textarea[name=banner_text]'
     assert_select 'form#branding-options-form input[type=checkbox][name=mail_branding_enabled]'
+    assert_select 'form#branding-options-form select[name=logo_type]'
+    assert_select 'form#branding-options-form select[name=logo_position]'
+    assert_select 'form#branding-options-form input[name=logo_text]'
+    assert_select 'form#branding-options-form input[name=logo_text_color]'
+    assert_select 'form#branding-options-form input[name=theme_color_dark]'
   end
 
   def test_ausgeblendetes_hilfe_menue_loescht_die_eintraege_nicht

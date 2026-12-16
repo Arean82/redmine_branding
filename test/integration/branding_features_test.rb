@@ -40,7 +40,7 @@ class BrandingFeaturesTest < Redmine::IntegrationTest
 
   # --- Dunkles Logo ----------------------------------------------------------
 
-  def test_dunkles_logo_wird_als_meta_und_picture_ausgegeben
+  def test_dunkles_logo_wird_als_meta_und_als_zweites_bild_ausgegeben
     store_branding('logo')
     store_branding('logo_dark', 'logo.svg', 'image/svg+xml')
 
@@ -48,7 +48,16 @@ class BrandingFeaturesTest < Redmine::IntegrationTest
     assert_select 'meta[name="branding-logo-dark"][content^="/branding/logo_dark"]', 1
 
     get '/login'
-    assert_select '.branding-login-logo picture source[media*="prefers-color-scheme"]', 1
+    assert_select '.branding-login-logo img.branding-logo-img-light', 1
+    assert_select '.branding-login-logo img.branding-logo-img-dark', 1
+    assert_match %r{/branding/logo\?v=\h{16}}, response.body
+    assert_match %r{/branding/logo_dark\?v=\h{16}}, response.body
+  end
+
+  def test_dunkelmodus_klasse_steuert_das_bild
+    css = File.read(File.expand_path('../../assets/stylesheets/branding.css', __dir__))
+    assert_includes css, 'html.dark-mode .branding-login-logo .branding-logo-img-dark'
+    assert_includes css, 'html.dark-mode .branding-logo .branding-logo-img-dark'
   end
 
   # --- Hinweisbalken ---------------------------------------------------------
@@ -117,7 +126,8 @@ class BrandingFeaturesTest < Redmine::IntegrationTest
 
     log_user('admin', 'admin')
     post '/admin/branding/options', params: { theme_color: 'rot' }
-    assert_equal I18n.t(:error_branding_theme_color, locale: :en), flash[:error]
+    expected = I18n.t(:error_branding_color, field: I18n.t(:field_branding_theme_color, locale: :en), locale: :en)
+    assert_equal expected, flash[:error]
   end
 
   # --- Mail-Branding ---------------------------------------------------------

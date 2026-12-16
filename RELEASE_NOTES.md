@@ -1,37 +1,24 @@
+## 1.3.1
+
 ### Added
 
-- Logo sizes: a configurable pixel box for the header and the login page. Larger
-  images are scaled down inside it, smaller ones keep their size, the aspect ratio
-  is preserved.
-- Optional dark-mode logo, shown via `prefers-color-scheme` (no JavaScript needed).
-- Login background image, reusing the existing upload pipeline.
-- Notice bar above the header in three styles (information, warning, important).
-- Web-app manifest at `/branding/manifest` with `theme-color` and `apple-touch-icon`.
-- Mail branding: the logo in the header of notification mails; the administrator's own
-  mail header stays unchanged.
-- Export and import of all settings and images as one JSON file.
-- Change log on the settings page (who changed what, when), kept in
-  `files/redmine_branding/audit.log`.
-- Permission `manage_branding`, so branding can be delegated without full admin rights.
-- Logo link target: same tab or a new tab.
-- Custom CSS: `url(http…)`, `url(//…)` and `@import` are removed unless the
-  administrator explicitly allows external references.
-- SVG uploads are sanitised (scripts, event handlers and `javascript:` links are
-  removed) before they are stored.
-- WebP and AVIF accepted for the favicon.
-- JavaScript tests (jsdom) and a GitHub Actions job for them.
+- Text logo fallback: a text logo (with optional text colour and a different colour
+  for the first letter) is used when there is no image or when "Text" is chosen.
+- Logo position: left or centered in the header.
+- RTL support: spacing and positions use logical properties, so RTL interfaces
+  (`dir="rtl"`) mirror correctly.
+- JSON API (format `json`, see README):
+  - `GET /branding.json` – public descriptor: app name, colours, logo URLs, text
+    logo, manifest URL.
+  - `GET /branding/export.json` – full export, needs an API key with
+    `manage_branding`.
+  - `POST /branding/import.json` – import, same format as the export file.
+- Dark-mode interop: the logo is rendered as a light and a dark image and switched
+  by `prefers-color-scheme` or `html.dark-mode` (the class used by dark-mode
+  plugins), with a matching dark `theme-color`.
+- Locales: fr, es, pt-BR, ru, zh, ja – in addition to en and de.
 
 ### Changed
 
-- The help (?) entry is handled on the server: label and target come from the
-  settings, hiding it removes it from the HTML instead of hiding it with CSS.
-  The extra entries that themes add are still handled by a small script.
-- The settings page is grouped into sections (options, sizes, footer, notice bar,
-  help menu, login page, mail and app, custom CSS, export/import, change log).
-- The exported settings and images are validated on import like the form does.
-
-### Fixed
-
-- The custom CSS can no longer close its `<style>` block with `</`.
-- `<script>` blocks in the custom footer are removed together with their content.
-
+- The custom CSS and HTML sanitising is unchanged; the new colour settings are
+  validated as `#rrggbb`.

@@ -70,18 +70,25 @@ jobs:
             end
           ' config/locales/*.yml
 
-      - name: English and German use the same keys
+      - name: All locales use the same keys
         run: |
           ruby -ryaml -e '
-            en = YAML.safe_load(File.read("config/locales/en.yml")).fetch("en").keys.sort
-            de = YAML.safe_load(File.read("config/locales/de.yml")).fetch("de").keys.sort
-            missing_de = en - de
-            missing_en = de - en
-            unless missing_de.empty? && missing_en.empty?
-              warn "::error::missing in de.yml: #{missing_de.join(", ")}" unless missing_de.empty?
-              warn "::error::missing in en.yml: #{missing_en.join(", ")}" unless missing_en.empty?
+            files = Dir.glob("config/locales/*.yml").sort
+            reference = YAML.safe_load(File.read("config/locales/en.yml")).fetch("en").keys.sort
+            failures = []
+            files.each do |file|
+              locale = File.basename(file, ".yml")
+              keys = YAML.safe_load(File.read(file)).fetch(locale).keys.sort
+              missing = reference - keys
+              extra = keys - reference
+              failures << "#{file}: missing #{missing.join(", ")}" unless missing.empty?
+              failures << "#{file}: unexpected #{extra.join(", ")}" unless extra.empty?
+            end
+            unless failures.empty?
+              failures.each { |f| warn "::error::#{f}" }
               exit 1
             end
+            puts "#{files.size} locale files checked"
           '
 
   javascript:

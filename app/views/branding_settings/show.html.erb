@@ -142,6 +142,47 @@
       <%= text_field_tag 'theme_color', settings['theme_color'], id: 'branding_theme_color', size: 12, placeholder: '#1e293b' %>
       <em class="info"><%= l(:text_branding_theme_color_hint) %></em>
     </p>
+    <p>
+      <label for="branding_theme_color_dark"><%= l(:field_branding_theme_color_dark) %></label>
+      <%= text_field_tag 'theme_color_dark', settings['theme_color_dark'], id: 'branding_theme_color_dark', size: 12, placeholder: '#0f172a' %>
+      <em class="info"><%= l(:text_branding_theme_color_dark_hint) %></em>
+    </p>
+  </fieldset>
+
+  <fieldset class="box tabular settings" id="branding-logo-type">
+    <legend><%= l(:label_branding_logo_type) %></legend>
+
+    <p>
+      <label for="branding_logo_type"><%= l(:field_branding_logo_type) %></label>
+      <%= select_tag 'logo_type',
+            options_for_select([[l(:label_branding_logo_type_image), 'image'], [l(:label_branding_logo_type_text), 'text']],
+                               RedmineBranding::Settings.logo_type),
+            id: 'branding_logo_type' %>
+      <em class="info"><%= l(:text_branding_logo_type_hint) %></em>
+    </p>
+    <p>
+      <label for="branding_logo_position"><%= l(:field_branding_logo_position) %></label>
+      <%= select_tag 'logo_position',
+            options_for_select([[l(:label_branding_position_left), 'left'], [l(:label_branding_position_center), 'center']],
+                               RedmineBranding::Settings.logo_position),
+            id: 'branding_logo_position' %>
+    </p>
+    <p>
+      <label for="branding_logo_text"><%= l(:field_branding_logo_text) %></label>
+      <%= text_field_tag 'logo_text', settings['logo_text'], id: 'branding_logo_text', size: 30,
+                         placeholder: l(:text_branding_logo_text_placeholder) %>
+      <em class="info"><%= l(:text_branding_logo_text_hint) %></em>
+    </p>
+    <p>
+      <label for="branding_logo_text_color"><%= l(:field_branding_logo_text_color) %></label>
+      <%= text_field_tag 'logo_text_color', settings['logo_text_color'], id: 'branding_logo_text_color', size: 12, placeholder: '#1e293b' %>
+      <em class="info"><%= l(:text_branding_logo_text_color_hint) %></em>
+    </p>
+    <p>
+      <label for="branding_logo_first_letter_color"><%= l(:field_branding_logo_first_letter_color) %></label>
+      <%= text_field_tag 'logo_first_letter_color', settings['logo_first_letter_color'], id: 'branding_logo_first_letter_color', size: 12, placeholder: '#dc2626' %>
+      <em class="info"><%= l(:text_branding_logo_first_letter_color_hint) %></em>
+    </p>
   </fieldset>
 
   <fieldset class="box tabular settings">

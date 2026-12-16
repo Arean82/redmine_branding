@@ -1,0 +1,146 @@
+pt-BR:
+  label_branding: Branding
+  text_branding_intro: Logotipo e favicon desta instalação do Redmine – independentes do tema selecionado.
+  label_branding_current: Atual
+  label_branding_new: Novo arquivo
+  label_branding_options: Opções
+  label_branding_preview: Pré-visualização
+  label_branding_preview_header: No cabeçalho
+  label_branding_preview_login: Na página de login
+  label_branding_preview_favicon: Favicon
+  button_branding_upload: Enviar
+  button_branding_show: Mostrar
+  field_branding_logo: Logotipo
+  button_branding_logo_remove: Remover logotipo
+  text_branding_logo_none: Nenhum logotipo definido.
+  text_branding_logo_hint: PNG, JPG, WebP, GIF ou SVG, no máximo 2 MB. Exibido antes do título da página e na página de login; quadrado ou largo.
+  notice_branding_logo_saved: Logotipo salvo.
+  notice_branding_logo_removed: Logotipo removido.
+  field_branding_logo_dark: Logotipo para modo escuro
+  button_branding_logo_dark_remove: Remover logotipo escuro
+  text_branding_logo_dark_none: Sem variante escura – é usado o logotipo normal.
+  text_branding_logo_dark_hint: Exibido quando o sistema operacional pede um esquema de cores escuro. Mesmos formatos e tamanho do logotipo.
+  notice_branding_logo_dark_saved: Logotipo escuro salvo.
+  notice_branding_logo_dark_removed: Logotipo escuro removido.
+  field_branding_favicon: Favicon
+  button_branding_favicon_remove: Remover favicon
+  text_branding_favicon_none: Nenhum favicon definido – é usado o favicon do tema.
+  text_branding_favicon_hint: ICO, PNG, SVG, WebP ou AVIF, no máximo 512 KB, quadrado (por exemplo 48 × 48 px ou SVG).
+  notice_branding_favicon_saved: Favicon salvo.
+  notice_branding_favicon_removed: Favicon removido.
+  field_branding_login_background: Plano de fundo da página de login
+  button_branding_login_background_remove: Remover plano de fundo
+  text_branding_login_background_none: Sem imagem de plano de fundo – é usado o plano de fundo do tema.
+  text_branding_login_background_hint: Requer um plano de fundo de login enviado.
+  notice_branding_login_background_saved: Plano de fundo salvo.
+  notice_branding_login_background_removed: Plano de fundo removido.
+  field_branding_login_logo: Logotipo na página de login
+  field_branding_logo_link: O logotipo aponta para
+  field_branding_logo_link_url: Endereço personalizado
+  field_branding_logo_link_target: Abrir o logotipo
+  label_branding_target_self: Na mesma aba
+  label_branding_target_blank: Em uma nova aba
+  label_branding_logo_link_custom: Endereço personalizado
+  label_branding_logo_link_default: Padrão (%{target})
+  text_branding_logo_link_hint: Padrão para todos; os usuários podem escolher seu próprio destino em Minha conta, incluindo um endereço personalizado. Minha página envia visitantes anônimos para a página inicial.
+  text_branding_logo_link_url_hint: Somente para Endereço personalizado – relativo (/projects/internal) ou com https://.
+  text_branding_logo_link_user_url_hint: Somente para Endereço personalizado – relativo (/projects/internal) ou com https://. Sem um endereço válido, aplica-se o padrão.
+  text_branding_logo_link_url_placeholder: https://… ou /projects/…
+  error_branding_logo_link_url: Informe um endereço personalizado válido (começando com / ou https://).
+  label_branding_sizes: Tamanhos do logotipo
+  field_branding_logo_max_height: No cabeçalho
+  field_branding_login_logo_max_height: Na página de login
+  text_branding_logo_size_hint: Altura e largura em pixels. Imagens maiores são reduzidas, as menores mantêm seu tamanho; a proporção é preservada.
+  text_branding_login_logo_size_hint: Altura e largura em pixels para a página de login.
+  field_branding_whitelabel_app_name: Nome do aplicativo em marca branca
+  text_branding_whitelabel_app_name_placeholder: 'ex.: Synora Workspace'
+  text_branding_whitelabel_app_name_hint: Substitui o nome do aplicativo nos títulos das páginas, no cabeçalho, nos feeds e nos assuntos dos e-mails. Deixe em branco para manter o título do Redmine.
+  field_branding_theme_color: Cor do navegador
+  text_branding_theme_color_hint: 'Cor da barra do navegador em dispositivos móveis, como #rrggbb. Deixe em branco para manter o padrão do navegador.'
+  label_branding_footer: Rodapé
+  field_branding_show_version_footer: Mostrar a versão do Redmine no rodapé
+  field_branding_override_footer: Substituir o rodapé
+  text_branding_override_footer_hint: Substitui o rodapé do Redmine pelo rodapé personalizado abaixo.
+  field_branding_custom_footer: Rodapé personalizado (HTML / texto)
+  text_branding_custom_footer_placeholder: Powered by Example Ltd &copy; 2026
+  text_branding_custom_footer_hint: 'O HTML básico é mantido; scripts, manipuladores de eventos e endereços javascript: são removidos.'
+  field_branding_hide_admin_info: Ocultar Administração &rarr; Informações
+  text_branding_hide_admin_info_hint: Remove o item de menu para todos; a página continua acessível pelo endereço.
+  label_branding_banner: Barra de aviso
+  field_branding_banner_enabled: Mostrar a barra de aviso
+  field_branding_banner_text: Texto
+  text_branding_banner_placeholder: Manutenção no sábado a partir das 20h.
+  text_branding_banner_hint: HTML básico é permitido. Exibido acima do cabeçalho em todas as páginas.
+  field_branding_banner_level: Estilo
+  label_branding_banner_info: Informação
+  label_branding_banner_warning: Aviso
+  label_branding_banner_danger: Importante
+  label_branding_help_menu: Menu de ajuda (?)
+  field_branding_rebrand_help_menu: Personalizar o menu de ajuda (?)
+  field_branding_hide_help_menu: Ocultar todo o menu de ajuda (?)
+  help_branding_guide: Guia
+  help_branding_macros: Macros
+  help_branding_changelog: Registro de alterações
+  help_branding_security: Avisos de segurança
+  text_branding_help_guide_url_placeholder: https://docs.example.com/guide
+  text_branding_help_macros_url_placeholder: Em branco para /help/wiki_syntax local
+  text_branding_help_changelog_url_placeholder: https://docs.example.com/changelog
+  text_branding_help_security_url_placeholder: https://docs.example.com/security
+  label_branding_login_page: Página de login
+  field_branding_login_background_enabled: Usar a imagem de plano de fundo
+  field_branding_custom_login_title: Título de boas-vindas personalizado
+  text_branding_custom_login_title_placeholder: Entrar em Example Workspace
+  text_branding_custom_login_title_hint: Exibido acima do formulário de login.
+  label_branding_misc: E-mail e aplicativo
+  field_branding_pwa_enabled: Oferecer o manifesto do aplicativo
+  text_branding_pwa_hint: Permite adicionar a instância à tela inicial com nome, cor e logotipo.
+  field_branding_mail_branding: Logotipo nos e-mails de notificação
+  text_branding_mail_branding_hint: Adiciona o logotipo ao cabeçalho de cada e-mail de notificação; o cabeçalho próprio do administrador permanece inalterado.
+  label_branding_custom_css: CSS personalizado
+  field_branding_custom_css: CSS personalizado
+  text_branding_custom_css_placeholder: '#top-menu { background: #1e293b; }'
+  text_branding_custom_css_hint: Adicionado a todas as páginas depois das folhas de estilo do tema.
+  field_branding_custom_css_allow_external: Permitir referências externas
+  text_branding_custom_css_allow_external_hint: 'Desativado por padrão: url(http…) e @import são removidos, para que uma folha de estilo não carregue conteúdo de outros servidores.'
+  label_branding_portable: Exportar e importar
+  label_branding_export: Exportar
+  button_branding_export: Baixar configurações como JSON
+  text_branding_export_hint: Configurações e imagens em um único arquivo, por exemplo para configurar outra instância.
+  label_branding_import: Importar
+  button_branding_import: Importar
+  text_branding_import_hint: Lê um arquivo criado pela exportação acima. Os valores existentes são substituídos.
+  notice_branding_imported: 'Importado: %{settings} configurações, %{assets} imagens.'
+  warning_branding_import_assets: 'Estas imagens não puderam ser importadas: %{errors}'
+  error_branding_import_blank: Escolha um arquivo.
+  error_branding_import_format: Este arquivo não é uma exportação do Branding.
+  label_branding_audit: Últimas alterações
+  text_branding_audit_none: Nada registrado ainda.
+  field_branding_audit_at: Hora
+  field_branding_audit_user: Usuário
+  field_branding_audit_action: Ação
+  field_branding_audit_subject: Objeto
+  field_branding_audit_details: Detalhes
+  error_branding_color: 'Informe uma cor para %{field} como #rrggbb (por exemplo #1e293b).'
+  error_branding_api_forbidden: Este usuário não pode gerenciar o branding (permissão manage_branding).
+  error_branding_blank: Escolha um arquivo.
+  error_branding_too_large: O arquivo é maior que %{size}.
+  error_branding_type: Este formato de arquivo não é suportado aqui.
+  error_branding_help_url: Informe um endereço válido para %{field} (começando com / ou https://).
+  field_branding_theme_color_dark: Cor do navegador (modo escuro)
+  text_branding_theme_color_dark_hint: 'Cor da barra do navegador quando o dispositivo ou um botão de modo escuro pede um esquema escuro, como #rrggbb. Deixe em branco para manter o padrão do navegador.'
+  label_branding_logo_type: Texto e posição do logotipo
+  field_branding_logo_type: Tipo de logotipo
+  label_branding_logo_type_image: Imagem enviada
+  label_branding_logo_type_text: Texto
+  text_branding_logo_type_hint: O texto é usado quando nenhuma imagem foi enviada ou quando você o escolhe aqui.
+  field_branding_logo_position: Posição no cabeçalho
+  label_branding_position_left: Esquerda
+  label_branding_position_center: Centralizado
+  field_branding_logo_text: Texto do logotipo
+  text_branding_logo_text_placeholder: Deixe em branco para o nome do aplicativo
+  text_branding_logo_text_hint: Logotipo de texto exibido quando o tipo é Texto ou nenhuma imagem foi enviada.
+  field_branding_logo_text_color: Cor do texto
+  text_branding_logo_text_color_hint: '#rrggbb; deixe em branco para herdar a cor do tema.'
+  field_branding_logo_first_letter_color: Cor da primeira letra
+  text_branding_logo_first_letter_color_hint: '#rrggbb; deixe em branco para usar a cor do texto.'
+  label_branding_badge: v%{version} · Suíte White-Label

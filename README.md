@@ -5,10 +5,14 @@ plugin adds both – managed under *Administration → Branding*, without server
 independent of the selected theme:
 
 - **Logo in the header** before the page title; on mobile before the project selector.
+- **Text logo fallback** – a text logo (optionally with its own text colour and a
+  different colour for the first letter) is used when no image is uploaded or when
+  "Text" is chosen as logo type.
+- **Logo position** – left (default) or centered in the header.
 - **Logo sizes** – a pixel box for the header and for the login page. Larger images are
   scaled down inside it, smaller ones keep their size, the aspect ratio is preserved.
 - **Dark-mode logo** – an optional second file shown when the operating system asks for
-  a dark colour scheme (no JavaScript needed).
+  a dark colour scheme, or when a dark-mode plugin sets `html.dark-mode`.
 - **Logo link** – where the logo points to (home, my page, projects or a custom
   address), as a default for everyone and, if they like, per user under *My account*;
   optionally opening in a new tab.
@@ -34,6 +38,11 @@ independent of the selected theme:
 - **Change log** – who changed what and when, visible on the settings page.
 - **Permission** – `manage_branding`; administrators have it, it can also be given to
   a role that should manage branding without full admin rights.
+- **JSON API** – a public descriptor of name, colours and logo URLs, plus authenticated
+  export and import over HTTP (see *JSON API* below).
+- **RTL ready** – layout uses logical properties, so right-to-left interfaces mirror.
+- **Locales** – English, German, French, Spanish, Portuguese (Brazil), Russian,
+  Chinese and Japanese.
 
 Tested with Redmine's themes Default, Alternate and Classic, and with
 [Klar](https://github.com/stbt-de/redmine-klar-theme), which styles the logo itself.
@@ -89,7 +98,8 @@ address may be relative to the installation (`/projects/internal`) or start with
 `https://`. Users can pick home, my page, projects or a custom address of their own
 in their preferences (*My account*); without a valid address the default applies.
 
-The interface is available in English and German.
+The interface is available in English, German, French, Spanish, Portuguese (Brazil),
+Russian, Chinese and Japanese.
 
 ### Tested with
 
@@ -129,7 +139,12 @@ The plugin requires Redmine 6.0 or later.
   additional entries that themes add are handled by a small script.
 - The logo box is passed to the page as CSS variables; the image uses `max-height`/
   `max-width` with `width:auto;height:auto`, so a large file is scaled down and a small
-  one is left alone. The dark variant is a `<picture>` with `prefers-color-scheme`.
+  one is left alone. The dark variant is a second image; CSS shows it on
+  `prefers-color-scheme: dark` or `html.dark-mode`.
+- Colours from the settings (text colour, first-letter colour, theme colour) are
+  validated as `#rrggbb`; anything else is ignored.
+- The text logo is rendered by the header script (from `<meta name="branding-logo-text">`)
+  and by the server on the login page.
 - Changes to files and options are appended to `files/redmine_branding/audit.log`
   (one JSON line each, last 500 kept) – no database migration, backed up with the
   attachments.
@@ -143,14 +158,20 @@ Every page names the logo and its link target in meta tags:
 ```html
 <meta name="branding-logo-link" content="/my/page" data-label="My page">
 <meta name="branding-logo-link-target" content="_self">
+<meta name="branding-logo-position" content="left">
 <meta name="branding-logo" content="/branding/logo?v=…">
 <meta name="branding-logo-dark" content="/branding/logo_dark?v=…">
+<meta name="branding-logo-text" content="Synora">
+<meta name="theme-color" content="#1e293b" data-branding-dark="#0f172a">
 ```
 
-`branding-logo-link` and `branding-logo-link-target` are always present,
-`branding-logo` only when a logo has been uploaded, `branding-logo-dark` only when a
-dark variant exists. The logo is inserted as a `<picture>` when both variants exist,
-so the theme does not have to switch them itself. `branding.js` inserts the logo as `a.branding-logo` into the header. A theme
+`branding-logo-link`, `branding-logo-link-target` and `branding-logo-position` are
+always present; `branding-logo` only when an image logo is shown,
+`branding-logo-dark` only when a dark variant exists, `branding-logo-text` only when the
+text logo is active. The logo is inserted as two `<img>` elements (light and dark) and
+CSS decides which one is shown, so the theme does not have to switch them itself even
+for dark-mode plugins that set `html.dark-mode`. `branding.js` inserts the logo as
+`a.branding-logo` into the header (with `branding-logo-center` when centered). A theme
 that wants to render the logo itself sets, when its script loads,
 
 ```js
@@ -162,6 +183,49 @@ logo (`.branding-login-logo`), the custom welcome title (`.branding-login-title`
 `h2`) and the login background (`.branding-login-background`) are always rendered by
 the plugin; their base styles are wrapped in `:where()` so themes can override them
 without a specificity fight.
+
+## JSON API
+
+All endpoints use the `json` format; authentication is Redmine's API key
+(`X-Redmine-API-Key`), with `Setting.rest_api_enabled?` turned on for the two
+authenticated endpoints.
+
+| Method | Path | Auth | Purpose |
+| --- | --- | --- | --- |
+| `GET` | `/branding.json` | public | Descriptor: `app_name`, `theme_color`, `theme_color_dark`, `logo_type`, `logo_position`, `logo_text`, `logo`, `logo_dark`, `favicon`, `login_background`, `logo_link`, `logo_link_target`, `manifest_url` |
+| `GET` | `/branding/export.json` | API key + `manage_branding` | Same JSON as the export file (format 1): settings and images as Base64 |
+| `POST` | `/branding/import.json` | API key + `manage_branding` | Body is the export JSON (or the same fields form-encoded) |
+
+A public descriptor example:
+
+```json
+{
+  "app_name": "Synora Workspace",
+  "theme_color": "#1e293b",
+  "theme_color_dark": "#0f172a",
+  "logo_type": "image",
+  "logo_position": "left",
+  "logo_text": null,
+  "logo_link": "my_page",
+  "logo_link_target": "self",
+  "logo": {"url": "/branding/logo?v=0123456789abcdef", "content_type": "image/png", "digest": "0123456789abcdef", "bytes": 1234},
+  "logo_dark": null,
+  "favicon": null,
+  "login_background": null,
+  "manifest_url": "/branding/manifest"
+}
+```
+
+Export and import reuse `RedmineBranding::Portable`, so the HTTP payload and the file
+from the settings page are byte-identical. The import result is
+`{"imported": {"settings": 12, "assets": 1}, "errors": []}`; a malformed file returns
+`422`.
+
+```bash
+curl -H "X-Redmine-API-Key: $KEY" https://redmine.example.com/branding/export.json > branding.json
+curl -X POST -H "X-Redmine-API-Key: $KEY" -H "Content-Type: application/json" \
+     --data-binary @branding.json https://redmine.example.com/branding/import.json
+```
 
 ## Development
 
@@ -187,7 +251,7 @@ npm test
 
 The same tests run in GitHub Actions (`.github/workflows/tests.yml`) for Redmine
 7.0, 6.1 and 6.0 on SQLite, next to jobs that check the Ruby syntax, compile the
-ERB templates, verify that `en.yml` and `de.yml` carry the same keys and run the
+ERB templates, verify that every locale file carries the same keys and run the
 JavaScript tests. Pushing a `v*` tag builds the release zip and attaches it to the
 GitHub release (`.github/workflows/release.yml`); the version in `init.rb` must
 match the tag.
@@ -197,6 +261,21 @@ Code comments are written in German.
 ## Version history
 
 The full list, including every fix, is in [`CHANGELOG.md`](CHANGELOG.md).
+
+### 1.3.1
+
+New features and fixes:
+
+- **Text logo fallback** – text logo with optional text colour and a separate colour
+  for the first letter; used when no image is uploaded or "Text" is chosen.
+- **Logo position** – left or centered in the header.
+- **RTL support** – spacing uses logical properties, so right-to-left interfaces mirror.
+- **JSON API** – public descriptor at `GET /branding.json`, authenticated
+  `GET /branding/export.json` and `POST /branding/import.json`.
+- **Dark-mode interop** – the logo switches on `prefers-color-scheme` *or*
+  `html.dark-mode` (dark-mode plugins), with a matching dark `theme-color`.
+- **More locales** – French, Spanish, Portuguese (Brazil), Russian, Chinese, Japanese.
+- Colours are validated as `#rrggbb`.
 
 ### 1.3.0
 

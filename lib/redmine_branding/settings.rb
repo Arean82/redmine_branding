@@ -15,12 +15,22 @@ module RedmineBranding
     # Freitext
     TEXT_KEYS = %w[
       whitelabel_app_name custom_login_title custom_footer custom_css
-      logo_link_url theme_color banner_text
+      logo_link_url theme_color theme_color_dark banner_text
+      logo_position logo_type logo_text logo_text_color logo_first_letter_color
       help_custom_guide_label help_custom_guide_url
       help_macros_label help_macros_url
       help_changelog_label help_changelog_url
       help_security_label help_security_url
     ].freeze
+
+    # Wahl aus einer festen Liste; alles andere fällt auf den Standard zurück
+    CHOICE_KEYS = {
+      'logo_position' => [%w[left center], 'left'],
+      'logo_type' => [%w[image text], 'image'],
+      'logo_link' => [%w[home my_page projects custom], 'my_page'],
+      'logo_link_target' => [%w[self blank], 'self'],
+      'banner_level' => [%w[info warning danger], 'info']
+    }.freeze
 
     # Ganze Zahl: Grenzen und Standardwert
     INTEGER_KEYS = {
@@ -124,6 +134,38 @@ module RedmineBranding
     # Öffnet das Logo in einem neuen Tab?
     def logo_link_new_tab?
       read['logo_link_target'].to_s == 'blank'
+    end
+
+    # Wahl aus CHOICE_KEYS, alles Unbekannte wird der Standard
+    def choice(key)
+      allowed, fallback = CHOICE_KEYS.fetch(key)
+      value = read[key].to_s
+      allowed.include?(value) ? value : fallback
+    end
+
+    def logo_position
+      choice('logo_position')
+    end
+
+    def logo_type
+      choice('logo_type')
+    end
+
+    # Eigener Text des Text-Logos; leer = Name der Anwendung
+    def logo_text
+      text('logo_text')
+    end
+
+    def logo_text_color
+      text('logo_text_color')
+    end
+
+    def logo_first_letter_color
+      text('logo_first_letter_color')
+    end
+
+    def theme_color_dark
+      text('theme_color_dark')
     end
 
     # Größe des Logos im Kopf und auf der Anmeldeseite (CSS-Variablen)

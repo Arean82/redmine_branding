@@ -10,8 +10,6 @@ module RedmineBranding
   # einrichten, als JSON sichern, anderswo einlesen.
   module Portable
     FORMAT = 1
-    LINK_TARGETS = %w[self blank].freeze
-    BANNER_LEVELS = %w[info warning danger].freeze
 
     module_function
 
@@ -66,17 +64,11 @@ module RedmineBranding
       Settings::TEXT_KEYS.each { |key| result[key] = values[key].to_s.strip if values.key?(key) }
       Settings::INTEGER_KEYS.each_key { |key| result[key] = values[key].to_s if values.key?(key) }
 
-      if values.key?('logo_link')
-        choice = values['logo_link'].to_s
-        result['logo_link'] = LogoLink::CHOICES.include?(choice) ? choice : LogoLink::DEFAULT
-      end
-      if values.key?('logo_link_target')
-        target = values['logo_link_target'].to_s
-        result['logo_link_target'] = LINK_TARGETS.include?(target) ? target : 'self'
-      end
-      if values.key?('banner_level')
-        level = values['banner_level'].to_s
-        result['banner_level'] = BANNER_LEVELS.include?(level) ? level : 'info'
+      Settings::CHOICE_KEYS.each do |key, (allowed, fallback)|
+        next unless values.key?(key)
+
+        choice = values[key].to_s
+        result[key] = allowed.include?(choice) ? choice : fallback
       end
 
       result

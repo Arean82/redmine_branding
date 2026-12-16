@@ -12,9 +12,13 @@ class BrandingSettingsController < ApplicationController
   # immer, sie kann aber auch einer Rolle ohne Adminrechte gegeben werden).
   before_action :authorize_global
 
-  BANNER_LEVELS = %w[info warning danger].freeze
   INTEGER = /\A\d{1,4}\z/
   HEX_COLOR = /\A#\h{3}(\h{3})?\z/
+
+  # Farbangaben, die als Hex-Wert gespeichert werden
+  COLOR_OPTIONS = %w[
+    theme_color theme_color_dark logo_text_color logo_first_letter_color
+  ].freeze
 
   # Adressen im Hilfe-Menü – geprüft wie die Adresse des Logos
   URL_OPTIONS = %w[
@@ -114,8 +118,10 @@ class BrandingSettingsController < ApplicationController
 
     values['logo_link'] = logo_link_choice(params[:logo_link])
     values['logo_link_url'] = params[:logo_link_url].to_s.strip
-    values['logo_link_target'] = params[:logo_link_target].to_s == 'blank' ? 'blank' : 'self'
-    values['banner_level'] = BANNER_LEVELS.include?(params[:banner_level].to_s) ? params[:banner_level].to_s : 'info'
+    RedmineBranding::Settings::CHOICE_KEYS.each do |key, (allowed, fallback)|
+      raw = params[key].to_s
+      values[key] = allowed.include?(raw) ? raw : fallback
+    end
     values
   end
 
@@ -129,8 +135,8 @@ class BrandingSettingsController < ApplicationController
   def option_error(values)
     if values['logo_link'] == 'custom' && !RedmineBranding::LogoLink.valid_url?(values['logo_link_url'])
       l(:error_branding_logo_link_url)
-    elsif values['theme_color'].present? && !values['theme_color'].match?(HEX_COLOR)
-      l(:error_branding_theme_color)
+    elsif (color = COLOR_OPTIONS.find { |option| values[option].present? && !values[option].match?(HEX_COLOR) })
+      l(:error_branding_color, field: l(:"field_branding_#{color}"))
     elsif (key = URL_OPTIONS.find { |option| values[option].present? && !RedmineBranding::LogoLink.valid_url?(values[option]) })
       l(:error_branding_help_url, field: l(URL_OPTION_LABELS[key]))
     end

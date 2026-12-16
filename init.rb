@@ -22,7 +22,7 @@ Redmine::Plugin.register :redmine_branding do
   author 'stbt.de'
   author_url 'https://stbt.de/'
   description 'Logo im Kopf, Logo auf der Anmeldeseite und Favicon – für jedes Theme.'
-  version '1.3.0'
+  version '1.3.1'
   url 'https://github.com/stbt-de/redmine-branding'
   requires_redmine version_or_higher: '6.0.0'
 
@@ -34,6 +34,9 @@ Redmine::Plugin.register :redmine_branding do
     'logo' => nil, 'logo_dark' => nil, 'favicon' => nil, 'login_background' => nil,
     'login_logo' => '1', 'login_background_enabled' => '0',
     'logo_link' => 'my_page', 'logo_link_url' => '', 'logo_link_target' => 'self',
+    'logo_position' => 'left',
+    'logo_type' => 'image', 'logo_text' => '',
+    'logo_text_color' => '', 'logo_first_letter_color' => '',
     'logo_max_height' => '32', 'logo_max_width' => '160',
     'login_logo_max_height' => '80', 'login_logo_max_width' => '240',
     'show_version_footer' => '1',
@@ -45,6 +48,7 @@ Redmine::Plugin.register :redmine_branding do
     'custom_css' => '',
     'custom_css_allow_external' => '0',
     'theme_color' => '',
+    'theme_color_dark' => '',
     'pwa_enabled' => '1',
     'mail_branding_enabled' => '0',
     'banner_enabled' => '0',

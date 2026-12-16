@@ -1,0 +1,146 @@
+ja:
+  label_branding: ブランディング
+  text_branding_intro: この Redmine のロゴとファビコン – 選択したテーマに依存しません。
+  label_branding_current: 現在
+  label_branding_new: 新しいファイル
+  label_branding_options: オプション
+  label_branding_preview: プレビュー
+  label_branding_preview_header: ヘッダー内
+  label_branding_preview_login: ログインページ
+  label_branding_preview_favicon: ファビコン
+  button_branding_upload: アップロード
+  button_branding_show: 表示
+  field_branding_logo: ロゴ
+  button_branding_logo_remove: ロゴを削除
+  text_branding_logo_none: ロゴが設定されていません。
+  text_branding_logo_hint: PNG、JPG、WebP、GIF、SVG、最大 2 MB。ページタイトルの前とログインページに表示されます。正方形または横長。
+  notice_branding_logo_saved: ロゴを保存しました。
+  notice_branding_logo_removed: ロゴを削除しました。
+  field_branding_logo_dark: ダークモード用ロゴ
+  button_branding_logo_dark_remove: ダークロゴを削除
+  text_branding_logo_dark_none: ダーク版はありません – 通常のロゴが使用されます。
+  text_branding_logo_dark_hint: OS がダーク配色を要求したときに表示されます。形式とサイズはロゴと同じです。
+  notice_branding_logo_dark_saved: ダークロゴを保存しました。
+  notice_branding_logo_dark_removed: ダークロゴを削除しました。
+  field_branding_favicon: ファビコン
+  button_branding_favicon_remove: ファビコンを削除
+  text_branding_favicon_none: ファビコンが設定されていません – テーマのファビコンが使用されます。
+  text_branding_favicon_hint: ICO、PNG、SVG、WebP、AVIF、最大 512 KB、正方形（例：48 × 48 px または SVG）。
+  notice_branding_favicon_saved: ファビコンを保存しました。
+  notice_branding_favicon_removed: ファビコンを削除しました。
+  field_branding_login_background: ログインページの背景
+  button_branding_login_background_remove: 背景を削除
+  text_branding_login_background_none: 背景画像はありません – テーマの背景が使用されます。
+  text_branding_login_background_hint: ログイン背景のアップロードが必要です。
+  notice_branding_login_background_saved: 背景を保存しました。
+  notice_branding_login_background_removed: 背景を削除しました。
+  field_branding_login_logo: ログインページのロゴ
+  field_branding_logo_link: ロゴのリンク先
+  field_branding_logo_link_url: カスタムアドレス
+  field_branding_logo_link_target: ロゴを開く
+  label_branding_target_self: 同じタブで
+  label_branding_target_blank: 新しいタブで
+  label_branding_logo_link_custom: カスタムアドレス
+  label_branding_logo_link_default: 既定 (%{target})
+  text_branding_logo_link_hint: 全員の既定値。ユーザーは「マイアカウント」で独自のリンク先（カスタムアドレスを含む）を選べます。「マイページ」は匿名の訪問者をホームページへ送ります。
+  text_branding_logo_link_url_hint: 「カスタムアドレス」のみ – 相対パス（/projects/internal）または https://。
+  text_branding_logo_link_user_url_hint: 「カスタムアドレス」のみ – 相対パス（/projects/internal）または https://。有効なアドレスがない場合は既定値が適用されます。
+  text_branding_logo_link_url_placeholder: https://… または /projects/…
+  error_branding_logo_link_url: 有効なカスタムアドレスを入力してください（/ または https:// で始まる）。
+  label_branding_sizes: ロゴのサイズ
+  field_branding_logo_max_height: ヘッダー内
+  field_branding_login_logo_max_height: ログインページ
+  text_branding_logo_size_hint: ピクセル単位の高さと幅。大きい画像は縮小され、小さい画像はそのままのサイズです。縦横比は保持されます。
+  text_branding_login_logo_size_hint: ログインページのピクセル単位の高さと幅。
+  field_branding_whitelabel_app_name: ホワイトラベルのアプリ名
+  text_branding_whitelabel_app_name_placeholder: '例: Synora Workspace'
+  text_branding_whitelabel_app_name_hint: ページタイトル、ヘッダー、フィード、メールの件名に表示されるアプリ名を置き換えます。Redmine のアプリタイトルを残す場合は空欄にします。
+  field_branding_theme_color: ブラウザの色
+  text_branding_theme_color_hint: 'モバイル端末のブラウザバーの色を #rrggbb で指定します。空欄にするとブラウザの既定値になります。'
+  label_branding_footer: フッター
+  field_branding_show_version_footer: フッターに Redmine のバージョンを表示
+  field_branding_override_footer: フッターを置き換える
+  text_branding_override_footer_hint: Redmine のフッターを下のカスタムフッターに置き換えます。
+  field_branding_custom_footer: カスタムフッター（HTML / テキスト）
+  text_branding_custom_footer_placeholder: Powered by Example Ltd &copy; 2026
+  text_branding_custom_footer_hint: '基本的な HTML は保持されます。スクリプト、イベントハンドラー、javascript: アドレスは削除されます。'
+  field_branding_hide_admin_info: 管理 &rarr; 情報 を隠す
+  text_branding_hide_admin_info_hint: 全員のメニュー項目から削除します。ページは URL から引き続き開けます。
+  label_branding_banner: お知らせバー
+  field_branding_banner_enabled: お知らせバーを表示
+  field_branding_banner_text: テキスト
+  text_branding_banner_placeholder: 土曜日 20 時からメンテナンス。
+  text_branding_banner_hint: 基本的な HTML が使用可能。すべてのページのヘッダーの上に表示されます。
+  field_branding_banner_level: スタイル
+  label_branding_banner_info: 情報
+  label_branding_banner_warning: 警告
+  label_branding_banner_danger: 重要
+  label_branding_help_menu: ヘルプ (?) メニュー
+  field_branding_rebrand_help_menu: ヘルプ (?) メニューをカスタマイズ
+  field_branding_hide_help_menu: ヘルプ (?) メニューをすべて隠す
+  help_branding_guide: ガイド
+  help_branding_macros: マクロ
+  help_branding_changelog: 変更履歴
+  help_branding_security: セキュリティ情報
+  text_branding_help_guide_url_placeholder: https://docs.example.com/guide
+  text_branding_help_macros_url_placeholder: 空欄でローカルの /help/wiki_syntax
+  text_branding_help_changelog_url_placeholder: https://docs.example.com/changelog
+  text_branding_help_security_url_placeholder: https://docs.example.com/security
+  label_branding_login_page: ログインページ
+  field_branding_login_background_enabled: 背景画像を使う
+  field_branding_custom_login_title: ログインのウェルカムタイトル
+  text_branding_custom_login_title_placeholder: Example Workspace にサインイン
+  text_branding_custom_login_title_hint: ログインフォームの上に表示されます。
+  label_branding_misc: メールとアプリ
+  field_branding_pwa_enabled: アプリマニフェストを提供
+  text_branding_pwa_hint: 名前、色、ロゴでホーム画面に追加できるようにします。
+  field_branding_mail_branding: 通知メールにロゴを表示
+  text_branding_mail_branding_hint: 各通知メールのヘッダーにロゴを追加します。管理者独自のメールヘッダーは変更されません。
+  label_branding_custom_css: カスタム CSS
+  field_branding_custom_css: カスタム CSS
+  text_branding_custom_css_placeholder: '#top-menu { background: #1e293b; }'
+  text_branding_custom_css_hint: テーマのスタイルシートの後にすべてのページへ追加されます。
+  field_branding_custom_css_allow_external: 外部参照を許可する
+  text_branding_custom_css_allow_external_hint: 既定では無効：url(http…) と @import は削除され、スタイルシートが他のサーバーからコンテンツを読み込めなくなります。
+  label_branding_portable: エクスポートとインポート
+  label_branding_export: エクスポート
+  button_branding_export: 設定を JSON としてダウンロード
+  text_branding_export_hint: 設定と画像を 1 つのファイルにまとめます（別のインスタンスの設定などに）。
+  label_branding_import: インポート
+  button_branding_import: インポート
+  text_branding_import_hint: 上記のエクスポートで作成したファイルを読み込みます。既存の値は上書きされます。
+  notice_branding_imported: インポートしました：設定 %{settings} 件、画像 %{assets} 件。
+  warning_branding_import_assets: これらの画像はインポートできませんでした：%{errors}
+  error_branding_import_blank: ファイルを選択してください。
+  error_branding_import_format: このファイルは Branding のエクスポートではありません。
+  label_branding_audit: 最近の変更
+  text_branding_audit_none: まだ記録がありません。
+  field_branding_audit_at: 日時
+  field_branding_audit_user: ユーザー
+  field_branding_audit_action: 操作
+  field_branding_audit_subject: 対象
+  field_branding_audit_details: 詳細
+  error_branding_color: '%{field} の色を #rrggbb で入力してください（例: #1e293b）。'
+  error_branding_api_forbidden: このユーザーはブランディングを管理できません（権限 manage_branding）。
+  error_branding_blank: ファイルを選択してください。
+  error_branding_too_large: ファイルが %{size} を超えています。
+  error_branding_type: このファイル形式はここではサポートされていません。
+  error_branding_help_url: '%{field} に有効なアドレスを入力してください（/ または https:// で始まる）。'
+  field_branding_theme_color_dark: ブラウザの色（ダークモード）
+  text_branding_theme_color_dark_hint: '端末やダークモード切替がダーク配色を要求したときのブラウザバーの色を #rrggbb で指定します。空欄にするとブラウザの既定値になります。'
+  label_branding_logo_type: ロゴのテキストと位置
+  field_branding_logo_type: ロゴの種類
+  label_branding_logo_type_image: アップロードした画像
+  label_branding_logo_type_text: テキスト
+  text_branding_logo_type_hint: 画像がアップロードされていない場合、またはここでテキストを選んだ場合にテキストを使用します。
+  field_branding_logo_position: ヘッダー内の位置
+  label_branding_position_left: 左
+  label_branding_position_center: 中央
+  field_branding_logo_text: ロゴテキスト
+  text_branding_logo_text_placeholder: 空欄でアプリ名
+  text_branding_logo_text_hint: 種類が「テキスト」の場合、または画像が未アップロードの場合に表示されるテキストロゴ。
+  field_branding_logo_text_color: テキストの色
+  text_branding_logo_text_color_hint: '#rrggbb。空欄でテーマの色を継承します。'
+  field_branding_logo_first_letter_color: 先頭文字の色
+  text_branding_logo_first_letter_color_hint: '#rrggbb。空欄でテキストの色を使用します。'
+  label_branding_badge: v%{version} · ホワイトラベルスイート

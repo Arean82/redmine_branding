@@ -139,10 +139,30 @@ en:
   field_branding_audit_subject: Object
   field_branding_audit_details: Details
 
-  error_branding_theme_color: Please enter the colour as #rrggbb (for example #1e293b).
+  error_branding_color: Please enter a colour for %{field} as #rrggbb (for example #1e293b).
+  error_branding_api_forbidden: This user may not manage the branding (permission manage_branding).
   error_branding_blank: Please choose a file.
   error_branding_too_large: The file is larger than %{size}.
   error_branding_type: This file format is not supported here.
   error_branding_help_url: Please enter a valid address for %{field} (starting with / or https://).
+
+  field_branding_theme_color_dark: Browser colour (dark mode)
+  text_branding_theme_color_dark_hint: Colour of the browser bar when the device or a dark-mode switch asks for a dark scheme, as #rrggbb. Leave blank to keep the browser default.
+
+  label_branding_logo_type: Logo text and position
+  field_branding_logo_type: Logo type
+  label_branding_logo_type_image: Uploaded image
+  label_branding_logo_type_text: Text
+  text_branding_logo_type_hint: "Text is used when no image is uploaded or when you choose it here."
+  field_branding_logo_position: Position in the header
+  label_branding_position_left: Left
+  label_branding_position_center: Centered
+  field_branding_logo_text: Logo text
+  text_branding_logo_text_placeholder: Leave blank for the app name
+  text_branding_logo_text_hint: Text logo shown when the type is "Text" or no image is uploaded.
+  field_branding_logo_text_color: Text colour
+  text_branding_logo_text_color_hint: "#rrggbb; leave blank to inherit the theme's colour."
+  field_branding_logo_first_letter_color: Colour of the first letter
+  text_branding_logo_first_letter_color_hint: "#rrggbb; leave blank to use the text colour."
 
   label_branding_badge: "v%{version} · White-Label Suite"

@@ -139,10 +139,30 @@ de:
   field_branding_audit_subject: Objekt
   field_branding_audit_details: Details
 
-  error_branding_theme_color: Bitte die Farbe als #rrggbb angeben (z. B. #1e293b).
+  error_branding_color: Bitte für %{field} eine Farbe als #rrggbb angeben (z. B. #1e293b).
+  error_branding_api_forbidden: Dieser Benutzer darf das Branding nicht verwalten (Berechtigung manage_branding).
   error_branding_blank: Bitte eine Datei auswählen.
   error_branding_too_large: Die Datei ist größer als %{size}.
   error_branding_type: Dieses Dateiformat wird hier nicht unterstützt.
   error_branding_help_url: Bitte eine gültige Adresse für %{field} angeben (beginnend mit / oder https://).
+
+  field_branding_theme_color_dark: Farbe der Browserleiste (Dunkelmodus)
+  text_branding_theme_color_dark_hint: Farbe der Browserleiste, wenn das Gerät oder ein Dunkelmodus-Schalter eine dunkle Darstellung verlangt, als #rrggbb. Leer lassen für die Vorgabe des Browsers.
+
+  label_branding_logo_type: Logotext und Position
+  field_branding_logo_type: Logoart
+  label_branding_logo_type_image: Hochgeladenes Bild
+  label_branding_logo_type_text: Text
+  text_branding_logo_type_hint: "Text wird verwendet, wenn kein Bild hochgeladen ist oder hier gewählt wurde."
+  field_branding_logo_position: Position im Kopf
+  label_branding_position_left: Links
+  label_branding_position_center: Zentriert
+  field_branding_logo_text: Logotext
+  text_branding_logo_text_placeholder: Leer für den Namen der Anwendung
+  text_branding_logo_text_hint: Textlogo, das bei Art „Text“ oder ohne hochgeladenes Bild erscheint.
+  field_branding_logo_text_color: Textfarbe
+  text_branding_logo_text_color_hint: "#rrggbb; leer lassen, um die Farbe des Themes zu übernehmen."
+  field_branding_logo_first_letter_color: Farbe des ersten Buchstabens
+  text_branding_logo_first_letter_color_hint: "#rrggbb; leer lassen für die Textfarbe."
 
   label_branding_badge: "v%{version} · White-Label-Paket"

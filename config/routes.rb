@@ -4,6 +4,11 @@
 # Benutzer mit der Berechtigung :manage_branding
 kinds = /logo|logo_dark|favicon|login_background/
 
+# JSON-Schnittstelle (Format json für die API-Anmeldung per Schlüssel)
+get 'branding', to: 'branding_api#show', as: 'branding_api', defaults: { format: 'json' }
+get 'branding/export', to: 'branding_api#export', as: 'branding_api_export', defaults: { format: 'json' }
+post 'branding/import', to: 'branding_api#import', as: 'branding_api_import', defaults: { format: 'json' }
+
 get 'branding/manifest', to: 'branding_assets#manifest', as: 'branding_manifest'
 get 'branding/:kind', to: 'branding_assets#show', as: 'branding_asset', constraints: { kind: kinds }
 

@@ -1,0 +1,146 @@
+ru:
+  label_branding: Брендинг
+  text_branding_intro: Логотип и favicon этой установки Redmine – независимо от выбранной темы.
+  label_branding_current: Текущий
+  label_branding_new: Новый файл
+  label_branding_options: Параметры
+  label_branding_preview: Предпросмотр
+  label_branding_preview_header: В заголовке
+  label_branding_preview_login: На странице входа
+  label_branding_preview_favicon: Favicon
+  button_branding_upload: Загрузить
+  button_branding_show: Показать
+  field_branding_logo: Логотип
+  button_branding_logo_remove: Удалить логотип
+  text_branding_logo_none: Логотип не задан.
+  text_branding_logo_hint: PNG, JPG, WebP, GIF или SVG, не более 2 МБ. Показывается перед заголовком страницы и на странице входа; квадратный или широкий.
+  notice_branding_logo_saved: Логотип сохранён.
+  notice_branding_logo_removed: Логотип удалён.
+  field_branding_logo_dark: Логотип для тёмной темы
+  button_branding_logo_dark_remove: Удалить тёмный логотип
+  text_branding_logo_dark_none: Нет тёмного варианта – используется обычный логотип.
+  text_branding_logo_dark_hint: Показывается, когда операционная система запрашивает тёмную цветовую схему. Те же форматы и размер, что и у логотипа.
+  notice_branding_logo_dark_saved: Тёмный логотип сохранён.
+  notice_branding_logo_dark_removed: Тёмный логотип удалён.
+  field_branding_favicon: Favicon
+  button_branding_favicon_remove: Удалить favicon
+  text_branding_favicon_none: Favicon не задан – используется favicon темы.
+  text_branding_favicon_hint: ICO, PNG, SVG, WebP или AVIF, не более 512 КБ, квадратный (например 48 × 48 px или SVG).
+  notice_branding_favicon_saved: Favicon сохранён.
+  notice_branding_favicon_removed: Favicon удалён.
+  field_branding_login_background: Фон страницы входа
+  button_branding_login_background_remove: Удалить фон
+  text_branding_login_background_none: Нет фонового изображения – используется фон темы.
+  text_branding_login_background_hint: Требуется загруженный фон страницы входа.
+  notice_branding_login_background_saved: Фон сохранён.
+  notice_branding_login_background_removed: Фон удалён.
+  field_branding_login_logo: Логотип на странице входа
+  field_branding_logo_link: Логотип ведёт на
+  field_branding_logo_link_url: Свой адрес
+  field_branding_logo_link_target: Открывать логотип
+  label_branding_target_self: В той же вкладке
+  label_branding_target_blank: В новой вкладке
+  label_branding_logo_link_custom: Свой адрес
+  label_branding_logo_link_default: По умолчанию (%{target})
+  text_branding_logo_link_hint: Значение по умолчанию для всех; пользователи могут выбрать собственный адрес в разделе «Моя учётная запись». «Моя страница» направляет анонимных посетителей на главную страницу.
+  text_branding_logo_link_url_hint: Только для «Свой адрес» – относительный (/projects/internal) или с https://.
+  text_branding_logo_link_user_url_hint: Только для «Свой адрес» – относительный (/projects/internal) или с https://. Без допустимого адреса действует значение по умолчанию.
+  text_branding_logo_link_url_placeholder: https://… или /projects/…
+  error_branding_logo_link_url: Укажите корректный свой адрес (начиная с / или https://).
+  label_branding_sizes: Размеры логотипа
+  field_branding_logo_max_height: В заголовке
+  field_branding_login_logo_max_height: На странице входа
+  text_branding_logo_size_hint: Высота и ширина в пикселях. Большие изображения уменьшаются, маленькие сохраняют размер; пропорции сохраняются.
+  text_branding_login_logo_size_hint: Высота и ширина в пикселях для страницы входа.
+  field_branding_whitelabel_app_name: Название приложения (white-label)
+  text_branding_whitelabel_app_name_placeholder: напр. Synora Workspace
+  text_branding_whitelabel_app_name_hint: Заменяет название приложения в заголовках страниц, шапке, лентах и темах писем. Оставьте пустым, чтобы сохранить название Redmine.
+  field_branding_theme_color: Цвет браузера
+  text_branding_theme_color_hint: 'Цвет панели браузера на мобильных устройствах в формате #rrggbb. Оставьте пустым, чтобы сохранить значение браузера по умолчанию.'
+  label_branding_footer: Подвал
+  field_branding_show_version_footer: Показывать версию Redmine в подвале
+  field_branding_override_footer: Заменить подвал
+  text_branding_override_footer_hint: Заменяет подвал Redmine собственным подвалом ниже.
+  field_branding_custom_footer: Свой подвал (HTML / текст)
+  text_branding_custom_footer_placeholder: Powered by Example Ltd &copy; 2026
+  text_branding_custom_footer_hint: 'Простой HTML сохраняется; скрипты, обработчики событий и адреса javascript: удаляются.'
+  field_branding_hide_admin_info: Скрыть Администрирование &rarr; Информация
+  text_branding_hide_admin_info_hint: Удаляет пункт меню для всех; страница остаётся доступной по адресу.
+  label_branding_banner: Информационная полоса
+  field_branding_banner_enabled: Показывать информационную полосу
+  field_branding_banner_text: Текст
+  text_branding_banner_placeholder: Обслуживание в субботу с 20:00.
+  text_branding_banner_hint: Допускается простой HTML. Показывается над шапкой на каждой странице.
+  field_branding_banner_level: Стиль
+  label_branding_banner_info: Информация
+  label_branding_banner_warning: Предупреждение
+  label_branding_banner_danger: Важно
+  label_branding_help_menu: Меню справки (?)
+  field_branding_rebrand_help_menu: Настроить меню справки (?)
+  field_branding_hide_help_menu: Скрыть всё меню справки (?)
+  help_branding_guide: Руководство
+  help_branding_macros: Макросы
+  help_branding_changelog: Список изменений
+  help_branding_security: Безопасность
+  text_branding_help_guide_url_placeholder: https://docs.example.com/guide
+  text_branding_help_macros_url_placeholder: Пусто для локального /help/wiki_syntax
+  text_branding_help_changelog_url_placeholder: https://docs.example.com/changelog
+  text_branding_help_security_url_placeholder: https://docs.example.com/security
+  label_branding_login_page: Страница входа
+  field_branding_login_background_enabled: Использовать фоновое изображение
+  field_branding_custom_login_title: Свой приветственный заголовок
+  text_branding_custom_login_title_placeholder: Вход в Example Workspace
+  text_branding_custom_login_title_hint: Показывается над формой входа.
+  label_branding_misc: Почта и приложение
+  field_branding_pwa_enabled: Предлагать манифест приложения
+  text_branding_pwa_hint: Позволяет добавить экземпляр на главный экран с названием, цветом и логотипом.
+  field_branding_mail_branding: Логотип в уведомлениях по почте
+  text_branding_mail_branding_hint: Добавляет логотип в шапку каждого письма-уведомления; собственный заголовок писем администратора не меняется.
+  label_branding_custom_css: Свой CSS
+  field_branding_custom_css: Свой CSS
+  text_branding_custom_css_placeholder: '#top-menu { background: #1e293b; }'
+  text_branding_custom_css_hint: Добавляется на все страницы после таблиц стилей темы.
+  field_branding_custom_css_allow_external: Разрешить внешние ссылки
+  text_branding_custom_css_allow_external_hint: 'По умолчанию отключено: url(http…) и @import удаляются, чтобы таблица стилей не могла загружать содержимое с других серверов.'
+  label_branding_portable: Экспорт и импорт
+  label_branding_export: Экспорт
+  button_branding_export: Скачать настройки в JSON
+  text_branding_export_hint: Настройки и изображения в одном файле, например для настройки другого экземпляра.
+  label_branding_import: Импорт
+  button_branding_import: Импортировать
+  text_branding_import_hint: Читает файл, созданный экспортом выше. Существующие значения перезаписываются.
+  notice_branding_imported: 'Импортировано: %{settings} настроек, %{assets} изображений.'
+  warning_branding_import_assets: 'Эти изображения не удалось импортировать: %{errors}'
+  error_branding_import_blank: Выберите файл.
+  error_branding_import_format: Этот файл не является экспортом Branding.
+  label_branding_audit: Последние изменения
+  text_branding_audit_none: Пока ничего не записано.
+  field_branding_audit_at: Время
+  field_branding_audit_user: Пользователь
+  field_branding_audit_action: Действие
+  field_branding_audit_subject: Объект
+  field_branding_audit_details: Подробности
+  error_branding_color: 'Укажите цвет для %{field} в формате #rrggbb (например #1e293b).'
+  error_branding_api_forbidden: Этот пользователь не может управлять брендингом (право manage_branding).
+  error_branding_blank: Выберите файл.
+  error_branding_too_large: Файл больше, чем %{size}.
+  error_branding_type: Этот формат файла здесь не поддерживается.
+  error_branding_help_url: Укажите корректный адрес для %{field} (начиная с / или https://).
+  field_branding_theme_color_dark: Цвет браузера (тёмная тема)
+  text_branding_theme_color_dark_hint: 'Цвет панели браузера, когда устройство или переключатель тёмной темы запрашивает тёмную схему, в формате #rrggbb. Оставьте пустым, чтобы сохранить значение браузера по умолчанию.'
+  label_branding_logo_type: Текст и положение логотипа
+  field_branding_logo_type: Тип логотипа
+  label_branding_logo_type_image: Загруженное изображение
+  label_branding_logo_type_text: Текст
+  text_branding_logo_type_hint: Текст используется, если изображение не загружено или выбран этот вариант.
+  field_branding_logo_position: Положение в заголовке
+  label_branding_position_left: Слева
+  label_branding_position_center: По центру
+  field_branding_logo_text: Текст логотипа
+  text_branding_logo_text_placeholder: Оставьте пустым для названия приложения
+  text_branding_logo_text_hint: Текстовый логотип, показываемый при типе «Текст» или без загруженного изображения.
+  field_branding_logo_text_color: Цвет текста
+  text_branding_logo_text_color_hint: '#rrggbb; оставьте пустым, чтобы унаследовать цвет темы.'
+  field_branding_logo_first_letter_color: Цвет первой буквы
+  text_branding_logo_first_letter_color_hint: '#rrggbb; оставьте пустым, чтобы использовать цвет текста.'
+  label_branding_badge: v%{version} · White-Label Suite

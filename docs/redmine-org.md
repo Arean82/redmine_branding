@@ -15,8 +15,8 @@ redmine_branding
 
 Logo and favicon for Redmine – managed under *Administration → Branding*, without server access and independent of the selected theme.
 
-* Logo in the header before the page title (on mobile before the project selector), with a configurable pixel box that scales large images down.
-* Optional dark-mode logo (shown with a dark colour scheme).
+* Logo in the header before the page title (on mobile before the project selector), with a configurable pixel box that scales large images down, a text-logo fallback, and a left or centered position.
+* Optional dark-mode logo (shown with a dark colour scheme or a dark-mode plugin).
 * Logo link: home, my page, projects or a custom address – as a default and, if users like, per user; optionally in a new tab.
 * Login page: logo (can be switched off), custom welcome title and background image.
 * Favicon that replaces the theme's; sanitised SVG uploads.
@@ -28,8 +28,10 @@ Logo and favicon for Redmine – managed under *Administration → Branding*, wi
 * Custom CSS with external references blocked by default; web-app manifest with theme colour.
 * Export and import of all settings and images as JSON; change log on the settings page.
 * Permission `manage_branding`, so branding can be delegated without full admin rights.
+* JSON API: public descriptor of name, colours and logo URLs, plus authenticated export and import over HTTP.
+* RTL-ready layout; English, German, French, Spanish, Portuguese (Brazil), Russian, Chinese and Japanese.
 
-Tested with Redmine's themes Default, Alternate and Classic, and with the "Klar theme":https://github.com/stbt-de/redmine-klar-theme. English and German.
+Tested with Redmine's themes Default, Alternate and Classic, and with the "Klar theme":https://github.com/stbt-de/redmine-klar-theme. English, German, French, Spanish, Portuguese (Brazil), Russian, Chinese and Japanese.
 
 ## Homepage
 
@@ -58,7 +60,7 @@ Restart Redmine. No database migration is needed. Then upload logo and favicon u
 
 ## Plugin version
 
-1.3.0
+1.3.1
 
 ## Redmine compatibility
 
