@@ -4,6 +4,29 @@ All notable changes to this plugin. The format follows
 [Keep a Changelog](https://keepachangelog.com/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.3.2]
+
+### Added
+
+- **Plugins → Branding → Configure** link now renders the Branding settings page
+  directly at `/settings/plugin/redmine_branding` via `SettingsController.prepend`
+  (no intermediate page, no generic Apply button, and all uploads stay intact).
+- Toggle **Show in Administration menu** (`show_in_admin_menu`, default off) under
+  **General → Options**.
+- Tabbed Branding settings UI: **Assets**, **General**, **Layout**, **Login & CSS**,
+  and **Import / Export & Log** with URL hash persistence.
+- Two-way synced native color pickers next to all 4 hex color inputs (`theme_color`,
+  `theme_color_dark`, `logo_text_color`, `logo_first_letter_color`).
+
+### Fixed
+
+- Replaced cramped `tabular` float layout with a `260px | 1fr` CSS grid so labels
+  no longer clip or overlap checkboxes.
+- Fixed Import button alignment in **Import / Export & Log**.
+- Centered empty audit log message (`Nothing recorded yet.`).
+- Prevented Redmine's default autofocus from scrolling down the settings page on load.
+- Fixed literal `&rarr;` entity in `field_branding_hide_admin_info` (`en.yml`).
+
 ## [1.3.1]
 
 ### Added

@@ -22,7 +22,7 @@ Redmine::Plugin.register :redmine_branding do
   author 'stbt.de'
   author_url 'https://stbt.de/'
   description 'Logo im Kopf, Logo auf der Anmeldeseite und Favicon – für jedes Theme.'
-  version '1.3.1'
+  version '1.3.2'
   url 'https://github.com/stbt-de/redmine-branding'
   requires_redmine version_or_higher: '6.0.0'
 
@@ -30,7 +30,7 @@ Redmine::Plugin.register :redmine_branding do
   # :partial – Redmines generisches Einstellungsformular würde beim Speichern
   # den ganzen Hash ersetzen und hochgeladene Dateien verwerfen. Die
   # Einstellungen haben deshalb eine eigene Seite in der Administration.
-  settings default: {
+  settings partial: 'branding/redirect_to_settings', default: {
     'logo' => nil, 'logo_dark' => nil, 'favicon' => nil, 'login_background' => nil,
     'login_logo' => '1', 'login_background_enabled' => '0',
     'logo_link' => 'my_page', 'logo_link_url' => '', 'logo_link_target' => 'self',
@@ -43,6 +43,7 @@ Redmine::Plugin.register :redmine_branding do
     'override_footer' => '0',
     'custom_footer' => '',
     'hide_admin_info' => '0',
+    'show_in_admin_menu' => '0',
     'whitelabel_app_name' => '',
     'custom_login_title' => '',
     'custom_css' => '',
@@ -75,8 +76,26 @@ Redmine::Plugin.register :redmine_branding do
        caption: :label_branding,
        icon: 'photo',
        html: { class: 'icon icon-photo' },
-       if: Proc.new { User.current.allowed_to?({ controller: 'branding_settings', action: 'show' }, nil, global: true) }
+       if: Proc.new {
+         RedmineBranding::Settings.enabled?('show_in_admin_menu') &&
+           User.current.allowed_to?({ controller: 'branding_settings', action: 'show' }, nil, global: true)
+       }
 end
+
+module RedmineBrandingSettingsControllerPatch
+  def plugin
+    if params[:id] == 'redmine_branding' && request.get?
+      @assets = RedmineBranding::Asset::UI_KINDS.map { |kind| RedmineBranding::Asset.new(kind) }
+      @audit = RedmineBranding::Audit.recent(10)
+      render template: 'branding_settings/show'
+    else
+      super
+    end
+  end
+end
+
+SettingsController.prepend(RedmineBrandingSettingsControllerPatch) unless
+  SettingsController.ancestors.include?(RedmineBrandingSettingsControllerPatch)
 
 # Hook-Klasse laden, damit sie sich bei Redmine registriert (Zeitwerk lädt
 # lib/ nur bei Bedarf), das Favicon für alle Seiten umstellen, die

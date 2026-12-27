@@ -4,24 +4,395 @@
 <% boxes = RedmineBranding::Settings.logo_box %>
 <% login_boxes = RedmineBranding::Settings.login_logo_box %>
 
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-  <h2 style="margin: 0;"><%= l(:label_branding) %></h2>
+<div class="branding-header">
+  <div>
+    <h2 class="branding-title"><%= l(:label_branding) %></h2>
+    <p class="branding-subtitle"><%= l(:text_branding_intro) %></p>
+  </div>
   <span class="branding-badge"><%= l(:label_branding_badge, version: Redmine::Plugin.find(:redmine_branding).version) %></span>
 </div>
 
-<p style="color: #475569; margin-bottom: 16px;"><%= l(:text_branding_intro) %></p>
-
 <style>
-  .branding-badge {
-    background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe;
-    border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600;
+  .branding-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e2e8f0;
   }
-  .branding-card p { padding-left: 0 !important; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .branding-card p label { float: none !important; margin-left: 0 !important; width: 110px !important; text-align: left !important; font-weight: 600; }
-  .branding-card p em.info { margin-left: 118px !important; width: 100%; }
-  .branding-preview { border: 1px dashed #cbd5e1; border-radius: 6px; padding: 6px; background: #f8fafc; }
-  .branding-audit td, .branding-audit th { font-size: 12px; }
+  .branding-title {
+    margin: 0 0 4px 0 !important;
+    font-size: 22px;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.01em;
+  }
+  .branding-subtitle {
+    margin: 0;
+    font-size: 13px;
+    color: #64748b;
+  }
+  .branding-badge {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* Modernized cards (fieldsets) */
+  fieldset.box.settings,
+  .branding-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 10px !important;
+    padding: 18px 20px !important;
+    margin-bottom: 18px !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  fieldset.box.settings > legend,
+  .branding-card > legend {
+    font-size: 13px;
+    font-weight: 700;
+    color: #0f172a;
+    padding: 0 8px;
+    letter-spacing: 0.01em;
+  }
+
+  /* Upload cards */
+  .branding-card p {
+    padding-left: 0 !important;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 8px 0;
+  }
+  .branding-card p label {
+    float: none !important;
+    margin-left: 0 !important;
+    width: 110px !important;
+    text-align: left !important;
+    font-weight: 600;
+    font-size: 12px;
+    color: #334155;
+  }
+  .branding-card p em.info {
+    margin-left: 118px !important;
+    width: 100%;
+    font-size: 11.5px;
+    color: #64748b;
+  }
+
+  /* Inputs & selects inside branding settings */
+  #branding-options-form fieldset.box.tabular.settings p,
+  #branding-portable p {
+    padding-left: 0 !important;
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 16px;
+    row-gap: 4px;
+    margin: 12px 0;
+  }
+  #branding-options-form fieldset.box.tabular.settings p > label,
+  #branding-portable p > label {
+    float: none !important;
+    margin-left: 0 !important;
+    width: auto !important;
+    text-align: right !important;
+    white-space: normal !important;
+    line-height: 1.35;
+    font-weight: 600;
+    font-size: 13px;
+    color: #334155;
+  }
+  #branding-options-form fieldset.box.tabular.settings p > input[type="checkbox"] {
+    justify-self: start;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    cursor: pointer;
+    accent-color: #2563eb;
+  }
+  #branding-options-form fieldset.box.tabular.settings p > em.info,
+  #branding-portable p > em.info {
+    grid-column: 2;
+    display: block;
+    margin: 2px 0 0 0 !important;
+    color: #64748b;
+    font-size: 11.5px;
+    line-height: 1.4;
+  }
+  #branding-options-form fieldset.box.tabular.settings p > input[type="text"],
+  #branding-options-form fieldset.box.tabular.settings p > input[type="number"],
+  #branding-options-form fieldset.box.tabular.settings p > input[type="url"],
+  #branding-options-form fieldset.box.tabular.settings p > select,
+  #branding-options-form fieldset.box.tabular.settings p > textarea {
+    justify-self: start;
+    width: 100%;
+    max-width: 560px;
+    box-sizing: border-box;
+  }
+  #branding-options-form fieldset.box.tabular.settings p > textarea {
+    min-height: 92px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  #branding-options-form fieldset.box.tabular.settings p:has(.branding-color-picker) {
+    grid-template-columns: 260px auto minmax(0, 1fr);
+  }
+  #branding-options-form fieldset.box.tabular.settings p:has(.branding-color-picker) > em.info {
+    grid-column: 2 / span 2;
+  }
+  #branding-options-form fieldset.box.tabular.settings p:has(.branding-color-picker) > input[type="text"] {
+    width: 140px;
+    max-width: 140px;
+  }
+  #branding-import-form p {
+    grid-template-columns: 260px auto auto;
+    justify-content: start;
+  }
+  #branding-import-form p > em.info {
+    grid-column: 2 / span 2;
+  }
+  #branding-import-form input[type="submit"] {
+    width: auto;
+    justify-self: start;
+  }
+
+  fieldset.box.settings input[type="text"],
+  fieldset.box.settings input[type="number"],
+  fieldset.box.settings input[type="url"],
+  fieldset.box.settings select,
+  fieldset.box.settings textarea {
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 13px;
+    color: #0f172a;
+    background: #fff;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  fieldset.box.settings input[type="text"]:focus,
+  fieldset.box.settings input[type="number"]:focus,
+  fieldset.box.settings input[type="url"]:focus,
+  fieldset.box.settings select:focus,
+  fieldset.box.settings textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  }
+  fieldset.box.settings em.info {
+    color: #64748b;
+    font-size: 11.5px;
+    margin-top: 3px;
+  }
+
+  /* Buttons */
+  fieldset.box.settings input[type="submit"],
+  fieldset.box.settings button,
+  .branding-card input[type="submit"],
+  .branding-card button {
+    background: #2563eb;
+    color: #ffffff;
+    border: 1px solid #2563eb;
+    border-radius: 6px;
+    padding: 6px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  fieldset.box.settings input[type="submit"]:hover,
+  fieldset.box.settings button:hover,
+  .branding-card input[type="submit"]:hover,
+  .branding-card button:hover {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+  }
+
+  .branding-preview {
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+    padding: 8px;
+    background: #f8fafc;
+  }
+
+  /* Audit log table */
+  .branding-audit {
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .branding-audit thead th {
+    background: #f8fafc;
+    color: #475569;
+    font-weight: 600;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 8px 12px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .branding-audit tbody td {
+    font-size: 12px;
+    padding: 8px 12px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #334155;
+  }
+  .branding-audit tbody tr:last-child td {
+    border-bottom: none;
+  }
+  .branding-audit tbody tr:hover td {
+    background: #f8fafc;
+  }
+  #branding-audit p.nodata {
+    padding-left: 0 !important;
+    text-align: center !important;
+    margin: 0 !important;
+  }
+
+  /* Modern tab bar */
+  .branding-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 20px;
+    padding-bottom: 0;
+  }
+  .branding-tab-btn {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #64748b;
+    cursor: pointer;
+    margin-bottom: -1px;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .branding-tab-btn:hover {
+    color: #0f172a;
+  }
+  .branding-tab-btn.is-active {
+    color: #2563eb;
+    border-bottom-color: #2563eb;
+  }
+  .branding-tab-hidden {
+    display: none !important;
+  }
+  .branding-color-picker {
+    width: 34px;
+    height: 30px;
+    padding: 2px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    cursor: pointer;
+    vertical-align: middle;
+    margin-right: 6px;
+  }
 </style>
+
+<nav class="branding-tabs" id="branding-tabs" aria-label="Branding settings tabs">
+  <button type="button" class="branding-tab-btn is-active" data-tab="assets">Assets</button>
+  <button type="button" class="branding-tab-btn" data-tab="general">General</button>
+  <button type="button" class="branding-tab-btn" data-tab="layout">Layout</button>
+  <button type="button" class="branding-tab-btn" data-tab="login">Login &amp; CSS</button>
+  <button type="button" class="branding-tab-btn" data-tab="system">Import / Export &amp; Log</button>
+</nav>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(function() {
+      if (document.activeElement && document.activeElement.tagName === 'INPUT') {
+        document.activeElement.blur();
+      }
+      window.scrollTo(0, 0);
+    }, 0);
+
+    var preview = document.getElementById('branding-preview');
+    var assetsGrid = document.getElementById('branding-assets-grid');
+    var optionsForm = document.getElementById('branding-options-form');
+    var portable = document.getElementById('branding-portable');
+    var audit = document.getElementById('branding-audit');
+    var allFieldsets = optionsForm ? Array.prototype.slice.call(optionsForm.querySelectorAll(':scope > fieldset')) : [];
+
+    var groups = {
+      assets: [preview, assetsGrid],
+      general: [allFieldsets[0], allFieldsets[1], allFieldsets[2], allFieldsets[7]].filter(Boolean),
+      layout: [allFieldsets[3], allFieldsets[4], allFieldsets[5]].filter(Boolean),
+      login: [allFieldsets[6], allFieldsets[8]].filter(Boolean),
+      system: [portable, audit]
+    };
+
+    // Any remaining fieldsets fall into General so nothing is ever lost
+    allFieldsets.forEach(function(fs) {
+      var placed = groups.general.indexOf(fs) !== -1 ||
+                   groups.layout.indexOf(fs) !== -1 ||
+                   groups.login.indexOf(fs) !== -1;
+      if (!placed) groups.general.push(fs);
+    });
+
+    function showTab(name) {
+      var buttons = document.querySelectorAll('#branding-tabs .branding-tab-btn');
+      buttons.forEach(function(btn) {
+        btn.classList.toggle('is-active', btn.getAttribute('data-tab') === name);
+      });
+
+      Object.keys(groups).forEach(function(key) {
+        var visible = (key === name);
+        groups[key].forEach(function(el) {
+          if (el) el.classList.toggle('branding-tab-hidden', !visible);
+        });
+      });
+
+      if (optionsForm) {
+        var showForm = (name === 'general' || name === 'layout' || name === 'login');
+        optionsForm.classList.toggle('branding-tab-hidden', !showForm);
+      }
+
+      try { window.location.hash = 'tab-' + name; } catch (e) {}
+    }
+
+    document.querySelectorAll('#branding-tabs .branding-tab-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        showTab(btn.getAttribute('data-tab'));
+      });
+    });
+
+    var initial = 'assets';
+    if (window.location.hash && window.location.hash.indexOf('#tab-') === 0) {
+      var candidate = window.location.hash.slice(5);
+      if (groups[candidate]) initial = candidate;
+    }
+    showTab(initial);
+
+    // Sync native color pickers with hex text inputs
+    document.querySelectorAll('.branding-color-picker').forEach(function(picker) {
+      var input = document.getElementById(picker.getAttribute('data-target'));
+      if (!input) return;
+      picker.addEventListener('input', function() {
+        input.value = picker.value;
+      });
+      input.addEventListener('input', function() {
+        var v = input.value.trim();
+        if (v.length === 7 && v.charAt(0) === '#') picker.value = v;
+      });
+    });
+  });
+</script>
 
 <%# Vorschau: so erscheint das Logo im Kopf und auf der Anmeldeseite %>
 <fieldset class="box tabular settings" id="branding-preview">
@@ -58,7 +429,7 @@
   </div>
 </fieldset>
 
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-bottom: 16px;">
+<div id="branding-assets-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-bottom: 16px;">
 <% @assets.each do |asset| %>
   <% meta = asset.current %>
   <fieldset class="box tabular settings branding-card" id="branding-<%= asset.kind %>" style="border-radius: 8px; border: 1px solid #e2e8f0; background: #fff; padding: 16px; margin: 0;">
@@ -139,13 +510,21 @@
     </p>
     <p>
       <label for="branding_theme_color"><%= l(:field_branding_theme_color) %></label>
+      <input type="color" class="branding-color-picker" data-target="branding_theme_color" value="<%= settings['theme_color'].presence || '#1e293b' %>">
       <%= text_field_tag 'theme_color', settings['theme_color'], id: 'branding_theme_color', size: 12, placeholder: '#1e293b' %>
       <em class="info"><%= l(:text_branding_theme_color_hint) %></em>
     </p>
     <p>
       <label for="branding_theme_color_dark"><%= l(:field_branding_theme_color_dark) %></label>
+      <input type="color" class="branding-color-picker" data-target="branding_theme_color_dark" value="<%= settings['theme_color_dark'].presence || '#0f172a' %>">
       <%= text_field_tag 'theme_color_dark', settings['theme_color_dark'], id: 'branding_theme_color_dark', size: 12, placeholder: '#0f172a' %>
       <em class="info"><%= l(:text_branding_theme_color_dark_hint) %></em>
+    </p>
+    <p>
+      <label for="branding_show_in_admin_menu">Show in Administration menu</label>
+      <%= hidden_field_tag 'show_in_admin_menu', '0' %>
+      <%= check_box_tag 'show_in_admin_menu', '1', settings['show_in_admin_menu'].to_s == '1', id: 'branding_show_in_admin_menu' %>
+      <em class="info">Adds a shortcut to Branding in the Administration sidebar menu (Plugins → Branding → Configure stays available).</em>
     </p>
   </fieldset>
 
@@ -175,11 +554,13 @@
     </p>
     <p>
       <label for="branding_logo_text_color"><%= l(:field_branding_logo_text_color) %></label>
+      <input type="color" class="branding-color-picker" data-target="branding_logo_text_color" value="<%= settings['logo_text_color'].presence || '#1e293b' %>">
       <%= text_field_tag 'logo_text_color', settings['logo_text_color'], id: 'branding_logo_text_color', size: 12, placeholder: '#1e293b' %>
       <em class="info"><%= l(:text_branding_logo_text_color_hint) %></em>
     </p>
     <p>
       <label for="branding_logo_first_letter_color"><%= l(:field_branding_logo_first_letter_color) %></label>
+      <input type="color" class="branding-color-picker" data-target="branding_logo_first_letter_color" value="<%= settings['logo_first_letter_color'].presence || '#dc2626' %>">
       <%= text_field_tag 'logo_first_letter_color', settings['logo_first_letter_color'], id: 'branding_logo_first_letter_color', size: 12, placeholder: '#dc2626' %>
       <em class="info"><%= l(:text_branding_logo_first_letter_color_hint) %></em>
     </p>

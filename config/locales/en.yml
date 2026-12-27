@@ -74,7 +74,7 @@ en:
   field_branding_custom_footer: Custom footer HTML / text
   text_branding_custom_footer_placeholder: Powered by Example Ltd &copy; 2026
   text_branding_custom_footer_hint: "Basic HTML is kept; scripts, event handlers and javascript: addresses are removed."
-  field_branding_hide_admin_info: Hide Administration &rarr; Information
+  field_branding_hide_admin_info: Hide Administration → Information
   text_branding_hide_admin_info_hint: Removes the menu item for everyone; the page stays reachable by its address.
 
   label_branding_banner: Notice bar

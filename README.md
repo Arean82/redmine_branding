@@ -1,7 +1,8 @@
 # Branding – logo and favicon for Redmine
 
 Redmine has no setting for a logo, and the favicon only comes from the theme. This
-plugin adds both – managed under *Administration → Branding*, without server access and
+plugin adds both – managed under *Administration → Plugins → Branding → Configure*
+(with an optional **Show in Administration menu** toggle under *General → Options*), without server access and
 independent of the selected theme:
 
 - **Logo in the header** before the page title; on mobile before the project selector.

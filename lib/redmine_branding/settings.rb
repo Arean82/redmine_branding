@@ -7,7 +7,7 @@ module RedmineBranding
     # Schalter, die nur '1' oder '0' kennen
     BOOLEAN_KEYS = %w[
       login_logo login_background_enabled show_version_footer override_footer
-      hide_admin_info rebrand_help_menu hide_help_menu
+      hide_admin_info rebrand_help_menu hide_help_menu show_in_admin_menu
       help_guide_enabled help_macros_enabled help_changelog_enabled help_security_enabled
       pwa_enabled mail_branding_enabled banner_enabled custom_css_allow_external
     ].freeze
