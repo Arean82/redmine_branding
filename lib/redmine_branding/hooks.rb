@@ -90,9 +90,32 @@ module RedmineBranding
     def view_account_login_top(context = {})
       parts = []
       parts << login_background(context[:controller])
-      parts << login_logo(context[:controller])
+
+      layout = Settings.read['login_layout'].to_s
+      layout = 'default' unless %w[default split].include?(layout)
+      logo_pos = Settings.read['login_logo_position'].to_s
+      logo_pos = 'above_form' unless %w[above_form in_panel left center right].include?(logo_pos)
       title = Settings.custom_login_title
-      parts << tag.h2(title, class: 'branding-login-title') if title.present?
+      content = Settings.text('custom_login_content')
+      logo_html = login_logo(context[:controller], logo_pos)
+
+      if layout == 'split' || content.present?
+        panel_parts = []
+        panel_parts << logo_html if logo_pos == 'in_panel' && logo_html.present?
+        panel_parts << tag.h2(title, class: 'branding-login-title') if title.present?
+        if content.present?
+          panel_parts << tag.div(sanitize(RedmineBranding::Sanitizer.html(content)),
+                                 class: 'branding-login-content')
+        end
+        overlay_class = Settings.enabled?('login_content_overlay') ? ' branding-login-panel-overlay' : ''
+        parts << tag.div(safe_join(panel_parts.compact, "\n"),
+                         class: "branding-login-panel branding-login-layout-#{layout}#{overlay_class}")
+        parts << logo_html if logo_pos != 'in_panel' && logo_html.present?
+      else
+        parts << logo_html if logo_html.present?
+        parts << tag.h2(title, class: 'branding-login-title') if title.present?
+      end
+
       safe_join(parts.compact, "\n")
     end
 
@@ -112,21 +135,24 @@ module RedmineBranding
       meta = Asset.new('login_background').current
       return '' unless meta
 
-      tag.div(class: 'branding-login-background',
+      fit = Settings.read['login_background_fit'].to_s
+      fit = 'cover' unless %w[cover contain center repeat].include?(fit)
+      tag.div(class: "branding-login-background branding-login-bg-#{fit}",
               style: "background-image: url('#{asset_url(controller, 'login_background', meta)}')")
     end
 
-    def login_logo(controller)
+    def login_logo(controller, position = 'above_form')
       return '' unless Settings.login_logo?
 
+      css_class = "branding-login-logo branding-login-logo-#{position}"
       if TextLogo.active?
-        tag.div(class: 'branding-login-logo') { text_logo_markup }
+        tag.div(class: css_class) { text_logo_markup }
       else
         logo = Asset.new('logo').current
         return '' unless logo
 
         dark = Asset.new('logo_dark').current
-        tag.div(class: 'branding-login-logo') do
+        tag.div(class: css_class) do
           logo_images(asset_url(controller, 'logo', logo),
                       dark && asset_url(controller, 'logo_dark', dark),
                       alt: Setting.app_title)

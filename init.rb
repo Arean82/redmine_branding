@@ -33,6 +33,11 @@ Redmine::Plugin.register :redmine_branding do
   settings partial: 'branding/redirect_to_settings', default: {
     'logo' => nil, 'logo_dark' => nil, 'favicon' => nil, 'login_background' => nil,
     'login_logo' => '1', 'login_background_enabled' => '0',
+    'login_background_fit' => 'cover',
+    'login_layout' => 'default',
+    'login_logo_position' => 'above_form',
+    'login_content_overlay' => '1',
+    'custom_login_content' => '',
     'logo_link' => 'my_page', 'logo_link_url' => '', 'logo_link_target' => 'self',
     'logo_position' => 'left',
     'logo_type' => 'image', 'logo_text' => '',

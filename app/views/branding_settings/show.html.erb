@@ -673,10 +673,45 @@
       <em class="info"><%= l(:text_branding_login_background_hint) %></em>
     </p>
     <p>
+      <label for="branding_login_background_fit">Background fit</label>
+      <%= select_tag 'login_background_fit',
+            options_for_select([['Cover (stretch/fill)', 'cover'], ['Contain (fit inside)', 'contain'], ['Center (original size)', 'center'], ['Tiled (repeat)', 'repeat']],
+                               settings['login_background_fit'].presence || 'cover'),
+            id: 'branding_login_background_fit' %>
+      <em class="info">How the login background image scales and repeats.</em>
+    </p>
+    <p>
+      <label for="branding_login_layout">Login layout</label>
+      <%= select_tag 'login_layout',
+            options_for_select([['Default (centered)', 'default'], ['Split (welcome panel + login card)', 'split']],
+                               settings['login_layout'].presence || 'default'),
+            id: 'branding_login_layout' %>
+      <em class="info">Split places your branding panel on the left and the login form on the right (stacks on mobile).</em>
+    </p>
+    <p>
+      <label for="branding_login_logo_position">Logo position</label>
+      <%= select_tag 'login_logo_position',
+            options_for_select([['Above form (default)', 'above_form'], ['Inside welcome panel', 'in_panel'], ['Left', 'left'], ['Center', 'center'], ['Right', 'right']],
+                               settings['login_logo_position'].presence || 'above_form'),
+            id: 'branding_login_logo_position' %>
+    </p>
+    <p>
       <label for="branding_custom_login_title"><%= l(:field_branding_custom_login_title) %></label>
       <%= text_field_tag 'custom_login_title', settings['custom_login_title'], id: 'branding_custom_login_title', size: 40,
                          placeholder: l(:text_branding_custom_login_title_placeholder) %>
       <em class="info"><%= l(:text_branding_custom_login_title_hint) %></em>
+    </p>
+    <p>
+      <label for="branding_custom_login_content">Custom welcome content</label>
+      <%= text_area_tag 'custom_login_content', settings['custom_login_content'], id: 'branding_custom_login_content', rows: 4, cols: 60,
+                        placeholder: 'Powerful project management and team collaboration.' %>
+      <em class="info">Basic HTML is allowed (subtitle, announcements, or news). Scripts are stripped.</em>
+    </p>
+    <p>
+      <label for="branding_login_content_overlay">Translucent dark overlay</label>
+      <%= hidden_field_tag 'login_content_overlay', '0', id: nil %>
+      <%= check_box_tag 'login_content_overlay', '1', settings['login_content_overlay'].to_s != '0', id: 'branding_login_content_overlay' %>
+      <em class="info">Adds a semi-transparent dark backdrop behind the welcome panel for readability.</em>
     </p>
   </fieldset>
 

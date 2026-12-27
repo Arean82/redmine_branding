@@ -250,3 +250,89 @@ html.dark-mode .branding-banner-danger {
   background: #7f1d1d;
   color: #fecaca;
 }
+
+/* --- Login page branding options (fit, logo position, split layout) ------- */
+
+.branding-login-bg-cover {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.branding-login-bg-contain {
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.branding-login-bg-center {
+  background-size: auto;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.branding-login-bg-repeat {
+  background-size: auto;
+  background-position: top left;
+  background-repeat: repeat;
+}
+
+.branding-login-logo-left {
+  text-align: left;
+}
+
+.branding-login-logo-center {
+  text-align: center;
+}
+
+.branding-login-logo-right {
+  text-align: right;
+}
+
+.branding-login-panel {
+  max-width: 520px;
+  margin: 0 auto 1.5rem;
+  padding: 1.5rem 2rem;
+  border-radius: 10px;
+}
+
+.branding-login-panel-overlay {
+  background: rgba(15, 23, 42, 0.55);
+  color: #ffffff;
+  backdrop-filter: blur(4px);
+}
+
+.branding-login-panel-overlay .branding-login-title,
+.branding-login-panel-overlay .branding-login-content {
+  color: #ffffff;
+}
+
+.branding-login-content {
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+@media screen and (min-width: 900px) {
+  body.action-login #content:has(.branding-login-layout-split) {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(340px, 440px);
+    gap: 2.5rem;
+    align-items: center;
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+  }
+
+  body.action-login #content:has(.branding-login-layout-split) .branding-login-panel {
+    margin: 0;
+  }
+
+  body.action-login #content:has(.branding-login-layout-split) #login-form {
+    margin: 0;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 2rem;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+  }
+}

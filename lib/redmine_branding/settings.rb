@@ -6,7 +6,7 @@ module RedmineBranding
   module Settings
     # Schalter, die nur '1' oder '0' kennen
     BOOLEAN_KEYS = %w[
-      login_logo login_background_enabled show_version_footer override_footer
+      login_logo login_background_enabled login_content_overlay show_version_footer override_footer
       hide_admin_info rebrand_help_menu hide_help_menu show_in_admin_menu
       help_guide_enabled help_macros_enabled help_changelog_enabled help_security_enabled
       pwa_enabled mail_branding_enabled banner_enabled custom_css_allow_external
@@ -14,7 +14,7 @@ module RedmineBranding
 
     # Freitext
     TEXT_KEYS = %w[
-      whitelabel_app_name custom_login_title custom_footer custom_css
+      whitelabel_app_name custom_login_title custom_login_content custom_footer custom_css
       logo_link_url theme_color theme_color_dark banner_text
       logo_position logo_type logo_text logo_text_color logo_first_letter_color
       help_custom_guide_label help_custom_guide_url
@@ -29,7 +29,10 @@ module RedmineBranding
       'logo_type' => [%w[image text], 'image'],
       'logo_link' => [%w[home my_page projects custom], 'my_page'],
       'logo_link_target' => [%w[self blank], 'self'],
-      'banner_level' => [%w[info warning danger], 'info']
+      'banner_level' => [%w[info warning danger], 'info'],
+      'login_background_fit' => [%w[cover contain center repeat], 'cover'],
+      'login_layout' => [%w[default split], 'default'],
+      'login_logo_position' => [%w[above_form in_panel left center right], 'above_form']
     }.freeze
 
     # Ganze Zahl: Grenzen und Standardwert
