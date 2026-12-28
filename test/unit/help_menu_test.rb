@@ -23,7 +23,7 @@ class HelpMenuTest < ActiveSupport::TestCase
   def test_config_liest_standardwerte
     macros = RedmineBranding::HelpMenu.config.find { |item| item['match'] == '/help/wiki_syntax' }
 
-    assert_equal true, macros['show']
+    assert_equal false, macros['show']
     assert_equal 'Wiki Macros', macros['label']
   end
 

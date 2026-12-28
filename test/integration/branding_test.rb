@@ -176,6 +176,7 @@ class BrandingTest < Redmine::IntegrationTest
   end
 
   def test_einstellungsseite_zeigt_beide_formulare_und_optionen
+    RedmineBranding::Settings.write('show_in_admin_menu' => '1')
     log_user('admin', 'admin')
     get '/admin/branding'
     assert_response :success

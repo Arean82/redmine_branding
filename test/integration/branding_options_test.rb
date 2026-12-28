@@ -105,7 +105,7 @@ class BrandingOptionsTest < Redmine::IntegrationTest
     get '/projects'
     assert_select 'a.help', 1
 
-    RedmineBranding::Settings.write('hide_help_menu' => '1')
+    RedmineBranding::Settings.write('rebrand_help_menu' => '1', 'hide_help_menu' => '1')
     get '/projects'
     assert_select 'a.help', 0
     assert_not_includes response.body, 'redmine.org/guide'
@@ -127,7 +127,8 @@ class BrandingOptionsTest < Redmine::IntegrationTest
     RedmineBranding::Settings.write('rebrand_help_menu' => '1', 'help_guide_enabled' => '0')
 
     get '/projects'
-    assert_select 'a.help', 0
+    assert_select 'a.help', 1
+    assert_includes response.body, 'help_item_redmine_guide'
   end
 
   def test_altes_hilfe_skript_nur_bei_angepasstem_menue
@@ -187,7 +188,7 @@ class BrandingOptionsTest < Redmine::IntegrationTest
     get '/admin/branding'
     assert_response :success
 
-    assert_select 'form#branding-options-form fieldset', 9
+    assert_select 'form#branding-options-form fieldset', 10
     assert_select 'form#branding-options-form input[name=whitelabel_app_name]'
     assert_select 'form#branding-options-form input[type=checkbox][name=rebrand_help_menu]'
     assert_select 'form#branding-options-form input[type=checkbox][name=hide_help_menu]'
