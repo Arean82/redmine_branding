@@ -598,6 +598,16 @@
     border-color: #334155 !important;
     color: #e2e8f0 !important;
   }
+  html.dark-mode #branding-sizes span,
+  html.dark-mode .branding-portable-card-desc {
+    color: #cbd5e1 !important;
+  }
+  html.dark-mode .branding-portable-btn,
+  html.dark-mode #branding-reset-ui-colors {
+    background: #0f172a !important;
+    border-color: #475569 !important;
+    color: #f1f5f9 !important;
+  }
   @media (prefers-reduced-motion: reduce) {
     .branding-tab-btn,
     #branding-options-form fieldset.box.tabular.settings p > input[type="checkbox"],
@@ -752,6 +762,20 @@
       };
       rebrandHelp.addEventListener('change', syncHelpVisibility);
       syncHelpVisibility();
+    }
+
+    // Gray out and disable Help item cards when "Hide the whole help (?) menu" is ON
+    var hideHelp = document.getElementById('branding_hide_help_menu');
+    var helpGrid = document.querySelector('.branding-help-items-grid');
+    if (hideHelp && helpGrid) {
+      var syncHideHelp = function() {
+        var hidden = hideHelp.checked;
+        helpGrid.style.opacity = hidden ? '0.45' : '';
+        helpGrid.style.pointerEvents = hidden ? 'none' : '';
+        helpGrid.setAttribute('aria-disabled', hidden ? 'true' : 'false');
+      };
+      hideHelp.addEventListener('change', syncHideHelp);
+      syncHideHelp();
     }
 
     // Show each Help item's label & URL inputs grayed out/disabled when its toggle is off

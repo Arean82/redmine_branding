@@ -48,6 +48,8 @@ module RedmineBranding
         else
           css = help_menu_items_css
           tags << tag.style(css.html_safe, id: 'branding-help-items') if css.present?
+          js = help_menu_items_js
+          tags << tag.script(js.html_safe, id: 'branding-help-items-js') if js.present?
         end
       end
       if Settings.enabled?('ui_theme_enabled') || Settings.enabled?('ui_admin_top_nav')
@@ -213,6 +215,44 @@ module RedmineBranding
         rules << '#top-menu ul.menu-children li:has(> hr) { display: none !important; }'
       end
       rules.join("\n")
+    end
+
+    def help_menu_items_js
+      class_map = {
+        'help_item_redmine_guide' => ['help_guide_enabled', 'help_custom_guide_label', 'help_custom_guide_url'],
+        'help_item_macros' => ['help_macros_enabled', 'help_macros_label', 'help_macros_url'],
+        'help_item_changelog' => ['help_changelog_enabled', 'help_changelog_label', 'help_changelog_url'],
+        'help_item_security_advisories' => ['help_security_enabled', 'help_security_label', 'help_security_url']
+      }
+      updates = []
+      class_map.each do |css_class, (enabled_key, label_key, url_key)|
+        next unless Settings.enabled?(enabled_key)
+
+        label = Settings.text(label_key)
+        url = Settings.text(url_key)
+        url = '' unless url.present? && LogoLink.valid_url?(url)
+        next if label.blank? && url.blank?
+
+        updates << { cls: css_class, label: label, url: url }
+      end
+      return '' if updates.empty?
+
+      <<~JS
+        document.addEventListener('DOMContentLoaded', function() {
+          var updates = #{updates.to_json};
+          var apply = function() {
+            updates.forEach(function(item) {
+              document.querySelectorAll('#top-menu ul.menu-children a.' + item.cls).forEach(function(a) {
+                if (item.label) a.textContent = item.label;
+                if (item.url) a.setAttribute('href', item.url);
+              });
+            });
+          };
+          apply();
+          setTimeout(apply, 50);
+          setTimeout(apply, 250);
+        });
+      JS
     end
 
     def ui_theme_css
