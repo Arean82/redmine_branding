@@ -4,6 +4,48 @@ All notable changes to this plugin. The format follows
 [Keep a Changelog](https://keepachangelog.com/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.3.3]
+
+### Added
+
+- **UI / Theme** tab (`ui_theme_enabled`, default off) with 8 editable color
+  pickers + copy buttons + **Reset** button (top bar, header bar, rounded sub-nav
+  pill bar, accent/button, page surface, sidebar, card, text) in a responsive
+  auto-fit grid.
+- **Move Admin menu to top bar** (`ui_admin_top_nav`, independent toggle) grouping
+  admin links into **Core / Configuration / Plugins / System** dropdown menus with
+  inline SVG icons, hiding the Admin sidebar and expanding content to full width.
+- Login page branding options under **Login & CSS**:
+  - Background fit (`login_background_fit`: `cover`, `contain`, `center`, `repeat`)
+  - Two-column split layout (`login_layout`: `default`, `split`)
+  - Manual logo position (`login_logo_position`: `above_form`, `in_panel`, `left`, `center`, `right`)
+  - Custom welcome content panel (`custom_login_content`) with optional translucent
+    dark overlay (`login_content_overlay`).
+- Pure-CSS pill toggle switches across all settings forms.
+- Responsive card grids for **UI / Theme** toggles, **Help (?) menu** entries, and
+  **Export and import**.
+- Localization keys moved into `config/locales/en.yml`.
+- Explicit `id` attributes on all settings fieldsets and server-side validation for
+  all 8 UI theme color keys (`COLOR_OPTIONS`).
+
+### Fixed
+
+- Help (?) menu dropdown hiding now targets `additionals`'s exact `.help_item_*`
+  classes inside `#top-menu ul.menu-children` and hides the `<hr>` separator when
+  both admin items are off.
+- Added `.html_safe` to `tag.style(...)` calls in `hooks.rb` so `>` selectors are
+  no longer HTML-escaped to `&gt;`.
+- Gated `hide_help_menu` and individual Help (?) menu rules behind the master
+  **Customize the help (?) menu** toggle (`rebrand_help_menu`).
+- Disabled Help (?) menu cards keep their label/URL inputs visible, disabled, and
+  grayed out.
+- Made Help (?) menu entries dynamic via `RedmineBranding::HelpMenu.available_entries`
+  and defaulted `help_macros_enabled` to `'0'`.
+- Fixed **Logo sizes** inline **Height** / **Width** labels and side-by-side layout.
+- Fixed asset upload card hint alignment (`margin-left: 0`).
+- Preserved `/settings/plugin/redmine_branding` return URL after save/upload/remove.
+- Kept **Last changes** audit limit at `10`.
+
 ## [1.3.2]
 
 ### Added

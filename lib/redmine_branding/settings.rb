@@ -7,7 +7,7 @@ module RedmineBranding
     # Schalter, die nur '1' oder '0' kennen
     BOOLEAN_KEYS = %w[
       login_logo login_background_enabled login_content_overlay show_version_footer override_footer
-      hide_admin_info rebrand_help_menu hide_help_menu show_in_admin_menu
+      hide_admin_info rebrand_help_menu hide_help_menu show_in_admin_menu ui_theme_enabled ui_admin_top_nav
       help_guide_enabled help_macros_enabled help_changelog_enabled help_security_enabled
       pwa_enabled mail_branding_enabled banner_enabled custom_css_allow_external
     ].freeze
@@ -16,6 +16,8 @@ module RedmineBranding
     TEXT_KEYS = %w[
       whitelabel_app_name custom_login_title custom_login_content custom_footer custom_css
       logo_link_url theme_color theme_color_dark banner_text
+      ui_topbar_color ui_header_color ui_subnav_color ui_accent_color ui_surface_color
+      ui_sidebar_color ui_card_color ui_text_color
       logo_position logo_type logo_text logo_text_color logo_first_letter_color
       help_custom_guide_label help_custom_guide_url
       help_macros_label help_macros_url

@@ -22,7 +22,7 @@ Redmine::Plugin.register :redmine_branding do
   author 'stbt.de'
   author_url 'https://stbt.de/'
   description 'Logo im Kopf, Logo auf der Anmeldeseite und Favicon – für jedes Theme.'
-  version '1.3.2'
+  version '1.3.3'
   url 'https://github.com/stbt-de/redmine-branding'
   requires_redmine version_or_higher: '6.0.0'
 
@@ -55,6 +55,16 @@ Redmine::Plugin.register :redmine_branding do
     'custom_css_allow_external' => '0',
     'theme_color' => '',
     'theme_color_dark' => '',
+    'ui_theme_enabled' => '0',
+    'ui_admin_top_nav' => '0',
+    'ui_topbar_color' => '#1e3a5f',
+    'ui_header_color' => '#f1f5f9',
+    'ui_subnav_color' => '#264568',
+    'ui_accent_color' => '#f97316',
+    'ui_surface_color' => '#f8fafc',
+    'ui_sidebar_color' => '#f6f6fa',
+    'ui_card_color' => '#ffffff',
+    'ui_text_color' => '#181c25',
     'pwa_enabled' => '1',
     'mail_branding_enabled' => '0',
     'banner_enabled' => '0',
@@ -65,7 +75,7 @@ Redmine::Plugin.register :redmine_branding do
     'help_guide_enabled' => '0',
     'help_custom_guide_label' => 'User Guide',
     'help_custom_guide_url' => '',
-    'help_macros_enabled' => '1',
+    'help_macros_enabled' => '0',
     'help_macros_label' => 'Wiki Macros',
     'help_macros_url' => '',
     'help_changelog_enabled' => '0',

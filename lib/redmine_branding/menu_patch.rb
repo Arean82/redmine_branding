@@ -29,10 +29,7 @@ module RedmineBranding
     # Ausblenden des (?)-Eintrags: ganz oder – bei angepasstem Menü – über den
     # Schalter "Anzeigen" der Anleitung.
     def help_hidden?
-      return true if Settings.hide_help_menu?
-      return false unless Settings.rebrand_help_menu?
-
-      !Settings.enabled?('help_guide_enabled')
+      Settings.rebrand_help_menu? && Settings.hide_help_menu?
     end
   end
 end

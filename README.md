@@ -17,7 +17,13 @@ independent of the selected theme:
 - **Logo link** – where the logo points to (home, my page, projects or a custom
   address), as a default for everyone and, if they like, per user under *My account*;
   optionally opening in a new tab.
-- **Login page** – logo, custom welcome title and an optional background image.
+- **Login page** – logo (with manual position), custom welcome title, custom
+  welcome content panel with optional translucent dark overlay, split two-column
+  layout, and background image with fit options (cover, contain, center, tiled).
+- **Universal UI / Theme** – optional global skin (navy top bar, rounded sub-nav
+  pill bar, accent buttons, card-style tables) with 8 editable colour pickers,
+  copy buttons, and a **Reset** button under the **UI / Theme** tab, plus an
+  independent **Move Admin menu to top bar** toggle with grouped dropdowns.
 - **Favicon** – replaces the theme's favicon.
 - **White-label app name** – the application name in page titles, the header, feeds
   and mail subjects, applied on the server.

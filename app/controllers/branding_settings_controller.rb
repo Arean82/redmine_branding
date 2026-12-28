@@ -18,6 +18,8 @@ class BrandingSettingsController < ApplicationController
   # Farbangaben, die als Hex-Wert gespeichert werden
   COLOR_OPTIONS = %w[
     theme_color theme_color_dark logo_text_color logo_first_letter_color
+    ui_topbar_color ui_header_color ui_subnav_color ui_accent_color ui_surface_color
+    ui_sidebar_color ui_card_color ui_text_color
   ].freeze
 
   # Adressen im Hilfe-Menü – geprüft wie die Adresse des Logos
@@ -42,7 +44,7 @@ class BrandingSettingsController < ApplicationController
     rescue RedmineBranding::Asset::InvalidUpload => e
       flash[:error] = l(:"error_branding_#{e.reason}", size: max_size_label(kind))
     end
-    redirect_to branding_settings_path
+    redirect_to branding_return_path
   end
 
   def remove
@@ -51,7 +53,7 @@ class BrandingSettingsController < ApplicationController
     RedmineBranding::Asset.new(kind).remove!
     RedmineBranding::Audit.record('remove', kind)
     flash[:notice] = l(:"notice_branding_#{kind}_removed")
-    redirect_to branding_settings_path
+    redirect_to branding_return_path
   end
 
   def update_options
@@ -65,7 +67,7 @@ class BrandingSettingsController < ApplicationController
       RedmineBranding::Audit.record('update', 'options', details: values.keys.sort.join(', '))
       flash[:notice] = l(:notice_successful_update)
     end
-    redirect_to branding_settings_path
+    redirect_to branding_return_path
   end
 
   def export
@@ -99,6 +101,14 @@ class BrandingSettingsController < ApplicationController
   def known_kind
     kind = params[:kind].to_s
     RedmineBranding::Asset::KINDS.key?(kind) ? kind : nil
+  end
+
+  def branding_return_path
+    if request.referer.to_s.include?('/settings/plugin/redmine_branding')
+      plugin_settings_path('redmine_branding')
+    else
+      branding_settings_path
+    end
   end
 
   def option_values

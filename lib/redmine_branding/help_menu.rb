@@ -48,6 +48,15 @@ module RedmineBranding
 
     module_function
 
+    # Dynamically return only the entries available in the current Redmine
+    # installation (Guide is always in core; Macros/Changelog/Security require
+    # additionals or a plugin providing AdditionalsMenuHelper).
+    def available_entries
+      return ENTRIES if Redmine::Plugin.installed?(:additionals) || defined?(AdditionalsMenuHelper)
+
+      ENTRIES.first(1)
+    end
+
     # Zusatzeinträge, die nur per Skript erreichbar sind (Themes, ältere
     # Fassungen) – ohne den Kern-Eintrag, den die Menü-Klasse übernimmt.
     def config

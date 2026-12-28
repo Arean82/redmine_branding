@@ -83,7 +83,7 @@
     color: #334155;
   }
   .branding-card p em.info {
-    margin-left: 118px !important;
+    margin-left: 0 !important;
     width: 100%;
     font-size: 11.5px;
     color: #64748b;
@@ -114,11 +114,40 @@
   }
   #branding-options-form fieldset.box.tabular.settings p > input[type="checkbox"] {
     justify-self: start;
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    width: 40px;
+    height: 22px;
+    margin: 0;
+    border-radius: 999px;
+    background: #cbd5e1;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+    vertical-align: middle;
+  }
+  #branding-options-form fieldset.box.tabular.settings p > input[type="checkbox"]::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
     width: 16px;
     height: 16px;
-    margin: 0;
-    cursor: pointer;
-    accent-color: #2563eb;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.2);
+    transition: transform 0.2s ease;
+  }
+  #branding-options-form fieldset.box.tabular.settings p > input[type="checkbox"]:checked {
+    background: #2563eb;
+  }
+  #branding-options-form fieldset.box.tabular.settings p > input[type="checkbox"]:checked::before {
+    transform: translateX(18px);
+  }
+  #branding-options-form fieldset.box.tabular.settings p > input[type="checkbox"]:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
   }
   #branding-options-form fieldset.box.tabular.settings p > em.info,
   #branding-portable p > em.info {
@@ -162,9 +191,82 @@
   #branding-import-form p > em.info {
     grid-column: 2 / span 2;
   }
+  .branding-portable-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .branding-portable-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    border: 1px solid var(--branding-border, #e2e8f0);
+    border-radius: 8px;
+    background: var(--branding-card-bg, #ffffff);
+  }
+  .branding-portable-card-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--branding-text, #0f172a);
+    margin: 0;
+  }
+  .branding-portable-card-desc {
+    font-size: 12px;
+    color: #64748b;
+    margin: 0;
+    line-height: 1.45;
+  }
+  .branding-portable-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none !important;
+    background: #f8fafc;
+    color: #1e293b !important;
+    border: 1px solid #cbd5e1;
+    width: fit-content;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .branding-portable-btn:hover {
+    background: #eff6ff;
+    border-color: #2563eb;
+    color: #1d4ed8 !important;
+  }
+  .branding-portable-import-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 2px;
+  }
   #branding-import-form input[type="submit"] {
     width: auto;
+    height: 36px;
+    padding: 0 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
     justify-self: start;
+  }
+  #branding-options-form #branding-sizes p {
+    grid-template-columns: 260px auto auto !important;
+    justify-content: start !important;
+    align-items: center !important;
+  }
+  #branding-options-form #branding-sizes p > input[type="number"] {
+    width: 100px !important;
+    max-width: 100px !important;
+  }
+  #branding-options-form #branding-sizes p > em.info {
+    grid-column: 2 / span 2 !important;
   }
 
   fieldset.box.settings input[type="text"],
@@ -289,6 +391,170 @@
     color: #2563eb;
     border-bottom-color: #2563eb;
   }
+  .branding-help-items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--branding-border, #e2e8f0);
+  }
+  #branding-options-form fieldset.box.tabular.settings .branding-help-items-grid > p {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin: 0 !important;
+    padding: 14px !important;
+    border: 1px solid var(--branding-border, #e2e8f0);
+    border-radius: 8px;
+    background: var(--branding-card-bg, #ffffff);
+  }
+  .branding-help-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  #branding-options-form fieldset.box.tabular.settings .branding-help-card-head label {
+    float: none !important;
+    position: static !important;
+    display: inline-block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    text-align: left !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    color: var(--branding-text, #0f172a) !important;
+    white-space: nowrap !important;
+  }
+  .branding-help-items-grid input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    position: relative;
+    width: 40px;
+    height: 22px;
+    margin: 0;
+    border-radius: 999px;
+    background: #cbd5e1;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background 0.2s ease, box-shadow 0.2s ease;
+    flex-shrink: 0;
+  }
+  .branding-help-items-grid input[type="checkbox"]::before {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.2);
+    transition: transform 0.2s ease;
+  }
+  .branding-help-items-grid input[type="checkbox"]:checked {
+    background: #2563eb;
+  }
+  .branding-help-items-grid input[type="checkbox"]:checked::before {
+    transform: translateX(18px);
+  }
+  .branding-help-items-grid input[type="text"] {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .branding-ui-toggles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  #branding-options-form fieldset.box.tabular.settings .branding-ui-toggles-grid > p {
+    display: grid !important;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 6px 12px;
+    margin: 0 !important;
+    padding: 14px 16px !important;
+    border: 1px solid var(--branding-border, #e2e8f0);
+    border-radius: 8px;
+    background: var(--branding-card-bg, #ffffff);
+  }
+  #branding-options-form fieldset.box.tabular.settings .branding-ui-toggles-grid > p > label {
+    grid-column: 1;
+    grid-row: 1;
+    text-align: left !important;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  #branding-options-form fieldset.box.tabular.settings .branding-ui-toggles-grid > p > input[type="checkbox"] {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+  #branding-options-form fieldset.box.tabular.settings .branding-ui-toggles-grid > p > em.info {
+    grid-column: 1 / span 2;
+    margin: 0 !important;
+    font-size: 11.5px;
+  }
+  .branding-ui-colors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--branding-border, #e2e8f0);
+  }
+  #branding-options-form fieldset.box.tabular.settings .branding-ui-colors-grid > p {
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    margin: 0 !important;
+    padding: 12px !important;
+    border: 1px solid var(--branding-border, #e2e8f0);
+    border-radius: 8px;
+    background: var(--branding-card-bg, #ffffff);
+  }
+  #branding-options-form fieldset.box.tabular.settings .branding-ui-colors-grid > p > label {
+    text-align: left !important;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .branding-ui-color-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+  }
+  .branding-ui-color-row input[type="text"] {
+    flex: 1;
+    min-width: 0;
+    max-width: 120px;
+  }
+  #branding-options-form fieldset.box.tabular.settings .branding-ui-colors-grid > p > em.info {
+    margin: 0 !important;
+    font-size: 11px;
+  }
+  fieldset.box.settings button.branding-copy-btn {
+    background: var(--branding-card-bg, #f8fafc) !important;
+    border: 1px solid var(--branding-border, #cbd5e1) !important;
+    color: #475569 !important;
+    border-radius: 6px !important;
+    padding: 5px 7px !important;
+    line-height: 0;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  fieldset.box.settings button.branding-copy-btn:hover {
+    border-color: #2563eb !important;
+    color: #2563eb !important;
+  }
   .branding-tab-hidden {
     display: none !important;
   }
@@ -303,14 +569,51 @@
     vertical-align: middle;
     margin-right: 6px;
   }
+  :root {
+    --branding-card-bg: #ffffff;
+    --branding-border: #e2e8f0;
+    --branding-text: #0f172a;
+    --branding-muted: #64748b;
+  }
+  @media (prefers-color-scheme: dark) {
+    html.dark-mode, html[data-theme="dark"] {
+      --branding-card-bg: #1e293b;
+      --branding-border: #334155;
+      --branding-text: #f1f5f9;
+      --branding-muted: #94a3b8;
+    }
+  }
+  html.dark-mode fieldset.box.settings,
+  html.dark-mode .branding-card {
+    background: #1e293b !important;
+    border-color: #334155 !important;
+    color: #f1f5f9 !important;
+  }
+  html.dark-mode fieldset.box.settings > legend,
+  html.dark-mode .branding-title {
+    color: #f1f5f9 !important;
+  }
+  html.dark-mode #branding-preview > div > div > div {
+    background: #0f172a !important;
+    border-color: #334155 !important;
+    color: #e2e8f0 !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .branding-tab-btn,
+    #branding-options-form fieldset.box.tabular.settings p > input[type="checkbox"],
+    #branding-options-form fieldset.box.tabular.settings p > input[type="checkbox"]::before {
+      transition: none !important;
+    }
+  }
 </style>
 
-<nav class="branding-tabs" id="branding-tabs" aria-label="Branding settings tabs">
-  <button type="button" class="branding-tab-btn is-active" data-tab="assets">Assets</button>
-  <button type="button" class="branding-tab-btn" data-tab="general">General</button>
-  <button type="button" class="branding-tab-btn" data-tab="layout">Layout</button>
-  <button type="button" class="branding-tab-btn" data-tab="login">Login &amp; CSS</button>
-  <button type="button" class="branding-tab-btn" data-tab="system">Import / Export &amp; Log</button>
+<nav class="branding-tabs" id="branding-tabs" role="tablist" aria-label="Branding settings tabs">
+  <button type="button" class="branding-tab-btn is-active" role="tab" aria-selected="true" data-tab="assets"><%= l(:label_branding_tab_assets) %></button>
+  <button type="button" class="branding-tab-btn" role="tab" aria-selected="false" data-tab="general"><%= l(:label_branding_tab_general) %></button>
+  <button type="button" class="branding-tab-btn" role="tab" aria-selected="false" data-tab="layout"><%= l(:label_branding_tab_layout) %></button>
+  <button type="button" class="branding-tab-btn" role="tab" aria-selected="false" data-tab="login"><%= l(:label_branding_tab_login) %></button>
+  <button type="button" class="branding-tab-btn" role="tab" aria-selected="false" data-tab="ui"><%= l(:label_branding_tab_ui) %></button>
+  <button type="button" class="branding-tab-btn" role="tab" aria-selected="false" data-tab="system"><%= l(:label_branding_tab_system) %></button>
 </nav>
 
 <script>
@@ -329,11 +632,15 @@
     var audit = document.getElementById('branding-audit');
     var allFieldsets = optionsForm ? Array.prototype.slice.call(optionsForm.querySelectorAll(':scope > fieldset')) : [];
 
+    var byId = function(ids) {
+      return ids.map(function(id) { return document.getElementById(id); }).filter(Boolean);
+    };
     var groups = {
       assets: [preview, assetsGrid],
-      general: [allFieldsets[0], allFieldsets[1], allFieldsets[2], allFieldsets[7]].filter(Boolean),
-      layout: [allFieldsets[3], allFieldsets[4], allFieldsets[5]].filter(Boolean),
-      login: [allFieldsets[6], allFieldsets[8]].filter(Boolean),
+      general: byId(['branding-options', 'branding-logo-type', 'branding-sizes', 'branding-misc']),
+      layout: byId(['branding-footer', 'branding-banner', 'branding-help-menu']),
+      login: byId(['branding-login-page', 'branding-custom-css']),
+      ui: byId(['branding-ui-theme-fieldset']),
       system: [portable, audit]
     };
 
@@ -341,14 +648,17 @@
     allFieldsets.forEach(function(fs) {
       var placed = groups.general.indexOf(fs) !== -1 ||
                    groups.layout.indexOf(fs) !== -1 ||
-                   groups.login.indexOf(fs) !== -1;
+                   groups.login.indexOf(fs) !== -1 ||
+                   groups.ui.indexOf(fs) !== -1;
       if (!placed) groups.general.push(fs);
     });
 
     function showTab(name) {
       var buttons = document.querySelectorAll('#branding-tabs .branding-tab-btn');
       buttons.forEach(function(btn) {
-        btn.classList.toggle('is-active', btn.getAttribute('data-tab') === name);
+        var active = btn.getAttribute('data-tab') === name;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
       });
 
       Object.keys(groups).forEach(function(key) {
@@ -359,8 +669,12 @@
       });
 
       if (optionsForm) {
-        var showForm = (name === 'general' || name === 'layout' || name === 'login');
+        var showForm = (name === 'general' || name === 'layout' || name === 'login' || name === 'ui');
         optionsForm.classList.toggle('branding-tab-hidden', !showForm);
+      }
+      var resetBtnEl = document.getElementById('branding-reset-ui-colors');
+      if (resetBtnEl) {
+        resetBtnEl.classList.toggle('branding-tab-hidden', name !== 'ui');
       }
 
       try { window.location.hash = 'tab-' + name; } catch (e) {}
@@ -390,6 +704,72 @@
         var v = input.value.trim();
         if (v.length === 7 && v.charAt(0) === '#') picker.value = v;
       });
+    });
+
+    // Copy hex button next to each UI / Theme colour input
+    document.querySelectorAll('.branding-copy-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var input = document.getElementById(btn.getAttribute('data-copy-target'));
+        if (!input || !input.value) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(input.value.trim());
+        }
+        var oldHtml = btn.innerHTML;
+        btn.textContent = '\u2713';
+        setTimeout(function() { btn.innerHTML = oldHtml; }, 1000);
+      });
+    });
+
+    // Reset all UI / Theme colour pickers & inputs to defaults
+    var resetBtn = document.getElementById('branding-reset-ui-colors');
+    if (resetBtn) {
+      var uiDefaults = {
+        branding_ui_topbar_color: '#1e3a5f',
+        branding_ui_header_color: '#f1f5f9',
+        branding_ui_subnav_color: '#264568',
+        branding_ui_accent_color: '#f97316',
+        branding_ui_surface_color: '#f8fafc',
+        branding_ui_sidebar_color: '#f6f6fa',
+        branding_ui_card_color: '#ffffff',
+        branding_ui_text_color: '#181c25'
+      };
+      resetBtn.addEventListener('click', function() {
+        Object.keys(uiDefaults).forEach(function(id) {
+          var input = document.getElementById(id);
+          if (input) input.value = uiDefaults[id];
+          var picker = document.querySelector('.branding-color-picker[data-target="' + id + '"]');
+          if (picker) picker.value = uiDefaults[id];
+        });
+      });
+    }
+
+    // Show/hide Help (?) menu details based on "Customize the help (?) menu"
+    var rebrandHelp = document.getElementById('branding_rebrand_help_menu');
+    var helpDetails = document.getElementById('branding-help-menu-details');
+    if (rebrandHelp && helpDetails) {
+      var syncHelpVisibility = function() {
+        helpDetails.classList.toggle('branding-tab-hidden', !rebrandHelp.checked);
+      };
+      rebrandHelp.addEventListener('change', syncHelpVisibility);
+      syncHelpVisibility();
+    }
+
+    // Show each Help item's label & URL inputs grayed out/disabled when its toggle is off
+    document.querySelectorAll('.branding-help-item-row').forEach(function(card) {
+      var toggle = card.querySelector('input[type="checkbox"]');
+      var inputs = card.querySelectorAll('input[type="text"]');
+      if (!toggle) return;
+      var syncCard = function() {
+        inputs.forEach(function(inp) {
+          inp.style.display = '';
+          inp.disabled = !toggle.checked;
+          inp.style.opacity = toggle.checked ? '' : '0.55';
+          inp.style.background = toggle.checked ? '' : '#f1f5f9';
+          inp.style.cursor = toggle.checked ? '' : 'not-allowed';
+        });
+      };
+      toggle.addEventListener('change', syncCard);
+      syncCard();
     });
   });
 </script>
@@ -521,10 +901,10 @@
       <em class="info"><%= l(:text_branding_theme_color_dark_hint) %></em>
     </p>
     <p>
-      <label for="branding_show_in_admin_menu">Show in Administration menu</label>
+      <label for="branding_show_in_admin_menu"><%= l(:field_branding_show_in_admin_menu) %></label>
       <%= hidden_field_tag 'show_in_admin_menu', '0' %>
       <%= check_box_tag 'show_in_admin_menu', '1', settings['show_in_admin_menu'].to_s == '1', id: 'branding_show_in_admin_menu' %>
-      <em class="info">Adds a shortcut to Branding in the Administration sidebar menu (Plugins → Branding → Configure stays available).</em>
+      <em class="info"><%= l(:text_branding_show_in_admin_menu_hint) %></em>
     </p>
   </fieldset>
 
@@ -566,23 +946,35 @@
     </p>
   </fieldset>
 
-  <fieldset class="box tabular settings">
+  <fieldset class="box tabular settings" id="branding-sizes">
     <legend><%= l(:label_branding_sizes) %></legend>
     <p>
       <label for="branding_logo_max_height"><%= l(:field_branding_logo_max_height) %></label>
-      <%= number_field_tag 'logo_max_height', RedmineBranding::Settings.integer('logo_max_height'), min: 8, max: 200, id: 'branding_logo_max_height' %>
-      <%= number_field_tag 'logo_max_width', RedmineBranding::Settings.integer('logo_max_width'), min: 8, max: 600, id: 'branding_logo_max_width' %>
+      <span style="display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span style="font-size:12.5px; color:#475569; font-weight:600;">Height</span>
+        <%= number_field_tag 'logo_max_height', RedmineBranding::Settings.integer('logo_max_height'), min: 8, max: 200, id: 'branding_logo_max_height', style: 'width:90px;' %>
+        <span style="font-size:12px; color:#64748b; margin-right:8px;">px</span>
+        <span style="font-size:12.5px; color:#475569; font-weight:600;">Width</span>
+        <%= number_field_tag 'logo_max_width', RedmineBranding::Settings.integer('logo_max_width'), min: 8, max: 600, id: 'branding_logo_max_width', style: 'width:90px;' %>
+        <span style="font-size:12px; color:#64748b;">px</span>
+      </span>
       <em class="info"><%= l(:text_branding_logo_size_hint) %></em>
     </p>
     <p>
       <label for="branding_login_logo_max_height"><%= l(:field_branding_login_logo_max_height) %></label>
-      <%= number_field_tag 'login_logo_max_height', RedmineBranding::Settings.integer('login_logo_max_height'), min: 8, max: 400, id: 'branding_login_logo_max_height' %>
-      <%= number_field_tag 'login_logo_max_width', RedmineBranding::Settings.integer('login_logo_max_width'), min: 8, max: 800, id: 'branding_login_logo_max_width' %>
+      <span style="display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span style="font-size:12.5px; color:#475569; font-weight:600;">Height</span>
+        <%= number_field_tag 'login_logo_max_height', RedmineBranding::Settings.integer('login_logo_max_height'), min: 8, max: 400, id: 'branding_login_logo_max_height', style: 'width:90px;' %>
+        <span style="font-size:12px; color:#64748b; margin-right:8px;">px</span>
+        <span style="font-size:12.5px; color:#475569; font-weight:600;">Width</span>
+        <%= number_field_tag 'login_logo_max_width', RedmineBranding::Settings.integer('login_logo_max_width'), min: 8, max: 800, id: 'branding_login_logo_max_width', style: 'width:90px;' %>
+        <span style="font-size:12px; color:#64748b;">px</span>
+      </span>
       <em class="info"><%= l(:text_branding_login_logo_size_hint) %></em>
     </p>
   </fieldset>
 
-  <fieldset class="box tabular settings">
+  <fieldset class="box tabular settings" id="branding-footer">
     <legend><%= l(:label_branding_footer) %></legend>
 
     <p>
@@ -607,7 +999,7 @@
     </p>
   </fieldset>
 
-  <fieldset class="box tabular settings">
+  <fieldset class="box tabular settings" id="branding-banner">
     <legend><%= l(:label_branding_banner) %></legend>
 
     <p>
@@ -631,34 +1023,37 @@
     </p>
   </fieldset>
 
-  <fieldset class="box tabular settings">
+  <fieldset class="box tabular settings" id="branding-help-menu">
     <legend><%= l(:label_branding_help_menu) %></legend>
 
     <p>
       <label for="branding_rebrand_help_menu"><%= l(:field_branding_rebrand_help_menu) %></label>
       <%= check_box_tag 'rebrand_help_menu', '1', RedmineBranding::Settings.rebrand_help_menu?, id: 'branding_rebrand_help_menu' %>
     </p>
-    <p>
-      <label for="branding_hide_help_menu"><%= l(:field_branding_hide_help_menu) %></label>
-      <%= check_box_tag 'hide_help_menu', '1', RedmineBranding::Settings.hide_help_menu?, id: 'branding_hide_help_menu' %>
-    </p>
-
-    <% RedmineBranding::HelpMenu::ENTRIES.each do |entry| %>
-      <p class="branding-help-item-row">
-        <label for="branding_<%= entry[:enabled_key] %>"><%= l(entry[:title]) %></label>
-        <span style="display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap;">
-          <%= check_box_tag entry[:enabled_key], '1', RedmineBranding::Settings.enabled?(entry[:enabled_key]),
-                            id: "branding_#{entry[:enabled_key]}" %>
-          <span><%= l(:button_branding_show) %></span>
-          <%= text_field_tag entry[:label_key], settings[entry[:label_key]], size: 20, placeholder: l(entry[:title]) %>
-          <%= text_field_tag entry[:url_key], settings[entry[:url_key]], size: 34,
-                             placeholder: l(entry[:url_placeholder]) %>
-        </span>
+    <div id="branding-help-menu-details">
+      <p>
+        <label for="branding_hide_help_menu"><%= l(:field_branding_hide_help_menu) %></label>
+        <%= check_box_tag 'hide_help_menu', '1', RedmineBranding::Settings.hide_help_menu?, id: 'branding_hide_help_menu' %>
       </p>
-    <% end %>
+
+      <div class="branding-help-items-grid">
+        <% RedmineBranding::HelpMenu.available_entries.each do |entry| %>
+          <p class="branding-help-item-row">
+            <span class="branding-help-card-head">
+              <label for="branding_<%= entry[:enabled_key] %>"><%= l(entry[:title]) %></label>
+              <%= hidden_field_tag entry[:enabled_key], '0', id: nil %>
+              <%= check_box_tag entry[:enabled_key], '1', RedmineBranding::Settings.enabled?(entry[:enabled_key]),
+                                id: "branding_#{entry[:enabled_key]}" %>
+            </span>
+            <%= text_field_tag entry[:label_key], settings[entry[:label_key]], placeholder: l(entry[:title]) %>
+            <%= text_field_tag entry[:url_key], settings[entry[:url_key]], placeholder: l(entry[:url_placeholder]) %>
+          </p>
+        <% end %>
+      </div>
+    </div>
   </fieldset>
 
-  <fieldset class="box tabular settings">
+  <fieldset class="box tabular settings" id="branding-login-page">
     <legend><%= l(:label_branding_login_page) %></legend>
 
     <p>
@@ -673,25 +1068,25 @@
       <em class="info"><%= l(:text_branding_login_background_hint) %></em>
     </p>
     <p>
-      <label for="branding_login_background_fit">Background fit</label>
+      <label for="branding_login_background_fit"><%= l(:field_branding_login_background_fit) %></label>
       <%= select_tag 'login_background_fit',
-            options_for_select([['Cover (stretch/fill)', 'cover'], ['Contain (fit inside)', 'contain'], ['Center (original size)', 'center'], ['Tiled (repeat)', 'repeat']],
+            options_for_select([[l(:label_branding_bg_fit_cover), 'cover'], [l(:label_branding_bg_fit_contain), 'contain'], [l(:label_branding_bg_fit_center), 'center'], [l(:label_branding_bg_fit_repeat), 'repeat']],
                                settings['login_background_fit'].presence || 'cover'),
             id: 'branding_login_background_fit' %>
-      <em class="info">How the login background image scales and repeats.</em>
+      <em class="info"><%= l(:text_branding_login_background_fit_hint) %></em>
     </p>
     <p>
-      <label for="branding_login_layout">Login layout</label>
+      <label for="branding_login_layout"><%= l(:field_branding_login_layout) %></label>
       <%= select_tag 'login_layout',
-            options_for_select([['Default (centered)', 'default'], ['Split (welcome panel + login card)', 'split']],
+            options_for_select([[l(:label_branding_login_layout_default), 'default'], [l(:label_branding_login_layout_split), 'split']],
                                settings['login_layout'].presence || 'default'),
             id: 'branding_login_layout' %>
-      <em class="info">Split places your branding panel on the left and the login form on the right (stacks on mobile).</em>
+      <em class="info"><%= l(:text_branding_login_layout_hint) %></em>
     </p>
     <p>
-      <label for="branding_login_logo_position">Logo position</label>
+      <label for="branding_login_logo_position"><%= l(:field_branding_login_logo_position) %></label>
       <%= select_tag 'login_logo_position',
-            options_for_select([['Above form (default)', 'above_form'], ['Inside welcome panel', 'in_panel'], ['Left', 'left'], ['Center', 'center'], ['Right', 'right']],
+            options_for_select([[l(:label_branding_login_logo_above), 'above_form'], [l(:label_branding_login_logo_panel), 'in_panel'], [l(:label_branding_login_logo_left), 'left'], [l(:label_branding_login_logo_center), 'center'], [l(:label_branding_login_logo_right), 'right']],
                                settings['login_logo_position'].presence || 'above_form'),
             id: 'branding_login_logo_position' %>
     </p>
@@ -702,20 +1097,20 @@
       <em class="info"><%= l(:text_branding_custom_login_title_hint) %></em>
     </p>
     <p>
-      <label for="branding_custom_login_content">Custom welcome content</label>
+      <label for="branding_custom_login_content"><%= l(:field_branding_custom_login_content) %></label>
       <%= text_area_tag 'custom_login_content', settings['custom_login_content'], id: 'branding_custom_login_content', rows: 4, cols: 60,
                         placeholder: 'Powerful project management and team collaboration.' %>
-      <em class="info">Basic HTML is allowed (subtitle, announcements, or news). Scripts are stripped.</em>
+      <em class="info"><%= l(:text_branding_custom_login_content_hint) %></em>
     </p>
     <p>
-      <label for="branding_login_content_overlay">Translucent dark overlay</label>
+      <label for="branding_login_content_overlay"><%= l(:field_branding_login_content_overlay) %></label>
       <%= hidden_field_tag 'login_content_overlay', '0', id: nil %>
       <%= check_box_tag 'login_content_overlay', '1', settings['login_content_overlay'].to_s != '0', id: 'branding_login_content_overlay' %>
-      <em class="info">Adds a semi-transparent dark backdrop behind the welcome panel for readability.</em>
+      <em class="info"><%= l(:text_branding_login_content_overlay_hint) %></em>
     </p>
   </fieldset>
 
-  <fieldset class="box tabular settings">
+  <fieldset class="box tabular settings" id="branding-misc">
     <legend><%= l(:label_branding_misc) %></legend>
 
     <p>
@@ -730,7 +1125,7 @@
     </p>
   </fieldset>
 
-  <fieldset class="box tabular settings">
+  <fieldset class="box tabular settings" id="branding-custom-css">
     <legend><%= l(:label_branding_custom_css) %></legend>
 
     <p>
@@ -747,28 +1142,127 @@
     </p>
   </fieldset>
 
-  <p>
-    <%= submit_tag l(:button_save) %>
+  <fieldset class="box tabular settings" id="branding-ui-theme-fieldset">
+    <legend><%= l(:label_branding_ui_theme) %></legend>
+
+    <div class="branding-ui-toggles-grid">
+      <p>
+        <label for="branding_ui_theme_enabled"><%= l(:field_branding_ui_theme_enabled) %></label>
+        <%= hidden_field_tag 'ui_theme_enabled', '0', id: nil %>
+        <%= check_box_tag 'ui_theme_enabled', '1', settings['ui_theme_enabled'].to_s == '1', id: 'branding_ui_theme_enabled' %>
+        <em class="info"><%= l(:text_branding_ui_theme_enabled_hint) %></em>
+      </p>
+      <p>
+        <label for="branding_ui_admin_top_nav"><%= l(:field_branding_ui_admin_top_nav) %></label>
+        <%= hidden_field_tag 'ui_admin_top_nav', '0', id: nil %>
+        <%= check_box_tag 'ui_admin_top_nav', '1', settings['ui_admin_top_nav'].to_s == '1', id: 'branding_ui_admin_top_nav' %>
+        <em class="info"><%= l(:text_branding_ui_admin_top_nav_hint) %></em>
+      </p>
+    </div>
+    <div class="branding-ui-colors-grid">
+      <% copy_svg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>'.html_safe %>
+      <p>
+        <label for="branding_ui_topbar_color"><%= l(:field_branding_ui_topbar_color) %></label>
+        <span class="branding-ui-color-row">
+          <input type="color" class="branding-color-picker" data-target="branding_ui_topbar_color" value="<%= settings['ui_topbar_color'].presence || '#1e3a5f' %>">
+          <%= text_field_tag 'ui_topbar_color', settings['ui_topbar_color'].presence || '#1e3a5f', id: 'branding_ui_topbar_color', size: 12, placeholder: '#1e3a5f' %>
+          <button type="button" class="branding-copy-btn" data-copy-target="branding_ui_topbar_color" title="Copy hex"><%= copy_svg %></button>
+        </span>
+        <em class="info"><%= l(:text_branding_ui_topbar_color_hint) %></em>
+      </p>
+      <p>
+        <label for="branding_ui_header_color"><%= l(:field_branding_ui_header_color) %></label>
+        <span class="branding-ui-color-row">
+          <input type="color" class="branding-color-picker" data-target="branding_ui_header_color" value="<%= settings['ui_header_color'].presence || '#f1f5f9' %>">
+          <%= text_field_tag 'ui_header_color', settings['ui_header_color'].presence || '#f1f5f9', id: 'branding_ui_header_color', size: 12, placeholder: '#f1f5f9' %>
+          <button type="button" class="branding-copy-btn" data-copy-target="branding_ui_header_color" title="Copy hex"><%= copy_svg %></button>
+        </span>
+        <em class="info"><%= l(:text_branding_ui_header_color_hint) %></em>
+      </p>
+      <p>
+        <label for="branding_ui_subnav_color"><%= l(:field_branding_ui_subnav_color) %></label>
+        <span class="branding-ui-color-row">
+          <input type="color" class="branding-color-picker" data-target="branding_ui_subnav_color" value="<%= settings['ui_subnav_color'].presence || '#264568' %>">
+          <%= text_field_tag 'ui_subnav_color', settings['ui_subnav_color'].presence || '#264568', id: 'branding_ui_subnav_color', size: 12, placeholder: '#264568' %>
+          <button type="button" class="branding-copy-btn" data-copy-target="branding_ui_subnav_color" title="Copy hex"><%= copy_svg %></button>
+        </span>
+        <em class="info"><%= l(:text_branding_ui_subnav_color_hint) %></em>
+      </p>
+      <p>
+        <label for="branding_ui_accent_color"><%= l(:field_branding_ui_accent_color) %></label>
+        <span class="branding-ui-color-row">
+          <input type="color" class="branding-color-picker" data-target="branding_ui_accent_color" value="<%= settings['ui_accent_color'].presence || '#f97316' %>">
+          <%= text_field_tag 'ui_accent_color', settings['ui_accent_color'].presence || '#f97316', id: 'branding_ui_accent_color', size: 12, placeholder: '#f97316' %>
+          <button type="button" class="branding-copy-btn" data-copy-target="branding_ui_accent_color" title="Copy hex"><%= copy_svg %></button>
+        </span>
+        <em class="info"><%= l(:text_branding_ui_accent_color_hint) %></em>
+      </p>
+      <p>
+        <label for="branding_ui_surface_color"><%= l(:field_branding_ui_surface_color) %></label>
+        <span class="branding-ui-color-row">
+          <input type="color" class="branding-color-picker" data-target="branding_ui_surface_color" value="<%= settings['ui_surface_color'].presence || '#f8fafc' %>">
+          <%= text_field_tag 'ui_surface_color', settings['ui_surface_color'].presence || '#f8fafc', id: 'branding_ui_surface_color', size: 12, placeholder: '#f8fafc' %>
+          <button type="button" class="branding-copy-btn" data-copy-target="branding_ui_surface_color" title="Copy hex"><%= copy_svg %></button>
+        </span>
+        <em class="info"><%= l(:text_branding_ui_surface_color_hint) %></em>
+      </p>
+      <p>
+        <label for="branding_ui_sidebar_color"><%= l(:field_branding_ui_sidebar_color) %></label>
+        <span class="branding-ui-color-row">
+          <input type="color" class="branding-color-picker" data-target="branding_ui_sidebar_color" value="<%= settings['ui_sidebar_color'].presence || '#f6f6fa' %>">
+          <%= text_field_tag 'ui_sidebar_color', settings['ui_sidebar_color'].presence || '#f6f6fa', id: 'branding_ui_sidebar_color', size: 12, placeholder: '#f6f6fa' %>
+          <button type="button" class="branding-copy-btn" data-copy-target="branding_ui_sidebar_color" title="Copy hex"><%= copy_svg %></button>
+        </span>
+        <em class="info"><%= l(:text_branding_ui_sidebar_color_hint) %></em>
+      </p>
+      <p>
+        <label for="branding_ui_card_color"><%= l(:field_branding_ui_card_color) %></label>
+        <span class="branding-ui-color-row">
+          <input type="color" class="branding-color-picker" data-target="branding_ui_card_color" value="<%= settings['ui_card_color'].presence || '#ffffff' %>">
+          <%= text_field_tag 'ui_card_color', settings['ui_card_color'].presence || '#ffffff', id: 'branding_ui_card_color', size: 12, placeholder: '#ffffff' %>
+          <button type="button" class="branding-copy-btn" data-copy-target="branding_ui_card_color" title="Copy hex"><%= copy_svg %></button>
+        </span>
+        <em class="info"><%= l(:text_branding_ui_card_color_hint) %></em>
+      </p>
+      <p>
+        <label for="branding_ui_text_color"><%= l(:field_branding_ui_text_color) %></label>
+        <span class="branding-ui-color-row">
+          <input type="color" class="branding-color-picker" data-target="branding_ui_text_color" value="<%= settings['ui_text_color'].presence || '#181c25' %>">
+          <%= text_field_tag 'ui_text_color', settings['ui_text_color'].presence || '#181c25', id: 'branding_ui_text_color', size: 12, placeholder: '#181c25' %>
+          <button type="button" class="branding-copy-btn" data-copy-target="branding_ui_text_color" title="Copy hex"><%= copy_svg %></button>
+        </span>
+        <em class="info"><%= l(:text_branding_ui_text_color_hint) %></em>
+      </p>
+    </div>
+  </fieldset>
+
+  <p style="display:flex; align-items:center; gap:10px; margin-top:18px;">
+    <%= submit_tag l(:button_save), style: 'height:36px; padding:0 18px; border-radius:8px; font-size:13px; font-weight:600; background:#2563eb; color:#ffffff; border:1px solid #2563eb; cursor:pointer;' %>
+    <button type="button" id="branding-reset-ui-colors" style="height:36px; padding:0 18px; border-radius:8px; font-size:13px; font-weight:600; background:#f8fafc !important; color:#334155 !important; border:1px solid #cbd5e1 !important; cursor:pointer;">Reset</button>
   </p>
 <% end %>
 
 <fieldset class="box tabular settings" id="branding-portable">
   <legend><%= l(:label_branding_portable) %></legend>
 
-  <p>
-    <label><%= l(:label_branding_export) %></label>
-    <%= link_to l(:button_branding_export), branding_settings_export_path, class: 'icon icon-save' %>
-    <em class="info"><%= l(:text_branding_export_hint) %></em>
-  </p>
+  <div class="branding-portable-grid">
+    <div class="branding-portable-card">
+      <div class="branding-portable-card-title"><%= l(:label_branding_export) %></div>
+      <div class="branding-portable-card-desc"><%= l(:text_branding_export_hint) %></div>
+      <%= link_to l(:button_branding_export), branding_settings_export_path, class: 'branding-portable-btn' %>
+    </div>
 
-  <%= form_tag(branding_settings_import_path, multipart: true, id: 'branding-import-form') do %>
-    <p>
-      <label for="branding_import_file"><%= l(:label_branding_import) %></label>
-      <%= file_field_tag 'file', id: 'branding_import_file', accept: 'application/json,.json' %>
-      <%= submit_tag l(:button_branding_import) %>
-      <em class="info"><%= l(:text_branding_import_hint) %></em>
-    </p>
-  <% end %>
+    <div class="branding-portable-card">
+      <div class="branding-portable-card-title"><%= l(:label_branding_import) %></div>
+      <div class="branding-portable-card-desc"><%= l(:text_branding_import_hint) %></div>
+      <%= form_tag(branding_settings_import_path, multipart: true, id: 'branding-import-form') do %>
+        <div class="branding-portable-import-row">
+          <%= file_field_tag 'file', id: 'branding_import_file', accept: 'application/json,.json' %>
+          <%= submit_tag l(:button_branding_import) %>
+        </div>
+      <% end %>
+    </div>
+  </div>
 </fieldset>
 
 <fieldset class="box tabular settings branding-audit" id="branding-audit">
